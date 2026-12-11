@@ -87,6 +87,18 @@ button,select,input{font:inherit;color:inherit}
 .split .div{display:block}
 .tag{position:absolute;top:8px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:1.6;display:none}
 .split .tag{display:block}
+.ced{position:absolute;inset:0;z-index:4;background:#0b0908;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;border-radius:10px}
+.ced[hidden]{display:none}
+.cedp{position:relative;line-height:0;touch-action:none}
+.cedp canvas{display:block;width:100%;height:100%}
+.cedr{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.6);cursor:move}
+.cedr i{position:absolute;inset:0;border-left:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(255,255,255,.35);left:33.3%;right:33.3%}
+.cedr i+i{left:0;right:0;top:33.3%;bottom:33.3%;border:0;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.cedp{overflow:hidden}
+.cedb{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:999px;color:#fff;font-size:13px}
+.cedb input{flex:1;height:32px}
+.cedh{position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;background:rgba(0,0,0,.5);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.btn.mini{min-height:34px;padding:0 12px;font-size:13px}
 .busyb::after{content:"Developing…";position:absolute;right:10px;bottom:8px;color:#fff;font-size:13px;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:6px;line-height:1.6}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:13px;margin:6px 2px 0;min-height:36px}
 .cap b{color:var(--ink);font-weight:600}
@@ -103,6 +115,8 @@ button,select,input{font:inherit;color:inherit}
 </style>
 <section class="stage">
   <div class="box" id="box"><div class="pic" id="pic"><canvas id="pv"></canvas><canvas id="og"></canvas><div class="div"></div><span class="tag" style="left:8px">Original</span><span class="tag" style="right:8px">Film</span></div>
+   <div class="ced" id="ced" hidden><div class="cedp" id="cedp"><canvas id="cedc"></canvas><div class="cedr" id="cedr"><i></i><i></i></div></div>
+    <div class="cedb"><span>Zoom</span><input type="range" id="cedz" min="100" max="400" value="100" aria-label="Zoom"><button class="btn mini" id="cedreset">Reset</button><button class="btn pri mini" id="ceddone">Done</button></div><div class="cedh">Drag to move · pinch or slide to zoom</div></div>
    <div class="live" id="live" hidden><canvas id="lv"></canvas><video id="vid" playsinline muted autoplay></video><span class="lname" id="lname2"></span><div class="lctl"><button id="lclose" aria-label="Close camera">✕</button><button class="shut" id="shutter" aria-label="Take photo"></button><button id="lflip" aria-label="Switch camera">⇄</button></div><div class="fx" id="fx"></div></div></div>
   <div class="cap"><span id="info"><b>Sample scene</b></span><button class="btn mini" id="splitb" aria-pressed="false">Compare</button></div>
   <div class="sheet" id="sheet"></div>
@@ -206,6 +220,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
     </div>
     <div class="pane" data-t="edit" hidden>
       <h3>Crop</h3><div class="opts" id="crop" style="flex-wrap:wrap"></div>
+      <div class="row"><button class="btn pri" id="cropb">Move &amp; zoom crop</button><button class="link" id="cropr">Reset position</button></div>
       <h3>Rotate</h3><div class="row"><button class="btn" id="rotl">↺ Left</button><button class="btn" id="rotr">↻ Right</button><button class="btn" id="flip">⇋ Flip</button></div>
       <h3>Double exposure</h3>
       <div class="sel"><label>Blend with<select id="dxi"></select></label></div>
@@ -705,15 +720,17 @@ function luts(r,s){
    L[i]=y*255}
   out.push(L)}
  return out}
-function cropRect(w,h,crop){if(crop==='orig')return[0,0,w,h];
- let a=crop==='xpan'?65/24:crop.split(':').map(Number).reduce((p,q)=>p/q);
- const port=crop==='4:5'||crop==='9:16';if(!port&&h>w&&a>1)a=1/a;
- let sw=w,sh=w/a;if(sh>h){sh=h;sw=h*a}return[(w-sw)/2,(h-sh)/2,sw,sh]}
+function cropRect(w,h,crop,cr){let sw=w,sh=h;
+ if(crop!=='orig'){let a=crop==='xpan'?65/24:crop.split(':').map(Number).reduce((p,q)=>p/q);
+  const port=crop==='4:5'||crop==='9:16';if(!port&&h>w&&a>1)a=1/a;sw=w;sh=w/a;if(sh>h){sh=h;sw=h*a}}
+ if(!cr)return[(w-sw)/2,(h-sh)/2,sw,sh];
+ const z=Math.max(1,cr.z||1);sw/=z;sh/=z;
+ const x=Math.min(w-sw,Math.max(0,(cr.cx??.5)*w-sw/2)),y=Math.min(h-sh,Math.max(0,(cr.cy??.5)*h-sh/2));return[x,y,sw,sh]}
 function base(p,long,s){const b=p.bmp,rot=p.rot||0;let k=Math.min(1,long/Math.max(b.width,b.height));const cap=iOS?14e6:60e6;if(b.width*b.height*k*k>cap)k=Math.sqrt(cap/(b.width*b.height));
  const W0=Math.round(b.width*k),H0=Math.round(b.height*k),sw=rot%180?H0:W0,sh=rot%180?W0:H0,c=mk(sw,sh),x=ctx(c);x.imageSmoothingQuality='high';
  x.translate(sw/2,sh/2);x.rotate(rot*Math.PI/180);if(p.flip)x.scale(-1,1);x.drawImage(b,-W0/2,-H0/2,W0,H0);x.setTransform(1,0,0,1,0,0);
  const o=photos[s.dxi];if(o&&o!==p&&s.dxa>0){const ob=o.bmp,kk=Math.max(sw/ob.width,sh/ob.height);x.globalCompositeOperation='screen';x.globalAlpha=s.dxa/100;x.drawImage(ob,(sw-ob.width*kk)/2,(sh-ob.height*kk)/2,ob.width*kk,ob.height*kk);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
- const [cx,cy,cw,ch]=cropRect(sw,sh,s.crop);if(Math.round(cw)===sw&&Math.round(ch)===sh)return c;
+ const [cx,cy,cw,ch]=cropRect(sw,sh,s.crop,s.nocr?null:p.cr);if(Math.round(cw)===sw&&Math.round(ch)===sh)return c;
  const c2=mk(Math.round(cw),Math.round(ch));ctx(c2).drawImage(c,cx,cy,cw,ch,0,0,c2.width,c2.height);c.width=1;return c2}
 async function filmify(cv,p,idx,s,lite){
  const W0=cv.width,H0=cv.height;let w=cv;
@@ -994,12 +1011,34 @@ document.addEventListener('drop',e=>{e.preventDefault();app.classList.remove('dr
 const rotate=d=>{const p=src();p.rot=((p.rot||0)+d+360)%360;queue()};
 $('rotl').onclick=()=>rotate(-90);$('rotr').onclick=()=>rotate(90);$('flip').onclick=()=>{const p=src();p.flip=!p.flip;queue()};
 
+
+/* ---- crop editor ---- */
+let ced=null;
+function cedOpen(){const p=src();
+ const b=base(p,1100,{...S,crop:'orig',dxi:-1,nocr:true}),cv=$('cedc');cv.width=b.width;cv.height=b.height;cv.getContext('2d').drawImage(b,0,0);
+ ced={p,w:b.width,h:b.height,cr:{cx:.5,cy:.5,z:1,...(p.cr||{})},pts:new Map(),d0:0,z0:1};$('cedz').value=Math.round(ced.cr.z*100);$('ced').hidden=false;cedFit();cedDraw()}
+function cedFit(){if(!ced)return;const bw=box.clientWidth-16,bh=box.clientHeight-70,k=Math.min(bw/ced.w,bh/ced.h),pp=$('cedp');ced.k=k;pp.style.width=Math.floor(ced.w*k)+'px';pp.style.height=Math.floor(ced.h*k)+'px'}
+function cedDraw(){const [x,y,w,h]=cropRect(ced.w,ced.h,S.crop,ced.cr),r=$('cedr'),k=ced.k;ced.cr.cx=(x+w/2)/ced.w;ced.cr.cy=(y+h/2)/ced.h;
+ r.style.left=x*k+'px';r.style.top=y*k+'px';r.style.width=w*k+'px';r.style.height=h*k+'px'}
+const cp=$('cedp');
+cp.addEventListener('pointerdown',e=>{if(!ced)return;cp.setPointerCapture?.(e.pointerId);ced.pts.set(e.pointerId,[e.clientX,e.clientY]);if(ced.pts.size===2){const [a,b]=[...ced.pts.values()];ced.d0=Math.hypot(a[0]-b[0],a[1]-b[1]);ced.z0=ced.cr.z}});
+cp.addEventListener('pointermove',e=>{if(!ced||!ced.pts.has(e.pointerId))return;const prev=ced.pts.get(e.pointerId);ced.pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ced.pts.size===2){const [a,b]=[...ced.pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(ced.d0>0){ced.cr.z=Math.min(4,Math.max(1,ced.z0*d/ced.d0));$('cedz').value=Math.round(ced.cr.z*100)}}
+ else{const dw=ced.w*ced.k,dh=ced.h*ced.k;ced.cr.cx+=(e.clientX-prev[0])/dw;ced.cr.cy+=(e.clientY-prev[1])/dh}cedDraw()});
+for(const ev of ['pointerup','pointercancel'])cp.addEventListener(ev,e=>{if(ced){ced.pts.delete(e.pointerId);if(ced.pts.size<2)ced.d0=0}});
+$('cedz').oninput=e=>{if(!ced)return;ced.cr.z=+e.target.value/100;cedDraw()};
+$('cedreset').onclick=()=>{if(!ced)return;ced.cr={cx:.5,cy:.5,z:1};$('cedz').value=100;cedDraw()};
+$('ceddone').onclick=()=>{if(!ced)return;ced.p.cr={...ced.cr};ced=null;$('ced').hidden=true;save();syncAll();queue()};
+$('cropb').onclick=()=>{cedOpen();save();syncAll()};
+$('cropr').onclick=()=>{const p=src();delete p.cr;queue()};
+new ResizeObserver(()=>{if(ced){cedFit();cedDraw()}}).observe(box);
+
 /* ---- compare ---- */
 let split=false;
 $('splitb').onclick=()=>{split=!split;$('splitb').setAttribute('aria-pressed',split);$('splitb').textContent=split?'Done':'Compare';box.classList.toggle('split',split);box.classList.remove('hold')};
 const setX=e=>{const r=pic.getBoundingClientRect();pic.style.setProperty('--sx',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')};
 let down=false;
-box.addEventListener('pointerdown',e=>{if(!$('live').hidden)return;down=true;if(split)setX(e);else box.classList.add('hold');box.setPointerCapture?.(e.pointerId)});
+box.addEventListener('pointerdown',e=>{if(!$('live').hidden||!$('ced').hidden)return;down=true;if(split)setX(e);else box.classList.add('hold');box.setPointerCapture?.(e.pointerId)});
 box.addEventListener('pointermove',e=>{if(down&&split)setX(e)});
 for(const ev of ['pointerup','pointercancel'])box.addEventListener(ev,()=>{down=false;box.classList.remove('hold')});
 box.addEventListener('contextmenu',e=>e.preventDefault());

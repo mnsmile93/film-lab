@@ -385,11 +385,13 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 <style>
 @media(max-width:899px){
  .app{display:block;height:auto;min-height:100dvh;padding-bottom:0}
- .top{position:sticky;top:0;z-index:7;background:var(--bg);padding:6px 10px}.stage{position:sticky;top:var(--hh,52px);z-index:6;background:var(--bg);padding-bottom:4px}
- .panel{display:block;min-height:calc(100dvh - var(--hh,52px) - var(--sh,300px));margin-top:0}.tabs{position:sticky;top:calc(var(--hh,52px) + var(--sh,300px));z-index:5;background:var(--card);border-radius:16px 16px 0 0}
+ #mstick{position:sticky;top:0;z-index:7;background:var(--bg);box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+ .top{padding:6px 10px}.stage{padding-bottom:4px}
+ #mstick .tabs{background:var(--card);border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;margin:4px 0 0}
+ .panel{display:block;min-height:60dvh;margin-top:0;border-top:0;border-radius:0}
  .panes{overflow:visible;min-height:0}
  .top h1{font-size:22px}.top .btn{min-height:40px}.top .btn.ic,.top .btn.pri,.top .btn.add{width:40px}
- .box{height:clamp(170px,32dvh,400px)}
+ .box{height:clamp(160px,29dvh,380px)}
  .cap{margin:4px 2px 0;min-height:34px}.cap .mini{min-height:32px;padding:0 10px}
  .sheet{padding:2px 0 4px}.sheet img{height:34px}
  .tabs{overflow:visible;padding:2px 2px 0;gap:0}.tabs button{flex:1 1 0;min-width:0;min-height:48px;padding:4px 0 2px;font-size:10px}.tabs svg{width:20px;height:20px}

@@ -350,6 +350,12 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 .prt{background:#f6f2ea;padding:6px 6px 4px;border-radius:2px;box-shadow:0 6px 16px rgba(0,0,0,.6);animation:reveal 1.6s ease-out both;line-height:0}
 .prt canvas{width:100%;height:auto;display:block}.prt small{display:block;line-height:1.6;font:12px "Share Tech Mono",monospace;color:#7a6a5a;text-align:right}
 @keyframes reveal{0%{opacity:0;filter:brightness(0) sepia(1)}40%{opacity:1;filter:brightness(.4) sepia(1) hue-rotate(-20deg)}100%{filter:none}}
+.fpacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.fpack{border:2px solid var(--line);border-radius:12px;background:transparent;padding:8px 6px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fpack[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff1ec,#2a1b17)}
+.pk{display:block;width:44px;height:58px;border-radius:5px;padding:5px 5px 14px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pw{display:block;width:100%;height:100%;border-radius:1px;background:linear-gradient(160deg,#4a6b8a,#222)}
+.fpack b{font-size:12.5px;line-height:1.2}.fpack small{font-size:11px;color:var(--mut)}
 .dk-dev{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#120303}
 .dk-dev[hidden]{display:none}
 .tray{width:220px;height:140px;border-radius:10px;background:linear-gradient(180deg,#3a0f0b,#1c0605);box-shadow:inset 0 6px 18px #000,0 0 40px rgba(255,40,20,.35);display:flex;align-items:center;justify-content:center}
@@ -1147,6 +1153,7 @@ function smSkin(){const c=curCam();if(!c)return;const t=tplOf(c),sm=$('sm'),[b,t
  $('smcnt').className='cnt'+(isFilm(c)?'':' lcd');
  $('smflash').setAttribute('aria-pressed',S.flash>0);$('smflash').hidden=t==='pixel'||t==='video';
  const r=rollOf(S.roll);$('smmi').style.background=`linear-gradient(180deg,${r.c[0]} 0 55%,${r.c[1]} 55%)`;$('smmn').textContent=r.name;
+ if(t==='instant'){const pl=(IXS.find(v=>v[0]===(S.ix||'white'))||IXS[0])[1],nm=S.roll==='acros'?'Monochrome':S.roll==='sepia'?'Sepia':pl;$('smmi').style.background=IXBG[S.ix||'white'];$('smmn').textContent=`${nm} pack`}
  $('smms').textContent=isFilm(c)?(t==='dispo'||t==='instant'?`${expOf(c)} exposures`:`${RL.exp} EXP · ISO ${r.iso}`):'Colour mode · tap to change';
  smCount();clearInterval(smTimer);if(t==='video'){smSec=0;smTimer=setInterval(()=>{smSec++;const e=$('smtc');if(e)e.textContent=`0:${String(smSec/60|0).padStart(2,'0')}:${String(smSec%60).padStart(2,'0')}`},1000)}}
 function smCount(){const c=curCam();if(!c)return;const v=isFilm(c)?String(RL.left).padStart(2,'0'):String(RL.left);$('smcnt').textContent=v;for(const e of document.querySelectorAll('#smov .cntv'))e.textContent=v;
@@ -1176,6 +1183,11 @@ function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=f
  if(kind==='bag'){$('smsht').textContent='Camera bag';b.innerHTML=`<div class="cams">${CAMS.map(k=>`<button class="cam" data-id="${k.id}" aria-pressed="${k.id===S.cam}">${camSvg(k.t,k.c[0],k.c[1])}<b>${esc(k.name)}</b><small>${k.year}</small></button>`).join('')}</div>`;
   b.onclick=async e=>{const t=e.target.closest('.cam');if(!t)return;const k=CAMS.find(x=>x.id===t.dataset.id);useCam(k);smResetRoll(k);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive){if(!(await smStart()))await smStatic()}else smSkin()};return}
  const film=isFilm(c),t=tplOf(c),list=rollsFor(c);$('smsht').textContent=film?'Load film':'Colour mode';
+ if(t==='instant'){const base0=c.set.roll,packs=[...IXS.map(([v,l])=>({v,l,roll:base0})),{v:'black',l:'Monochrome',roll:'acros'},{v:'cream',l:'Sepia',roll:'sepia'}];
+  $('smsht').textContent='Choose a film pack';const cur0=S.ix||'white';
+  b.innerHTML=`<div class="fpacks">${packs.map((k,i)=>`<button class="fpack" data-i="${i}" aria-pressed="${k.v===cur0&&k.roll===S.roll}"><span class="pk" style="background:${IXBG[k.v]}"><span class="pw"></span></span><b>${esc(k.l)}</b><small>${expOf(c)} exp${k.roll!==base0?' · '+esc(rollOf(k.roll).name):''}</small></button>`).join('')}</div>`;
+  b.onclick=e=>{const q=e.target.closest('.fpack');if(!q)return;const k=packs[+q.dataset.i],ro=rollOf(k.roll);S.roll=ro.id;S.ix=k.v;S.grain=ro.grain;S.hal=ro.hal;S.frm=c.set.frm||S.frm;save();syncAll();
+   if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid=newRoll(c);saveRL();smHint(`${k.l} pack loaded`);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()};return}
  b.innerHTML=(film&&t!=='dispo'&&t!=='instant'?`<div class="opts">${[12,24,36].map(n=>`<button class="opt" data-exp="${n}" aria-pressed="${RL.exp===n}">${n} exp</button>`).join('')}</div>`:'')+
   `<div class="rolls" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${list.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><i style="background:linear-gradient(90deg,${r.c[0]} 50%,${r.c[1]} 50%);height:30px;margin:2px 10px 6px;border-radius:4px"></i><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join('')}</div>`;
  b.onclick=e=>{const x=e.target.closest('[data-exp]');if(x){RL.exp=+x.dataset.exp;for(const o of b.querySelectorAll('[data-exp]'))o.setAttribute('aria-pressed',o===x);return}
@@ -1295,7 +1307,7 @@ async function gallery(id,mode){const m=rollMeta(id);if(!m)return;const b=$('dkb
  b.innerHTML=`<div class="dkg-h"><b>${esc(rollOf(m.roll).name)}</b><span>${esc(c?c.name:'')} · ${shots.length} prints</span>${mode==='peek'?'<em>Sneak peek, this roll is not developed yet</em>':''}</div><div class="dkg" id="dkg"></div>
  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" data-a="open" data-id="${id}">Edit &amp; save in Film Lab</button>${mode==='peek'&&m.status==='done'?`<button class="btn" data-a="dev" data-id="${id}">Develop now</button>`:''}<button class="btn" data-a="back">Back</button></div>`;
  if(!shots.length){$('dkg').innerHTML='<p class="dkm">These shots are no longer on this device.</p>';return}
- const g=$('dkg');for(let i=0;i<shots.length;i++){const sh=shots[i];let bm;try{bm=await createImageBitmap(sh.blob)}catch(e){continue}const p={bmp:bm,date:sh.date,rot:0,flip:false},cv=base(p,560,s);await filmify(cv,p,i,s);
+ const g=$('dkg');for(let i=0;i<shots.length;i++){const sh=shots[i];let bm;try{bm=await createImageBitmap(sh.blob)}catch(e){continue}const p={bmp:bm,date:sh.date,rot:0,flip:false};let cv=base(p,560,s);await filmify(cv,p,i,s);if(s.frm&&s.frm!=='none'&&s.frm!=='half')cv=await framed(cv,p,i,s,560);
   const w=document.createElement('div');w.className='prt';w.style.animationDelay=(i%12*.12)+'s';cv.className='';w.append(cv);const n=document.createElement('small');n.textContent=String(i+1);w.append(n);g.append(w);bm.close&&bm.close()}}
 async function loadRoll(id){const m=rollMeta(id);if(!m)return;$('dkb').innerHTML='<p class="dkm">Loading prints…</p>';const shots=await idbRoll(id);let first=-1;
  for(const sh of shots){try{const bmp=await createImageBitmap(sh.blob),t=mk(Math.round(bmp.width/bmp.height*96),96);t.getContext('2d').drawImage(bmp,0,0,t.width,t.height);

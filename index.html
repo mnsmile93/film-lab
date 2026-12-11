@@ -129,6 +129,8 @@ button,select,input{font:inherit;color:inherit}
 .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .logo{width:28px;height:28px;vertical-align:-4px;margin-right:6px}
 @media(min-width:900px){.logo{width:38px;height:38px;vertical-align:-6px}}
+.camsec{font-size:18px;margin:14px 0 6px;display:flex;align-items:baseline;gap:6px}.camsec small{font:600 13px "Inter Tight",sans-serif;color:var(--mut)}
+#cams>.camsec:first-child,.body>.camsec:first-child{margin-top:4px}
 .cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;padding:4px 0}
 .cam{border:2px solid var(--line);border-radius:14px;background:light-dark(#faf7f2,#191513);padding:8px 4px 8px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s}
 .cam:active{transform:scale(.96)}
@@ -187,7 +189,8 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="row" style="margin:0 0 8px"><button class="btn pri" id="shoot2">Shoot Mode</button><button class="btn" id="darkb">Darkroom</button></div>
       <div class="camhead" id="camhead"></div>
       <div class="cats" id="ccats" role="toolbar" aria-label="Camera types"></div>
-      <div class="cams" id="cams"></div>
+      <div class="cats" id="cbrand" role="toolbar" aria-label="Brand" style="padding-top:0"></div>
+      <div id="cams"></div>
     </div>
     <div class="pane" data-t="film" hidden>
       <div class="search"><input type="search" id="q" placeholder="Search films, e.g. portra, fuji, instax" aria-label="Search films"></div>
@@ -492,7 +495,7 @@ const RES=[['0','Full'],['3264','8 MP'],['2560','5 MP'],['2048','3 MP'],['1280',
 const PALS={none:null,gb:['#0f380f','#306230','#8bac0f','#9bbc0f'],gray:['#1a1a1a','#5c5c5c','#a8a8a8','#f0f0f0'],'1bit':['#151515','#f4f1e8']};
 const OSDS=[['none','None'],['play','VHS PLAY'],['rec','Camcorder REC']];
 const LKS=[['warm','Warm'],['red','Red'],['gold','Golden'],['pink','Pink'],['rainbow','Rainbow'],['burn','Edge burn']];
-const DEF={cat:'all',roll:'portra400',str:100,ev:0,wb:0,tint:0,sat:100,con:0,hil:0,shd:0,fade:0,grain:25,gsz:15,hal:10,bloom:0,vig:30,ca:0,age:0,dust:0,leak:0,lks:'warm',date:true,sfont:'seg',scol:'#ff8a2a',sfmt:'yy',spos:'br',ssz:100,stxt:'',crop:'orig',frm:'none',cap:'',dxi:-1,dxa:50,size:'full',seed:1234,slide:'classic',ix:'',res:0,pix:'smooth',jpg:0,sharp:0,cnoise:0,flash:0,scan:0,bleed:0,track:0,pal:'none',osd:'none',cam:'',ccat:'all'};
+const DEF={cat:'all',roll:'portra400',str:100,ev:0,wb:0,tint:0,sat:100,con:0,hil:0,shd:0,fade:0,grain:25,gsz:15,hal:10,bloom:0,vig:30,ca:0,age:0,dust:0,leak:0,lks:'warm',date:true,sfont:'seg',scol:'#ff8a2a',sfmt:'yy',spos:'br',ssz:100,stxt:'',crop:'orig',frm:'none',cap:'',dxi:-1,dxa:50,size:'full',seed:1234,slide:'classic',ix:'',cbrand:'any',res:0,pix:'smooth',jpg:0,sharp:0,cnoise:0,flash:0,scan:0,bleed:0,track:0,pal:'none',osd:'none',cam:'',ccat:'all'};
 let S={...DEF};
 try{Object.assign(S,JSON.parse(localStorage.getItem('filmlab')||'{}'))}catch(e){}
 if(typeof S.leak==='boolean')S.leak=S.leak?60:0;S.dxi=-1;
@@ -639,7 +642,9 @@ const CAMS=[
  {id:'instaxc',name:'Instax Mini',year:2018,t:'instax',c:['#a9d6e5','#6fa9bd'],g:'film fuji',d:'Credit-card instant',set:{roll:'instax',grain:12,hal:8,vig:30,flash:30,frm:'instax',crop:'4:5',date:false}},
  {id:'holga',name:'Holga 120',year:1982,t:'holga',c:['#151515','#4a4a4a'],g:'film',d:'Plastic lens, heavy vignette',set:{roll:'lomo800',grain:55,hal:16,vig:85,bloom:30,crop:'1:1',frm:'m120',date:false}}
 ];
-const CCATS=[['all','All'],['fuji','Fuji'],['leica','Leica'],['digicam','Digicam'],['phone','Phone'],['game','Game'],['video','Video'],['film','Film']];
+const CCATS=[['all','All'],['film','Film'],['instant','Instant'],['digital','Digital'],['phone','Phone'],['game','Game'],['video','Video']];
+const CBRANDS=[['any','Any brand'],['fuji','Fuji'],['leica','Leica']];
+const CSEC={film:'Film cameras',instant:'Instant cameras',digital:'Digital cameras',phone:'Phones & webcams',game:'Game consoles & computers',video:'Video cameras'};
 /* ---- detailed camera art ---- */
 const hx=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
 const mixc=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
@@ -698,14 +703,19 @@ function camSvg(t,a,b){const u='a'+(++artU),M=`url(#m${u})`,T=`url(#t${u})`,P=`u
  }
  return `<svg viewBox="0 0 120 84" aria-hidden="true">${defs}${shadow}${g}</svg>`}
 
-function drawCams(){$('ccats').innerHTML=CCATS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(l)}</button>`).join('');
- $('cams').innerHTML=CAMS.filter(c=>S.ccat==='all'||c.g.split(' ').includes(S.ccat)).map(c=>`<button class="cam" data-id="${c.id}">${camSvg(c.t,c.c[0],c.c[1])}<b>${esc(c.name)}</b><small>${c.year}</small></button>`).join('');camSync()}
-function camSync(){for(const b of $('ccats').children)b.setAttribute('aria-pressed',b.dataset.k===S.ccat);for(const b of $('cams').children)b.setAttribute('aria-pressed',b.dataset.id===S.cam);
+function camType(c){if(['instant','instax'].includes(c.t))return 'instant';if(/film/.test(c.g))return 'film';const g=c.g.split(' ');if(g.includes('phone'))return 'phone';if(g.includes('game'))return 'game';if(g.includes('video'))return 'video';return 'digital'}
+function camCard(c){return `<button class="cam" data-id="${c.id}" aria-pressed="${c.id===S.cam}">${camSvg(c.t,c.c[0],c.c[1])}<b>${esc(c.name)}</b><small>${c.year}</small></button>`}
+function camGrid(list,type){const types=type==='all'?Object.keys(CSEC):[type];let h='';for(const t of types){const l=list.filter(c=>camType(c)===t);if(!l.length)continue;h+=`<h3 class="camsec">${CSEC[t]} <small>${l.length}</small></h3><div class="cams">${l.map(camCard).join('')}</div>`}return h||'<p class="small">No cameras here.</p>'}
+function drawCams(){if(!CSEC[S.ccat]&&S.ccat!=='all')S.ccat='all';if(!['any','fuji','leica'].includes(S.cbrand))S.cbrand='any';
+ $('ccats').innerHTML=CCATS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(l)}</button>`).join('');
+ $('cbrand').innerHTML=CBRANDS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(l)}</button>`).join('');
+ const list=CAMS.filter(c=>S.cbrand==='any'||c.g.split(' ').includes(S.cbrand));$('cams').innerHTML=camGrid(list,S.ccat);camSync()}
+function camSync(){for(const b of $('ccats').children)b.setAttribute('aria-pressed',b.dataset.k===S.ccat);for(const b of $('cbrand').children)b.setAttribute('aria-pressed',b.dataset.k===(S.cbrand||'any'));for(const b of $('cams').querySelectorAll('.cam'))b.setAttribute('aria-pressed',b.dataset.id===S.cam);
  const c=CAMS.find(c=>c.id===S.cam),r=rollOf(S.roll);
  $('camhead').innerHTML=c?`${camSvg(c.t,c.c[0],c.c[1])}<div><b>${esc(c.name)}</b><span>${c.year} · ${esc(c.d)}</span></div>`:`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="14" y="8" width="52" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg><div><b>Custom look</b><span>${esc(r.name)} · pick a camera for a one-tap setup</span></div>`}
-function useCam(c){const r=rollOf(c.set.roll);S={...DEF,grain:r.grain,hal:r.hal,vig:r.vig??30,...c.set,cam:c.id,cat:S.cat,ccat:S.ccat,size:S.size,seed:S.seed,cap:S.cap,stxt:S.stxt,dxi:S.dxi};save();syncAll();queue()}
+function useCam(c){const r=rollOf(c.set.roll);S={...DEF,grain:r.grain,hal:r.hal,vig:r.vig??30,...c.set,cam:c.id,cat:S.cat,ccat:S.ccat,cbrand:S.cbrand,size:S.size,seed:S.seed,cap:S.cap,stxt:S.stxt,dxi:S.dxi};save();syncAll();queue()}
 $('cams').onclick=e=>{const b=e.target.closest('.cam');if(b)useCam(CAMS.find(c=>c.id===b.dataset.id))};
-$('ccats').onclick=e=>{const b=e.target.closest('.chip');if(b){S.ccat=b.dataset.k;save();drawCams()}};
+$('ccats').onclick=e=>{const b=e.target.closest('.chip');if(b){S.ccat=b.dataset.k;save();drawCams()}};$('cbrand').onclick=e=>{const b=e.target.closest('.chip');if(b){S.cbrand=b.dataset.k;save();drawCams()}};
 
 /* ---- my looks ---- */
 let LOOKS=[];try{LOOKS=JSON.parse(localStorage.getItem('filmlab_looks')||'[]')}catch(e){}
@@ -1180,7 +1190,7 @@ async function openSM(){$('sm').hidden=false;document.body.style.overflow='hidde
  if(!(await smStart()))await smStatic();smSkin();if(RL.left<=0&&isFilm(c))smDone()}
 function closeSM(){smStop();clearInterval(smTimer);$('sm').hidden=true;$('smsheet').hidden=true;document.body.style.overflow='';info();queue()}
 function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=false;
- if(kind==='bag'){$('smsht').textContent='Camera bag';b.innerHTML=`<div class="cams">${CAMS.map(k=>`<button class="cam" data-id="${k.id}" aria-pressed="${k.id===S.cam}">${camSvg(k.t,k.c[0],k.c[1])}<b>${esc(k.name)}</b><small>${k.year}</small></button>`).join('')}</div>`;
+ if(kind==='bag'){$('smsht').textContent='Camera bag';b.innerHTML=camGrid(CAMS,'all');
   b.onclick=async e=>{const t=e.target.closest('.cam');if(!t)return;const k=CAMS.find(x=>x.id===t.dataset.id);useCam(k);smResetRoll(k);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive){if(!(await smStart()))await smStatic()}else smSkin()};return}
  const film=isFilm(c),t=tplOf(c),list=rollsFor(c);$('smsht').textContent=film?'Load film':'Colour mode';
  if(t==='instant'){const base0=c.set.roll,packs=[...IXS.map(([v,l])=>({v,l,roll:base0})),{v:'black',l:'Monochrome',roll:'acros'},{v:'cream',l:'Sepia',roll:'sepia'}];
@@ -1312,7 +1322,7 @@ async function gallery(id,mode){const m=rollMeta(id);if(!m)return;const b=$('dkb
 async function loadRoll(id){const m=rollMeta(id);if(!m)return;$('dkb').innerHTML='<p class="dkm">Loading prints…</p>';const shots=await idbRoll(id);let first=-1;
  for(const sh of shots){try{const bmp=await createImageBitmap(sh.blob),t=mk(Math.round(bmp.width/bmp.height*96),96);t.getContext('2d').drawImage(bmp,0,0,t.width,t.height);
   photos.push({bmp,date:sh.date,name:`${m.cam}_${m.roll}_${String(sh.i+1).padStart(2,'0')}.jpg`,rot:0,flip:false,thumb:t.toDataURL('image/jpeg',.7)});if(first<0)first=photos.length-1}catch(e){}}
- Object.assign(S,DEF,m.set,{size:S.size,cat:S.cat,ccat:S.ccat,dxi:-1});save();syncAll();drawCams();drawRolls();if(first>=0)cur=first;sheet();info();
+ Object.assign(S,DEF,m.set,{size:S.size,cat:S.cat,ccat:S.ccat,cbrand:S.cbrand,dxi:-1});save();syncAll();drawCams();drawRolls();if(first>=0)cur=first;sheet();info();
  $('dark').hidden=true;if(!$('sm').hidden)closeSM();else queue()}
 let delArm='';
 $('dkb').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=t.dataset.id;

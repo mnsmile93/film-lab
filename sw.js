@@ -1,5 +1,5 @@
 // Film Lab offline cache. Bump VERSION after updating index.html.
-const VERSION = 'filmlab-v6';
+const VERSION = 'filmlab-v7';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

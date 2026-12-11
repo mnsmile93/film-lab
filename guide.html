@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film Lab — วิธีใช้</title>
+<style>
+:root{--bg:#f4efe6;--card:#fffdf8;--ink:#2a2420;--mut:#7a6f64;--acc:#c8501e;--acc2:#e9b44c;--line:#e3d9c9}
+@media (prefers-color-scheme:dark){:root{--bg:#171412;--card:#221d19;--ink:#efe7dc;--mut:#a89c8f;--line:#3a322b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans Thai",Sarabun,sans-serif}
+header{padding:36px 20px 22px;text-align:center;background:linear-gradient(160deg,#2a2420,#4a3428);color:#f6ead8}
+header h1{margin:0;font-size:30px;letter-spacing:.5px}
+header h1 span{color:var(--acc2)}
+header p{margin:6px 0 0;opacity:.8}
+.strip{height:14px;background:repeating-linear-gradient(90deg,#111 0 10px,#e9b44c 10px 16px,#111 16px 26px);opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 10px;margin:16px 0;scroll-margin-top:60px}
+h2{margin:0 0 8px;font-size:21px;display:flex;align-items:center;gap:10px}
+h2 .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;display:grid;place-items:center}
+h3{margin:16px 0 4px;font-size:17px}
+ol,ul{padding-left:22px;margin:6px 0 12px}
+li{margin:4px 0}
+b.ui,.ui{font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.tip{background:rgba(233,180,76,.16);border-left:4px solid var(--acc2);border-radius:8px;padding:10px 12px;margin:10px 0 14px;font-size:15px}
+.warn{background:rgba(200,80,30,.12);border-left-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 14px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 14px}
+.grid div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.grid b{display:block;font-size:15px}
+a{color:var(--acc)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎞️ Film <span>Lab</span></h1>
+<p>คู่มือการใช้งาน — แต่งรูปโทนฟิล์ม &amp; ถ่ายแบบกล้องฟิล์ม</p>
+</header>
+<div class="strip"></div>
+<nav>
+<a href="#start">เริ่มต้น</a><a href="#tabs">แท็บต่างๆ</a><a href="#shoot">Shoot Mode</a><a href="#dark">Darkroom</a><a href="#save">บันทึกรูป</a><a href="#app">ติดตั้งแอป</a><a href="#faq">ปัญหาที่พบบ่อย</a>
+</nav>
+<main>
+
+<section id="start">
+<h2><span class="n">1</span>เริ่มต้นใช้งาน</h2>
+<p>Film Lab ใช้ได้ 2 แบบ:</p>
+<table>
+<tr><th></th><th>ใน Claude (artifact)</th><th>เว็บ / แอปบนมือถือ</th></tr>
+<tr><td>เปิดที่ไหน</td><td>แถบด้านข้างของ Claude (ปักหมุดไว้)</td><td><a href="https://mnsmile93.github.io/film-lab/">mnsmile93.github.io/film-lab</a></td></tr>
+<tr><td>กล้องสด</td><td>❌ ใช้ไม่ได้ (ถ่ายผ่านแอปกล้องแทน)</td><td>✅ เห็นภาพสดพร้อมฟิลเตอร์</td></tr>
+<tr><td>บันทึกรูป</td><td>ปุ่ม Save → ดาวน์โหลด</td><td>Save to Photos / Share หรือ Download</td></tr>
+</table>
+<h3>แต่งรูปที่มีอยู่แล้ว</h3>
+<ol>
+<li>แตะพื้นที่รูปตัวอย่างด้านบน แล้วเลือกรูปจากเครื่อง</li>
+<li>เลือกกล้องในแท็บ <b class="ui">Camera</b> — แต่ละกล้องตั้งฟิล์ม เอฟเฟกต์ และกรอบมาให้แล้ว</li>
+<li>ปรับรายละเอียดเพิ่มในแท็บอื่นๆ ได้ตามใจ</li>
+<li>ไปที่แท็บ <b class="ui">Save</b> หรือกดปุ่ม <b class="ui">Save</b> ใต้รูป</li>
+</ol>
+<div class="tip">💡 กด <b class="ui">Compare</b> ใต้รูปเพื่อเทียบก่อน/หลังแบบแบ่งครึ่ง และใช้ <b class="ui">↶</b> <b class="ui">↷</b> เพื่อย้อนกลับ/ทำซ้ำ</div>
+</section>
+
+<section id="tabs">
+<h2><span class="n">2</span>แท็บต่างๆ</h2>
+<h3>📷 Camera — เลือกกล้อง</h3>
+<p>มีกล้องกว่า 100 รุ่น แบ่งหมวดด้วยปุ่มด้านบน และกรองยี่ห้อได้จากเมนู Brand</p>
+<div class="grid">
+<div><b>Film</b>ม้วนฟิล์ม ต้องล้างก่อนดู</div>
+<div><b>Instant</b>Instax / Polaroid ได้รูปทันที</div>
+<div><b>Digital</b>กล้องดิจิตอลยุคเก่า</div>
+<div><b>Phone</b>มือถือ &amp; เว็บแคม</div>
+<div><b>Game</b>เกมคอนโซล &amp; คอม</div>
+<div><b>Video</b>กล้องวิดีโอ / VHS</div>
+</div>
+<p>ยี่ห้อ: Canon, Fuji, Kodak, Leica, Lumix, Nikon, Olympus, Pentax, Ricoh, Sony, Yashica และอื่นๆ</p>
+
+<h3>🎞️ Film — เลือกม้วนฟิล์ม</h3>
+<p>ฟิล์มประมาณ 78 แบบ แบ่งกลุ่ม Kodak, Fuji, Japan, Leica, Instant, Cine, Lomo, Digital และ B&amp;W (ขาวดำ) แตะไอคอนกลักฟิล์มเพื่อเลือก (กลุ่ม Digital เป็นไอคอน SD card) · ปุ่ม <b class="ui">Surprise me</b> สุ่มลุคให้</p>
+
+<h3>🎚️ Adjust — ปรับแสงสี</h3>
+<p>ปรับความสว่าง คอนทราสต์ สีสัน อุณหภูมิสี ฯลฯ ทับบนโทนฟิล์ม</p>
+
+<h3>✨ Effects — เอฟเฟกต์</h3>
+<ul>
+<li><b>ฟิล์ม:</b> Grain (เม็ดฟิล์ม), Halation, Bloom, Vignette, Lens fringe, Expired, Dust, Flash, Light leak (เลือกสไตล์ได้)</li>
+<li><b>Digital &amp; video:</b> ลดความละเอียด, JPEG crunch, Oversharpen, Noise, Scanlines, Colour bleed, Tape glitch, Palette, ตัว REC/VHS</li>
+<li><b class="ui">Shuffle leak &amp; dust</b> — สุ่มตำแหน่งแสงรั่วและฝุ่นใหม่</li>
+</ul>
+
+<h3>📅 Date — ตัวเลขวันที่</h3>
+<p>ใส่วันที่แบบกล้องฟิล์ม เลือกฟอนต์ (7-segment, LCD, Dot matrix, Pixel, Typewriter, ลายมือ ฯลฯ) รูปแบบวันที่ สี และตำแหน่ง</p>
+
+<h3>🖼️ Frame — กรอบรูป</h3>
+<ul>
+<li>กรอบบาง, ขาว, มุมมน, Instant print, <b>Instax mini / wide</b>, 35mm strip, 120, Negative, Half-frame, Cinema, Postcard, Pixel console</li>
+<li><b>Slide</b> — กรอบสไลด์ 17 แบบ (แนว SlideTag และสไลด์วินเทจ) ใส่ข้อความ Caption ได้</li>
+<li><b>Instant film style</b> — ลาย Instax 14 แบบ + Monochrome / Sepia</li>
+</ul>
+
+<h3>✂️ Edit — ครอปและหมุน</h3>
+<ul>
+<li>เลือกสัดส่วน Crop แล้วกด <b class="ui">Move &amp; zoom crop</b> — ลากเพื่อเลื่อน จีบนิ้วเพื่อซูม กด <b class="ui">Done</b></li>
+<li><b class="ui">↺ Left</b> <b class="ui">↻ Right</b> <b class="ui">⇋ Flip</b> หมุน/กลับด้าน</li>
+<li><b>Double exposure</b> — เลือกรูปที่สองมาซ้อน</li>
+</ul>
+
+<h3>⭐ Looks — ลุคของฉัน</h3>
+<p>กด <b class="ui">Save look</b> เก็บการตั้งค่าปัจจุบันไว้ใช้ซ้ำ แตะลุคเพื่อใช้กับรูปอื่น</p>
+
+<h3>💾 Save — บันทึก</h3>
+<p>บันทึกรูปเดียว, <b class="ui">Save all</b> หลายรูปพร้อมกัน, หรือ <b class="ui">Contact sheet</b> รวมทุกรูปเป็นแผ่นเดียว · ด้านล่างแสดงเลขเวอร์ชันของแอป</p>
+</section>
+
+<section id="shoot">
+<h2><span class="n">3</span>Shoot Mode — ถ่ายแบบกล้องจริง</h2>
+<p>แตะรูปกล้องเพื่อเข้าโหมดถ่าย หน้าจอจะเปลี่ยนเป็นหน้าตาของกล้องรุ่นนั้น พร้อมเสียงชัตเตอร์และเสียงขึ้นฟิล์ม</p>
+<ol>
+<li>กด <b class="ui">Bag</b> เพื่อเลือกกล้อง และ <b class="ui">Rolls</b> เพื่อเลือก/เปลี่ยนม้วนฟิล์ม</li>
+<li>กดปุ่มชัตเตอร์เพื่อถ่าย ตัวนับจะบอกจำนวนรูปที่เหลือ</li>
+<li><b>กล้องฟิล์มแบบมีคันโยก</b> (เช่น Leica M6) — ต้องโยกคันขึ้นฟิล์มก่อนถ่ายรูปต่อไป · <b>กล้องคอมแพค</b> (เช่น Contax T2) ขึ้นฟิล์มอัตโนมัติ</li>
+<li>ใช้ <b class="ui">⚡ Flash</b>, <b class="ui">⇄</b> สลับกล้องหน้า/หลัง, <b class="ui">🔊</b> ปิด/เปิดเสียง</li>
+</ol>
+<table>
+<tr><th>ประเภทกล้อง</th><th>ได้รูปเมื่อไหร่</th></tr>
+<tr><td>Film</td><td>ถ่ายจนหมดม้วน แล้วไปล้างใน Darkroom (หรือแอบดูก่อนได้)</td></tr>
+<tr><td>Instant</td><td>ได้รูปทันที — ต้องใส่แพ็คฟิล์ม (เลือกลายกรอบได้)</td></tr>
+<tr><td>Digital / Phone / Game / Video</td><td>ได้รูปทันที</td></tr>
+</table>
+<div class="tip">📱 ถือมือถือแนวนอนจะได้ภาพเต็มเซนเซอร์ ไม่โดนครอป · ถือแนวตั้งจะครอปด้านข้างนิดหน่อย</div>
+<div class="tip warn">ใน Claude กล้องสดใช้ไม่ได้ — จะเปิดแอปกล้องของมือถือให้ถ่ายแทน ถ้าอยากเห็นภาพสดให้ใช้เวอร์ชันเว็บ</div>
+</section>
+
+<section id="dark">
+<h2><span class="n">4</span>Darkroom — ล้างฟิล์ม</h2>
+<p>เปิดจากปุ่ม <b class="ui">Darkroom</b> ในแท็บ Camera แบ่งเป็น 3 ส่วน:</p>
+<ul>
+<li><b>In the camera</b> — ม้วนที่ยังถ่ายอยู่</li>
+<li><b>Waiting to develop</b> — ม้วนที่ถ่ายครบแล้ว กด <b class="ui">Develop now</b> เพื่อล้าง</li>
+<li><b>Developed</b> — ม้วนที่ล้างแล้ว แตะเพื่อดู/แต่งต่อ/บันทึก</li>
+</ul>
+<p>เมื่อถ่ายหมดม้วน จะมีให้เลือก <b class="ui">Develop now</b>, <b class="ui">Load new film</b> หรือ <b class="ui">Later</b> · อยากดูก่อนครบม้วนกด <b class="ui">Peek</b> ที่ม้วนนั้นใน Darkroom</p>
+<div class="tip">💡 รูปในม้วนเก็บไว้ในเครื่องนั้นๆ (ในเบราว์เซอร์/แอป) — ถ้าล้างข้อมูลเบราว์เซอร์รูปที่ยังไม่บันทึกจะหาย</div>
+</section>
+
+<section id="save">
+<h2><span class="n">5</span>บันทึกรูปลงมือถือ</h2>
+<ul>
+<li><b>แอปเว็บ:</b> กด Save → <b class="ui">Save to Photos / Share</b> แล้วเลือก Photos/Gallery หรือส่งต่อแอปอื่น · หรือ <b class="ui">Download</b> ลงโฟลเดอร์ดาวน์โหลด</li>
+<li><b>ใน Claude:</b> กด Save แล้วรูปจะถูกดาวน์โหลด</li>
+</ul>
+</section>
+
+<section id="app">
+<h2><span class="n">6</span>ติดตั้งเป็นแอปบน Android</h2>
+<ol>
+<li>เปิด <a href="https://mnsmile93.github.io/film-lab/">mnsmile93.github.io/film-lab</a> ใน Chrome</li>
+<li>กดเมนู ⋮ → <b class="ui">Add to Home screen</b> / <b class="ui">Install app</b></li>
+<li>ครั้งแรกที่เข้า Shoot Mode ให้กด <b>อนุญาต</b> การใช้กล้อง</li>
+</ol>
+<p><b>อัปเดตแอป:</b> ทุกครั้งที่มีเวอร์ชันใหม่ รอประมาณ 10 นาที ปิดแอปแล้วเปิดใหม่ เช็กเลขเวอร์ชันที่ท้ายแท็บ Save</p>
+</section>
+
+<section id="faq">
+<h2><span class="n">7</span>ปัญหาที่พบบ่อย</h2>
+<h3>กล้องไม่ขึ้น / จอดำ</h3>
+<p>ตรวจว่าอนุญาตกล้องแล้ว (Settings ของ Chrome → Site settings → Camera) และไม่มีแอปอื่นใช้กล้องอยู่ ถ้าอยู่ใน Claude ภาพสดจะใช้ไม่ได้อยู่แล้ว</p>
+<h3>ภาพแนวตั้งดูเหมือนถูกซูม</h3>
+<p>กล้องมือถือส่งภาพแนวนอนมาเสมอ เวลาถือแนวตั้งจึงต้องครอปด้านข้าง ลองถือแนวนอนจะเห็นภาพกว้างที่สุด</p>
+<h3>ยังเป็นเวอร์ชันเก่า</h3>
+<p>ปิดแอปให้สนิทแล้วเปิดใหม่ (อาจต้อง 2 ครั้ง) และดูเลขเวอร์ชันท้ายแท็บ Save</p>
+<h3>อยากเริ่มม้วนใหม่</h3>
+<p>กด <b class="ui">Rolls</b> ใน Shoot Mode เพื่อเปลี่ยนม้วน หรือ <b class="ui">Load new film</b> ตอนถ่ายหมดม้วน</p>
+</section>
+
+<footer>Film Lab · คู่มือการใช้งาน</footer>
+</main>
+</body>
+</html>

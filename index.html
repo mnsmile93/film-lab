@@ -642,10 +642,54 @@ const CAMS=[
  {id:'dispo',name:'Disposable',year:1995,t:'dispo',c:['#f6c400','#1f8a4c'],g:'film',d:'27 exposures, flash',set:{roll:'disposable',grain:60,hal:14,flash:60,vig:55,date:true,sfont:'seg'}},
  {id:'sx70',name:'Polaroid SX-70',year:1972,t:'instant',c:['#ece9e2','#3a3a3a'],g:'film',d:'Square instant print',set:{roll:'polaroidsx70',grain:18,hal:12,vig:40,frm:'polaroid',crop:'1:1',date:false}},
  {id:'instaxc',name:'Instax Mini',year:2018,t:'instax',c:['#a9d6e5','#6fa9bd'],g:'film fuji',d:'Credit-card instant',set:{roll:'instax',grain:12,hal:8,vig:30,flash:30,frm:'instax',crop:'4:5',date:false}},
+ {id:'ektarh35',name:'Kodak Ektar H35',year:2022,t:'half',c:['#e9c64a','#2a2a2a'],g:'film kodak',d:'Half-frame, double the shots',set:{roll:'ultramax400',grain:40,hal:12,flash:30,vig:30,frm:'half',date:false}},
+ {id:'snapic',name:'Kodak Snapic A1',year:2024,t:'filmc',c:['#f2b21b','#2a2a2a'],g:'film kodak',d:'Point and shoot, Gold 200',set:{roll:'gold200',grain:35,hal:12,flash:40,vig:30,date:true,sfont:'seg'}},
+ {id:'funsaver',name:'Kodak FunSaver',year:1988,t:'dispo',c:['#f6c400','#d7261e'],g:'film kodak',d:'Yellow disposable, Ultramax',set:{roll:'ultramax400',grain:55,hal:12,flash:60,vig:55,date:true,sfont:'seg'}},
+ {id:'instamatic',name:'Kodak Instamatic',year:1963,t:'compact',c:['#2a2a2c','#c9ccd1'],g:'film kodak',d:'Square 126 cartridge',set:{roll:'ektachrome',grain:25,hal:8,fade:20,vig:40,crop:'1:1',frm:'white',date:false}},
+ {id:'retina',name:'Kodak Retina',year:1954,t:'range',c:['#d4d6d9','#1d1d1d'],g:'film kodak',d:'Folding rangefinder, Kodachrome',set:{roll:'kodachrome',grain:12,hal:4,vig:30,frm:'slide',date:false}},
+ {id:'charmera',name:'Kodak Charmera',year:2025,t:'slim',c:['#f6c400','#d7261e'],g:'digicam kodak',d:'Keychain camera, tiny sensor',set:{roll:'ccdwarm',...DG,res:1440,jpg:40,sharp:20,cnoise:30,bloom:10,vig:30,...ST,sfmt:'yy'}},
+ {id:'dc4800',name:'Kodak DC4800',year:2000,t:'compact',c:['#3a3a3d','#8a8f97'],g:'digicam kodak',d:'3 MP CCD, Kodak colour',set:{roll:'ccdwarm',...DG,res:2160,jpg:30,sharp:25,cnoise:25,vig:20,sat:115,date:false}},
+ {id:'om1',name:'Olympus OM-1',year:1972,t:'slr',c:['#d8d9dc','#1e1e1e'],g:'film olympus',d:'Compact SLR, Portra 400',set:{roll:'portra400',grain:25,hal:10,vig:25,frm:'strip',date:false}},
+ {id:'trip35',name:'Olympus Trip 35',year:1967,t:'filmc',c:['#c9ccd1','#1e1e1e'],g:'film olympus',d:'Selenium-cell travel camera',set:{roll:'gold200',grain:35,hal:12,vig:35,date:false}},
+ {id:'xa',name:'Olympus XA',year:1979,t:'round',c:['#2a2a2c','#4a4a4e'],g:'film olympus',d:'Pocket rangefinder, clamshell',set:{roll:'portra400',grain:30,hal:10,vig:30,date:false}},
+ {id:'ep7',name:'Olympus PEN E-P7',year:2021,t:'mless',c:['#e9e6df','#5a4a3a'],g:'digital olympus',d:'Retro digital, soft colour',set:{roll:'astia',grain:10,hal:6,vig:20,date:false}},
+ {id:'em10',name:'Olympus OM-D E-M10',year:2014,t:'mless',c:['#c9ccd1','#1e1e1e'],g:'digital olympus',d:'Micro Four Thirds, vivid',set:{roll:'provia100',grain:6,hal:4,vig:10,date:false}},
+ {id:'c2020',name:'Olympus C-2020',year:1999,t:'compact',c:['#3a3a3d','#8a8f97'],g:'digicam olympus',d:'2 MP CCD, very Y2K',set:{roll:'ccdwarm',...DG,res:1600,jpg:35,sharp:25,cnoise:25,vig:20,...ST,sfmt:'mdy'}},
+ {id:'lx3',name:'Lumix LX3',year:2008,t:'compact',c:['#1d1d1f','#3a3a3d'],g:'digicam lumix',d:'Bright-lens CCD compact',set:{roll:'ccdcool',...DG,res:3648,jpg:20,sharp:30,cnoise:15,vig:15,date:false}},
+ {id:'fz5',name:'Lumix FZ5',year:2005,t:'compact',c:['#2a2a2c','#6b6f77'],g:'digicam lumix',d:'12x zoom bridge, CCD',set:{roll:'ccdvivid',...DG,res:2560,jpg:30,sharp:35,cnoise:20,vig:15,date:false}},
+ {id:'gf1',name:'Lumix GF1',year:2009,t:'mless',c:['#c9ccd1','#1d1d1f'],g:'digital lumix',d:'Early mirrorless, muted colour',set:{roll:'classicchrome',grain:12,hal:4,res:4000,cnoise:10,vig:15,date:false}},
+ {id:'lx100',name:'Lumix LX100 II',year:2018,t:'leicaq',c:['#1d1d1f','#3a3a3d'],g:'digital lumix',d:'Leica-style lens, rich tones',set:{roll:'leicavivid',grain:8,hal:4,vig:25,date:false}},
+ {id:'s5',name:'Lumix S5',year:2020,t:'mless',c:['#1d1d1f','#2c2c2e'],g:'digital lumix',d:'Cinema-like look',set:{roll:'eterna',grain:15,hal:8,vig:15,crop:'16:9',date:false}},
+ {id:'fm2',name:'Nikon FM2',year:1982,t:'slr',c:['#d8d9dc','#1e1e1e'],g:'film nikon',d:'All-mechanical SLR, Portra 160',set:{roll:'portra160',grain:18,hal:8,vig:25,frm:'strip',date:false}},
+ {id:'f3',name:'Nikon F3',year:1980,t:'slr',c:['#1d1d1f','#121214'],g:'film nikon',d:'Pro SLR, Tri-X',set:{roll:'trix400',grain:65,vig:30,frm:'negative',date:false}},
+ {id:'35ti',name:'Nikon 35Ti',year:1993,t:'filmc',c:['#c3a56b','#7d6538'],g:'film nikon',d:'Titanium compact with dials',set:{roll:'portra400',grain:25,hal:10,vig:25,date:true,sfont:'seg'}},
+ {id:'l35af',name:'Nikon L35AF',year:1983,t:'filmc',c:['#2a2a2c','#56565c'],g:'film nikon',d:'Pikaichi point and shoot',set:{roll:'superia400',grain:40,hal:10,flash:30,vig:30,date:false}},
+ {id:'cp4500',name:'Nikon Coolpix 4500',year:2002,t:'compact',c:['#3a3a3d','#8a8f97'],g:'digicam nikon',d:'Swivel 4 MP CCD',set:{roll:'ccdcool',...DG,res:2272,jpg:30,sharp:30,cnoise:22,vig:15,...ST,sfmt:'dmy'}},
+ {id:'d70',name:'Nikon D70',year:2004,t:'slr',c:['#1d1d1f','#2c2c2e'],g:'digital nikon',d:'CCD DSLR, warm skin',set:{roll:'ccdwarm',...DG,res:3008,jpg:15,sharp:20,cnoise:15,vig:15,date:false}},
+ {id:'zf',name:'Nikon Zf',year:2023,t:'slr',c:['#c9ccd1','#1e1e1e'],g:'digital nikon',d:'Retro mirrorless, film-ish',set:{roll:'nostalgicneg',grain:12,hal:6,vig:20,date:false}},
+ {id:'ae1',name:'Canon AE-1',year:1976,t:'slr',c:['#d8d9dc','#1e1e1e'],g:'film canon',d:'Best-selling SLR, Gold 200',set:{roll:'gold200',grain:35,hal:12,vig:25,frm:'strip',date:false}},
+ {id:'autoboy',name:'Canon Autoboy',year:1979,t:'filmc',c:['#2a2a2c','#d7261e'],g:'film canon',d:'Auto-focus compact, flash',set:{roll:'superia400',grain:40,hal:10,flash:40,vig:30,date:true,sfont:'seg'}},
+ {id:'canonet',name:'Canonet QL17',year:1972,t:'range',c:['#d4d6d9','#1d1d1d'],g:'film canon',d:'Rangefinder, HP5',set:{roll:'hp5',grain:55,vig:30,date:false}},
+ {id:'g9',name:'Canon PowerShot G9',year:2007,t:'compact',c:['#1d1d1f','#8a8f97'],g:'digicam canon',d:'12 MP CCD enthusiast compact',set:{roll:'ccdwarm',...DG,res:4000,jpg:20,sharp:30,cnoise:15,vig:15,date:false}},
+ {id:'sx740',name:'Canon SX740 HS',year:2018,t:'slim',c:['#1d1d1f','#bfc2c7'],g:'digicam canon',d:'40x travel zoom',set:{roll:'ccdwarm',...DG,sharp:15,jpg:10,cnoise:8,vig:10,date:false}},
+ {id:'eos5d',name:'Canon EOS 5D',year:2005,t:'slr',c:['#1d1d1f','#2c2c2e'],g:'digital canon',d:'First full-frame for everyone',set:{roll:'ccdwarm',...DG,res:4368,jpg:10,sharp:15,cnoise:8,vig:15,date:false}},
+ {id:'rx100',name:'Sony RX100',year:2012,t:'slim',c:['#1d1d1f','#3a3a3d'],g:'digicam sony',d:'1-inch pocket compact',set:{roll:'ccdcool',...DG,res:5472,jpg:10,sharp:20,cnoise:8,vig:10,date:false}},
+ {id:'a7c',name:'Sony a7C',year:2020,t:'mless',c:['#c9ccd1','#1d1d1f'],g:'digital sony',d:'Full-frame, clean and cool',set:{roll:'provia100',grain:5,hal:4,vig:10,wb:-8,date:false}},
+ {id:'gr3',name:'Ricoh GR III',year:2019,t:'slim',c:['#1d1d1f','#2c2c2e'],g:'digital ricoh',d:'Street snapper, Positive Film',set:{roll:'ektachrome',grain:12,hal:4,vig:25,sat:115,date:false}},
+ {id:'grbw',name:'Ricoh GR (Hi-Contrast)',year:2013,t:'slim',c:['#1d1d1f','#2c2c2e'],g:'digital ricoh',d:'Gritty black & white',set:{roll:'trix400',grain:75,vig:45,con:30,date:false}},
+ {id:'gr1',name:'Ricoh GR1',year:1996,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film ricoh',d:'Film GR, Tri-X',set:{roll:'trix400',grain:65,vig:30,date:true,sfont:'seg'}},
+ {id:'pentax17',name:'Pentax 17',year:2024,t:'half',c:['#2a2a2c','#bfc2c7'],g:'film pentax',d:'New half-frame film camera',set:{roll:'portra400',grain:30,hal:10,vig:25,frm:'half',date:false}},
+ {id:'espio',name:'Pentax Espio',year:1993,t:'filmc',c:['#c9ccd1','#3a3a3d'],g:'film pentax',d:'Zoom compact, Superia',set:{roll:'superia400',grain:40,hal:10,flash:30,vig:30,date:true,sfont:'seg'}},
+ {id:'x700',name:'Minolta X-700',year:1981,t:'slr',c:['#1d1d1f','#3a3a3d'],g:'film minolta',d:'Program SLR, Portra 160',set:{roll:'portra160',grain:18,hal:8,vig:25,date:false}},
+ {id:'bigmini',name:'Konica Big Mini',year:1989,t:'filmc',c:['#2a2a2c','#bfc2c7'],g:'film konica',d:'Japanese pocket compact',set:{roll:'centuria',grain:35,hal:10,vig:30,date:true,sfont:'seg'}},
+ {id:'yashicat4',name:'Yashica T4',year:1990,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Sharp Zeiss-lens compact',set:{roll:'portra400',grain:25,hal:10,vig:25,flash:20,date:false}},
  {id:'holga',name:'Holga 120',year:1982,t:'holga',c:['#151515','#4a4a4a'],g:'film',d:'Plastic lens, heavy vignette',set:{roll:'lomo800',grain:55,hal:16,vig:85,bloom:30,crop:'1:1',frm:'m120',date:false}}
 ];
 const CCATS=[['all','All'],['film','Film'],['instant','Instant'],['digital','Digital'],['phone','Phone'],['game','Game'],['video','Video']];
-const CBRANDS=[['any','Any brand'],['fuji','Fuji'],['leica','Leica']];
+const CBRANDS=[['any','Any brand'],['canon','Canon'],['fuji','Fuji'],['kodak','Kodak'],['leica','Leica'],['lumix','Lumix'],['nikon','Nikon'],['olympus','Olympus'],['pentax','Pentax'],['ricoh','Ricoh'],['sony','Sony'],['other','Other']];
+{const BR={ixus70:'canon',cybershot:'sony',coolpix:'nikon',exilim:'casio',mjudig:'olympus',easyshare:'kodak',mavica:'sony',razr:'motorola',n95:'nokia',k800:'sony',iphone3g:'apple',contax:'contax',mju2:'olympus',k1000:'pentax',pen:'olympus',dispo:'generic',holga:'holga',sx70:'polaroid',party:'generic',pinkflip:'generic',webcam:'generic',gbcam:'generic',gbgray:'generic',dsi:'generic',mac1bit:'generic',vhs:'generic',hi8:'sony',minidv:'generic'};
+ for(const c of CAMS){if(BR[c.id]&&!c.g.includes(BR[c.id]))c.g+=' '+BR[c.id]}}
+const BRANDK=['canon','fuji','kodak','leica','lumix','nikon','olympus','pentax','ricoh','sony'];
 const CSEC={film:'Film cameras',instant:'Instant cameras',digital:'Digital cameras',phone:'Phones & webcams',game:'Game consoles & computers',video:'Video cameras'};
 /* ---- detailed camera art ---- */
 const hx=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
@@ -708,10 +752,10 @@ function camSvg(t,a,b){const u='a'+(++artU),M=`url(#m${u})`,T=`url(#t${u})`,P=`u
 function camType(c){if(['instant','instax'].includes(c.t))return 'instant';if(/film/.test(c.g))return 'film';const g=c.g.split(' ');if(g.includes('phone'))return 'phone';if(g.includes('game'))return 'game';if(g.includes('video'))return 'video';return 'digital'}
 function camCard(c){return `<button class="cam" data-id="${c.id}" aria-pressed="${c.id===S.cam}">${camSvg(c.t,c.c[0],c.c[1])}<b>${esc(c.name)}</b><small>${c.year}</small></button>`}
 function camGrid(list,type){const types=type==='all'?Object.keys(CSEC):[type];let h='';for(const t of types){const l=list.filter(c=>camType(c)===t);if(!l.length)continue;h+=`<h3 class="camsec">${CSEC[t]} <small>${l.length}</small></h3><div class="cams">${l.map(camCard).join('')}</div>`}return h||'<p class="small">No cameras here.</p>'}
-function drawCams(){if(!CSEC[S.ccat]&&S.ccat!=='all')S.ccat='all';if(!['any','fuji','leica'].includes(S.cbrand))S.cbrand='any';
+function drawCams(){if(!CSEC[S.ccat]&&S.ccat!=='all')S.ccat='all';if(!CBRANDS.some(b=>b[0]===S.cbrand))S.cbrand='any';
  $('ccats').innerHTML=CCATS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(l)}</button>`).join('');
  $('cbrand').innerHTML=CBRANDS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(l)}</button>`).join('');
- const list=CAMS.filter(c=>S.cbrand==='any'||c.g.split(' ').includes(S.cbrand));$('cams').innerHTML=camGrid(list,S.ccat);camSync()}
+ const list=CAMS.filter(c=>{const g=c.g.split(' ');return S.cbrand==='any'||(S.cbrand==='other'?!BRANDK.some(b=>g.includes(b)):g.includes(S.cbrand))});$('cams').innerHTML=camGrid(list,S.ccat);camSync()}
 function camSync(){for(const b of $('ccats').children)b.setAttribute('aria-pressed',b.dataset.k===S.ccat);for(const b of $('cbrand').children)b.setAttribute('aria-pressed',b.dataset.k===(S.cbrand||'any'));for(const b of $('cams').querySelectorAll('.cam'))b.setAttribute('aria-pressed',b.dataset.id===S.cam);
  const c=CAMS.find(c=>c.id===S.cam),r=rollOf(S.roll);
  $('camhead').innerHTML=c?`${camSvg(c.t,c.c[0],c.c[1])}<div><b>${esc(c.name)}</b><span>${c.year} · ${esc(c.d)}</span></div>`:`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="14" y="8" width="52" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg><div><b>Custom look</b><span>${esc(r.name)} · pick a camera for a one-tap setup</span></div>`}

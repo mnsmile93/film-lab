@@ -359,6 +359,8 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 .pk{display:block;width:44px;height:58px;border-radius:5px;padding:5px 5px 14px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .pw{display:block;width:100%;height:100%;border-radius:1px;background:linear-gradient(160deg,#4a6b8a,#222)}
 .fpack b{font-size:12.5px;line-height:1.2}.fpack small{font-size:11px;color:var(--mut)}
+#smcv.devp{animation:devp 3.2s ease-out}
+@keyframes devp{0%{filter:brightness(1.7) contrast(.15) sepia(.5) saturate(.4)}60%{filter:brightness(1.15) contrast(.75) sepia(.15)}100%{filter:none}}
 .dk-dev{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#120303}
 .dk-dev[hidden]{display:none}
 .tray{width:220px;height:140px;border-radius:10px;background:linear-gradient(180deg,#3a0f0b,#1c0605);box-shadow:inset 0 6px 18px #000,0 0 40px rgba(255,40,20,.35);display:flex;align-items:center;justify-content:center}
@@ -1086,7 +1088,7 @@ async function shoot(){const v=$('vid');if(!v.videoWidth)return;snd();const fx=$
  photos.push({bmp,date:nowArr(),name:`SHOT_${String(photos.length+1).padStart(3,'0')}.jpg`,rot:0,flip:false,thumb:t.toDataURL('image/jpeg',.7)});cur=photos.length-1;sheet();info();dxList();
  $('lname2').textContent=`${lookName()} · ${photos.length} shot${photos.length>1?'s':''}`}
 $('shoot').onclick=()=>{if(LIVE)startLive();else{snd();$('capin').click()}};
-$('capin').onchange=e=>{const f=[...e.target.files];e.target.value='';if(smPending){smPending=false;if(!f.length)return;const cc=curCam();if(cc&&isFilm(cc)){smHint('Saving to the roll…');shrink(f[0]).then(storeShot).then(()=>{smAfter();smHint('Shot on the roll')}).catch(()=>smHint('Could not read that photo'))}else add(f).then(()=>{smAfter();smStatic()})}else add(f)};
+$('capin').onchange=e=>{const f=[...e.target.files];e.target.value='';if(smPending){smPending=false;if(!f.length)return;const cc=curCam();if(cc&&hideRoll(cc)){smHint('Saving to the roll…');shrink(f[0]).then(storeShot).then(()=>{smAfter();smHint('Shot on the roll')}).catch(()=>smHint('Could not read that photo'))}else add(f).then(()=>{smAfter();smStatic().then(()=>{if(cc&&!hideRoll(cc)&&isFilm(cc)){const cv=$('smcv');cv.classList.remove('devp');void cv.offsetWidth;cv.classList.add('devp');smHint('Print ready, it is in your photos')}})})}else add(f)};
 $('shutter').onclick=shoot;$('lclose').onclick=stopLive;
 $('lflip').onclick=()=>{facing=facing==='user'?'environment':'user';if(stream)stream.getTracks().forEach(t=>t.stop());startLive()};
 const app=document.querySelector('.app');
@@ -1133,6 +1135,7 @@ const SMK='filmlab_roll';let RL={cam:'',exp:24,left:24,wound:true};try{Object.as
 const saveRL=()=>{try{localStorage.setItem(SMK,JSON.stringify(RL))}catch(e){}};
 const curCam=()=>CAMS.find(c=>c.id===S.cam);
 const isFilm=c=>/film/.test(c.g)||c.id==='xhalf';
+const hideRoll=c=>isFilm(c)&&!['instant','instax'].includes(c.t);
 function tplOf(c){const d=!isFilm(c);switch(c.t){case 'range':case 'x100':return 'range';case 'leicaq':case 'slr':case 'mless':return d?'evf':'slr';case 'half':return 'compact';case 'filmc':case 'round':case 'compact':return d?'lcd':'compact';case 'slim':case 'floppy':return 'lcd';case 'flip':case 'candy':case 'smart':case 'webcam':return 'phone';case 'gb':case 'ds':case 'mac':return 'pixel';case 'vhs':case 'camcorder':return 'video';case 'dispo':case 'holga':return 'dispo';case 'instant':case 'instax':return 'instant'}return 'compact'}
 const skinOf=t=>({range:'film',slr:'film',compact:'film',evf:'film',instant:'film',dispo:'plastic',lcd:'plastic',phone:'plastic',pixel:'pixel',video:'video'}[t]);
 function expOf(c){const t=tplOf(c);if(!isFilm(c))return 999;if(t==='dispo')return 27;if(t==='instant')return c.t==='instax'?10:8;return RL.exp&&RL.exp<100?RL.exp:24}
@@ -1170,7 +1173,7 @@ function smCount(){const c=curCam();if(!c)return;const v=isFilm(c)?String(RL.lef
  $('smwind').classList.toggle('need',isFilm(c)&&!RL.wound&&RL.left>0);$('smsub').textContent=isFilm(c)?`${rollOf(S.roll).name} · ${RL.left} left`:`${rollOf(S.roll).name}`}
 function smFit(w,h){const vf=$('smvf'),pad=$('sm').dataset.tpl==='dispo'?0.62:1,bw=(vf.clientWidth-8)*pad,bh=(vf.clientHeight-8)*pad,k=Math.min(bw/w,bh/h),p=$('smpic');p.style.width=Math.floor(w*k)+'px';p.style.height=Math.floor(h*k)+'px'}
 async function smStatic(){const cc=curCam(),msg=$('smmsg');
- if(cc&&isFilm(cc)){const [,,w0,h0]=cropRect(1200,800,S.crop),cv=$('smcv');cv.width=Math.round(w0);cv.height=Math.round(h0);const x=cv.getContext('2d'),g=x.createRadialGradient(cv.width/2,cv.height/2,0,cv.width/2,cv.height/2,cv.width*.7);g.addColorStop(0,'#3a342c');g.addColorStop(1,'#060505');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);
+ if(cc&&hideRoll(cc)){const [,,w0,h0]=cropRect(1200,800,S.crop),cv=$('smcv');cv.width=Math.round(w0);cv.height=Math.round(h0);const x=cv.getContext('2d'),g=x.createRadialGradient(cv.width/2,cv.height/2,0,cv.width/2,cv.height/2,cv.width*.7);g.addColorStop(0,'#3a342c');g.addColorStop(1,'#060505');x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);
   const id=x.getImageData(0,0,cv.width,cv.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*16;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(id,0,0);
   msg.innerHTML='Tap here or the shutter to open your camera<small>You aim with your phone camera. Each shot goes onto the roll and stays hidden until you develop it.</small>';msg.hidden=false;smFit(cv.width,cv.height);return}
  msg.hidden=true;const p=src(),b=base(p,1000,S);await filmify(b,p,Math.max(cur,0),S,true);const cv=$('smcv');cv.width=b.width;cv.height=b.height;cv.getContext('2d').drawImage(b,0,0);smFit(b.width,b.height)}
@@ -1181,10 +1184,10 @@ function smLoop(){smRaf=requestAnimationFrame(smLoop);const now=performance.now(
 async function smStart(){if(!LIVE){smLive=false;return false}$('smmsg').hidden=true;try{smStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:smFacing,width:{ideal:1920},height:{ideal:1440}},audio:false})}catch(e){smLive=false;return false}
  const v=$('smvid');v.srcObject=smStream;try{await v.play()}catch(e){}smLive=true;cancelAnimationFrame(smRaf);smLoop();return true}
 function smStop(){cancelAnimationFrame(smRaf);if(smStream)smStream.getTracks().forEach(t=>t.stop());smStream=null;smLive=false}
-function smResetRoll(c){if(RL.rid)finishRoll(RL.rid);RL={cam:c.id,exp:RL.exp&&RL.exp<100?RL.exp:24,left:0,wound:true,rid:''};RL.left=expOf(c);if(isFilm(c))RL.rid=newRoll(c);saveRL()}
+function smResetRoll(c){if(RL.rid)finishRoll(RL.rid);RL={cam:c.id,exp:RL.exp&&RL.exp<100?RL.exp:24,left:0,wound:true,rid:''};RL.left=expOf(c);if(hideRoll(c))RL.rid=newRoll(c);saveRL()}
 async function openSM(){$('sm').hidden=false;document.body.style.overflow='hidden';const c=curCam();
  if(!c){smSheet('bag');return}
- if(RL.cam!==c.id)smResetRoll(c);else if(isFilm(c)&&RL.left>0&&!(RL.rid&&rollMeta(RL.rid)&&rollMeta(RL.rid).status==='loading')){RL.rid=newRoll(c);saveRL()}
+ if(RL.cam!==c.id)smResetRoll(c);else if(hideRoll(c)&&RL.left>0&&!(RL.rid&&rollMeta(RL.rid)&&rollMeta(RL.rid).status==='loading')){RL.rid=newRoll(c);saveRL()}
  if(autoAdv(c)&&!RL.wound){RL.wound=true;saveRL()}
  smSkin();$('smdone').hidden=true;
  if(!(await smStart()))await smStatic();smSkin();if(RL.left<=0&&isFilm(c))smDone()}
@@ -1197,7 +1200,7 @@ function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=f
   $('smsht').textContent='Choose a film pack';const cur0=S.ix||'white';
   b.innerHTML=`<div class="fpacks">${packs.map((k,i)=>`<button class="fpack" data-i="${i}" aria-pressed="${k.v===cur0&&k.roll===S.roll}"><span class="pk" style="background:${IXBG[k.v]}"><span class="pw"></span></span><b>${esc(k.l)}</b><small>${expOf(c)} exp${k.roll!==base0?' · '+esc(rollOf(k.roll).name):''}</small></button>`).join('')}</div>`;
   b.onclick=e=>{const q=e.target.closest('.fpack');if(!q)return;const k=packs[+q.dataset.i],ro=rollOf(k.roll);S.roll=ro.id;S.ix=k.v;S.grain=ro.grain;S.hal=ro.hal;S.frm=c.set.frm||S.frm;save();syncAll();
-   if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid=newRoll(c);saveRL();smHint(`${k.l} pack loaded`);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()};return}
+   if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid='';saveRL();smHint(`${k.l} pack loaded`);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()};return}
  b.innerHTML=(film&&t!=='dispo'&&t!=='instant'?`<div class="opts">${[12,24,36].map(n=>`<button class="opt" data-exp="${n}" aria-pressed="${RL.exp===n}">${n} exp</button>`).join('')}</div>`:'')+
   `<div class="rolls" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${list.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><i style="background:linear-gradient(90deg,${r.c[0]} 50%,${r.c[1]} 50%);height:30px;margin:2px 10px 6px;border-radius:4px"></i><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join('')}</div>`;
  b.onclick=e=>{const x=e.target.closest('[data-exp]');if(x){RL.exp=+x.dataset.exp;for(const o of b.querySelectorAll('[data-exp]'))o.setAttribute('aria-pressed',o===x);return}
@@ -1208,11 +1211,13 @@ function smAfter(){const c=curCam(),t=tplOf(c);snd();const fx=$('smfx');fx.class
  const af=$('smaf');if(af){af.classList.add('g');setTimeout(()=>af.classList.remove('g'),700)}
  if(t==='instant'){const ej=$('smej');ej.classList.remove('on');void ej.offsetWidth;ej.classList.add('on');setTimeout(()=>ej.classList.remove('on'),1800)}
  if(RL.left<=0)setTimeout(smDone,900)}
-function smDone(){const c=curCam(),f=isFilm(c);$('smdoneh').textContent=f?'Roll finished':'Memory card full';$('smdonet').textContent=f?`${expOf(c)} exposures of ${rollOf(S.roll).name}. Develop it now, or later in the Darkroom.`:'Go to your photos to save them.';$('smdev').hidden=!f||!RL.rid;$('smnew').hidden=!f;$('smview').hidden=f;$('smdone').hidden=false}
+function smDone(){const c=curCam(),f=hideRoll(c),ins=isFilm(c)&&!f;$('smdoneh').textContent=f?'Roll finished':ins?'Film pack finished':'Memory card full';
+ $('smdonet').textContent=f?`${expOf(c)} exposures of ${rollOf(S.roll).name}. Develop it now, or later in the Darkroom.`:ins?'All your prints are in your photos. Load a new pack to keep shooting.':'Go to your photos to save them.';
+ $('smdev').hidden=!f||!RL.rid;$('smnew').hidden=!(f||ins);$('smview').hidden=f;$('smdone').hidden=false}
 async function smShoot(){const c=curCam();if(!c){smSheet('bag');return}
  if(RL.left<=0){smDone();return}
  if(isFilm(c)&&!RL.wound&&!autoAdv(c)){smHint('Wind the film first');return}
- if(smLive&&isFilm(c)){const v=$('smvid');if(!v.videoWidth)return;const g=smGrab(4096);await storeShot(await shrink(g));g.width=1;smAfter();return}
+ if(smLive&&hideRoll(c)){const v=$('smvid');if(!v.videoWidth)return;const g=smGrab(4096);await storeShot(await shrink(g));g.width=1;smAfter();return}
  if(smLive){const v=$('smvid');if(!v.videoWidth)return;const g=smGrab(4096),bmp=await createImageBitmap(g),th=mk(Math.round(bmp.width/bmp.height*96),96);th.getContext('2d').drawImage(bmp,0,0,th.width,th.height);g.width=1;
   photos.push({bmp,date:nowArr(),name:`${c.id.toUpperCase()}_${String(photos.length+1).padStart(3,'0')}.jpg`,rot:0,flip:false,thumb:th.toDataURL('image/jpeg',.7)});cur=photos.length-1;sheet();dxList();smAfter()}
  else{smPending=true;$('capin').click()}}

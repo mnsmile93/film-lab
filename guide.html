@@ -33,6 +33,10 @@ th{color:var(--mut);font-weight:600}
 .grid div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
 .grid b{display:block;font-size:15px}
 a{color:var(--acc)}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;margin:6px 0 10px;scroll-snap-type:x mandatory}
+.shots figure{flex:0 0 auto;width:min(230px,62vw);margin:0;scroll-snap-align:start}
+.shots img{width:100%;display:block;border-radius:18px;border:5px solid #1d1916;box-shadow:0 6px 18px rgba(0,0,0,.18);background:#000}
+.shots figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 </style>
 </head>
@@ -58,11 +62,12 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 </table>
 <h3>แต่งรูปที่มีอยู่แล้ว</h3>
 <ol>
-<li>แตะพื้นที่รูปตัวอย่างด้านบน แล้วเลือกรูปจากเครื่อง</li>
+<li>กดไอคอนรูปภาพมุมขวาบน (หรือแตะพื้นที่รูปตัวอย่าง) แล้วเลือกรูปจากเครื่อง — เลือกหลายรูปพร้อมกันได้</li>
 <li>เลือกกล้องในแท็บ <b class="ui">Camera</b> — แต่ละกล้องตั้งฟิล์ม เอฟเฟกต์ และกรอบมาให้แล้ว</li>
 <li>ปรับรายละเอียดเพิ่มในแท็บอื่นๆ ได้ตามใจ</li>
 <li>ไปที่แท็บ <b class="ui">Save</b> หรือกดปุ่ม <b class="ui">Save</b> ใต้รูป</li>
 </ol>
+<div class="shots"><figure><img src="img/01-camera.jpg" alt="หน้าหลัก — รูปอยู่ด้านบน แท็บอยู่ด้านล่าง" loading="lazy"><figcaption>หน้าหลัก — รูปอยู่ด้านบน แท็บอยู่ด้านล่าง</figcaption></figure></div>
 <div class="tip">💡 กด <b class="ui">Compare</b> ใต้รูปเพื่อเทียบก่อน/หลังแบบแบ่งครึ่ง และใช้ <b class="ui">↶</b> <b class="ui">↷</b> เพื่อย้อนกลับ/ทำซ้ำ</div>
 </section>
 
@@ -79,12 +84,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 <div><b>Video</b>กล้องวิดีโอ / VHS</div>
 </div>
 <p>ยี่ห้อ: Canon, Fuji, Kodak, Leica, Lumix, Nikon, Olympus, Pentax, Ricoh, Sony, Yashica และอื่นๆ</p>
+<div class="shots"><figure><img src="img/02-camera-picked.jpg" alt="แท็บ Camera — ปุ่ม Shoot Mode / Darkroom, หมวด และ Brand" loading="lazy"><figcaption>แท็บ Camera — ปุ่ม Shoot Mode / Darkroom, หมวด และ Brand</figcaption></figure></div>
 
 <h3>🎞️ Film — เลือกม้วนฟิล์ม</h3>
 <p>ฟิล์มประมาณ 78 แบบ แบ่งกลุ่ม Kodak, Fuji, Japan, Leica, Instant, Cine, Lomo, Digital และ B&amp;W (ขาวดำ) แตะไอคอนกลักฟิล์มเพื่อเลือก (กลุ่ม Digital เป็นไอคอน SD card) · ปุ่ม <b class="ui">Surprise me</b> สุ่มลุคให้</p>
+<div class="shots"><figure><img src="img/03-film.jpg" alt="แท็บ Film — เลือกม้วนจากกลักฟิล์ม" loading="lazy"><figcaption>แท็บ Film — เลือกม้วนจากกลักฟิล์ม</figcaption></figure></div>
 
 <h3>🎚️ Adjust — ปรับแสงสี</h3>
 <p>ปรับความสว่าง คอนทราสต์ สีสัน อุณหภูมิสี ฯลฯ ทับบนโทนฟิล์ม</p>
+<div class="shots"><figure><img src="img/04-adjust.jpg" alt="แท็บ Adjust" loading="lazy"><figcaption>แท็บ Adjust</figcaption></figure></div>
 
 <h3>✨ Effects — เอฟเฟกต์</h3>
 <ul>
@@ -92,9 +100,11 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 <li><b>Digital &amp; video:</b> ลดความละเอียด, JPEG crunch, Oversharpen, Noise, Scanlines, Colour bleed, Tape glitch, Palette, ตัว REC/VHS</li>
 <li><b class="ui">Shuffle leak &amp; dust</b> — สุ่มตำแหน่งแสงรั่วและฝุ่นใหม่</li>
 </ul>
+<div class="shots"><figure><img src="img/05-effects.jpg" alt="แท็บ Effects" loading="lazy"><figcaption>แท็บ Effects</figcaption></figure></div>
 
 <h3>📅 Date — ตัวเลขวันที่</h3>
 <p>ใส่วันที่แบบกล้องฟิล์ม เลือกฟอนต์ (7-segment, LCD, Dot matrix, Pixel, Typewriter, ลายมือ ฯลฯ) รูปแบบวันที่ สี และตำแหน่ง</p>
+<div class="shots"><figure><img src="img/06-date.jpg" alt="ติ๊ก Print the date แล้วเลือกฟอนต์" loading="lazy"><figcaption>ติ๊ก Print the date แล้วเลือกฟอนต์</figcaption></figure></div>
 
 <h3>🖼️ Frame — กรอบรูป</h3>
 <ul>
@@ -102,6 +112,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 <li><b>Slide</b> — กรอบสไลด์ 17 แบบ (แนว SlideTag และสไลด์วินเทจ) ใส่ข้อความ Caption ได้</li>
 <li><b>Instant film style</b> — ลาย Instax 14 แบบ + Monochrome / Sepia</li>
 </ul>
+<div class="shots"><figure><img src="img/07-frame.jpg" alt="กรอบ Instax mini + ลายฟิล์ม" loading="lazy"><figcaption>กรอบ Instax mini + ลายฟิล์ม</figcaption></figure><figure><img src="img/07b-slide.jpg" alt="กรอบ Slide mount + Slide style" loading="lazy"><figcaption>กรอบ Slide mount + Slide style</figcaption></figure></div>
 
 <h3>✂️ Edit — ครอปและหมุน</h3>
 <ul>
@@ -109,23 +120,29 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 <li><b class="ui">↺ Left</b> <b class="ui">↻ Right</b> <b class="ui">⇋ Flip</b> หมุน/กลับด้าน</li>
 <li><b>Double exposure</b> — เลือกรูปที่สองมาซ้อน</li>
 </ul>
+<div class="shots"><figure><img src="img/08b-crop.jpg" alt="Move & zoom crop — ลาก/จีบนิ้ว แล้วกด Done" loading="lazy"><figcaption>Move & zoom crop — ลาก/จีบนิ้ว แล้วกด Done</figcaption></figure></div>
 
 <h3>⭐ Looks — ลุคของฉัน</h3>
 <p>กด <b class="ui">Save look</b> เก็บการตั้งค่าปัจจุบันไว้ใช้ซ้ำ แตะลุคเพื่อใช้กับรูปอื่น</p>
+<div class="shots"><figure><img src="img/09-looks.jpg" alt="แท็บ Looks" loading="lazy"><figcaption>แท็บ Looks</figcaption></figure></div>
 
 <h3>💾 Save — บันทึก</h3>
-<p>บันทึกรูปเดียว, <b class="ui">Save all</b> หลายรูปพร้อมกัน, หรือ <b class="ui">Contact sheet</b> รวมทุกรูปเป็นแผ่นเดียว · ด้านล่างแสดงเลขเวอร์ชันของแอป</p>
+<p>เลือกขนาดรูป แล้วกด <b class="ui">Save this photo</b>, <b class="ui">Save all</b> หลายรูปพร้อมกัน, หรือ <b class="ui">Contact sheet</b> รวมทุกรูปเป็นแผ่นเดียว · ด้านล่างแสดงเลขเวอร์ชันของแอป</p>
+<div class="shots"><figure><img src="img/10-save.jpg" alt="แท็บ Save — เลือกขนาดแล้วกด Save this photo" loading="lazy"><figcaption>แท็บ Save — เลือกขนาดแล้วกด Save this photo</figcaption></figure></div>
 </section>
 
 <section id="shoot">
 <h2><span class="n">3</span>Shoot Mode — ถ่ายแบบกล้องจริง</h2>
-<p>แตะรูปกล้องเพื่อเข้าโหมดถ่าย หน้าจอจะเปลี่ยนเป็นหน้าตาของกล้องรุ่นนั้น พร้อมเสียงชัตเตอร์และเสียงขึ้นฟิล์ม</p>
+<p>กดปุ่ม <b class="ui">Shoot Mode</b> ในแท็บ Camera หรือไอคอนกล้องสีแดงมุมขวาบน หน้าจอจะเปลี่ยนเป็นหน้าตาของกล้องรุ่นนั้น พร้อมเสียงชัตเตอร์และเสียงขึ้นฟิล์ม</p>
+<div class="shots"><figure><img src="img/11-shoot.jpg" alt="Fuji GW690 — ช่องมองภาพ ตัวนับ และชัตเตอร์" loading="lazy"><figcaption>Fuji GW690 — ช่องมองภาพ ตัวนับ และชัตเตอร์</figcaption></figure><figure><img src="img/13-leica.jpg" alt="Leica M6 — ฟิล์มขาวดำ Tri-X" loading="lazy"><figcaption>Leica M6 — ฟิล์มขาวดำ Tri-X</figcaption></figure><figure><img src="img/14-instax.jpg" alt="Instax Mini — ได้รูปทันที" loading="lazy"><figcaption>Instax Mini — ได้รูปทันที</figcaption></figure></div>
 <ol>
-<li>กด <b class="ui">Bag</b> เพื่อเลือกกล้อง และ <b class="ui">Rolls</b> เพื่อเลือก/เปลี่ยนม้วนฟิล์ม</li>
-<li>กดปุ่มชัตเตอร์เพื่อถ่าย ตัวนับจะบอกจำนวนรูปที่เหลือ</li>
-<li><b>กล้องฟิล์มแบบมีคันโยก</b> (เช่น Leica M6) — ต้องโยกคันขึ้นฟิล์มก่อนถ่ายรูปต่อไป · <b>กล้องคอมแพค</b> (เช่น Contax T2) ขึ้นฟิล์มอัตโนมัติ</li>
-<li>ใช้ <b class="ui">⚡ Flash</b>, <b class="ui">⇄</b> สลับกล้องหน้า/หลัง, <b class="ui">🔊</b> ปิด/เปิดเสียง</li>
+<li><b class="ui">Bag</b> (มุมขวาบน) — เปิดกระเป๋ากล้องเพื่อเปลี่ยนกล้อง</li>
+<li>แตะ<b>ป้ายฟิล์มด้านล่าง</b> (เช่น “Portra 400 · 24 EXP”) — ใส่ม้วนฟิล์ม เลือกจำนวนรูป 12 / 24 / 36 ได้ (กล้อง Instax เป็นการเลือกแพ็คฟิล์ม)</li>
+<li>กดปุ่มชัตเตอร์วงกลมเพื่อถ่าย ตัวเลขด้านซ้ายบอกจำนวนรูปที่เหลือ</li>
+<li><b>กล้องที่มีคันโยก</b> (เช่น Leica M6) — โยกคันขึ้นฟิล์มทางขวาก่อนถ่ายรูปต่อไป · <b>กล้องคอมแพค</b> (เช่น Contax T2) ขึ้นฟิล์มให้อัตโนมัติ</li>
+<li><b class="ui">⚡ Flash</b> แฟลช, <b class="ui">⇄</b> สลับกล้องหน้า/หลัง, <b class="ui">🔊</b> เปิด/ปิดเสียง, <b class="ui">Rolls</b> เปิด Darkroom, <b class="ui">✕</b> ออก</li>
 </ol>
+<div class="shots"><figure><img src="img/12-bag.jpg" alt="Camera bag — เลือกกล้อง" loading="lazy"><figcaption>Camera bag — เลือกกล้อง</figcaption></figure><figure><img src="img/16-film-sheet.jpg" alt="Load film — เลือกม้วนและจำนวนรูป" loading="lazy"><figcaption>Load film — เลือกม้วนและจำนวนรูป</figcaption></figure></div>
 <table>
 <tr><th>ประเภทกล้อง</th><th>ได้รูปเมื่อไหร่</th></tr>
 <tr><td>Film</td><td>ถ่ายจนหมดม้วน แล้วไปล้างใน Darkroom (หรือแอบดูก่อนได้)</td></tr>
@@ -138,13 +155,14 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 
 <section id="dark">
 <h2><span class="n">4</span>Darkroom — ล้างฟิล์ม</h2>
-<p>เปิดจากปุ่ม <b class="ui">Darkroom</b> ในแท็บ Camera แบ่งเป็น 3 ส่วน:</p>
+<p>เปิดจากปุ่ม <b class="ui">Darkroom</b> ในแท็บ Camera หรือ <b class="ui">Rolls</b> ใน Shoot Mode แบ่งเป็น 3 ส่วน:</p>
 <ul>
-<li><b>In the camera</b> — ม้วนที่ยังถ่ายอยู่</li>
+<li><b>In the camera</b> — ม้วนที่ยังถ่ายอยู่ กด <b class="ui">Peek</b> แอบดูก่อน หรือ <b class="ui">Rewind now</b> กรอฟิล์มกลับเพื่อจบม้วนก่อนครบ</li>
 <li><b>Waiting to develop</b> — ม้วนที่ถ่ายครบแล้ว กด <b class="ui">Develop now</b> เพื่อล้าง</li>
 <li><b>Developed</b> — ม้วนที่ล้างแล้ว แตะเพื่อดู/แต่งต่อ/บันทึก</li>
 </ul>
-<p>เมื่อถ่ายหมดม้วน จะมีให้เลือก <b class="ui">Develop now</b>, <b class="ui">Load new film</b> หรือ <b class="ui">Later</b> · อยากดูก่อนครบม้วนกด <b class="ui">Peek</b> ที่ม้วนนั้นใน Darkroom</p>
+<p>เมื่อถ่ายหมดม้วน จะมีให้เลือก <b class="ui">Develop now</b>, <b class="ui">Load new film</b> หรือ <b class="ui">Later</b></p>
+<div class="shots"><figure><img src="img/17-darkroom.jpg" alt="Darkroom — ม้วนใน Contax T2 ถ่ายไป 3/24" loading="lazy"><figcaption>Darkroom — ม้วนใน Contax T2 ถ่ายไป 3/24</figcaption></figure></div>
 <div class="tip">💡 รูปในม้วนเก็บไว้ในเครื่องนั้นๆ (ในเบราว์เซอร์/แอป) — ถ้าล้างข้อมูลเบราว์เซอร์รูปที่ยังไม่บันทึกจะหาย</div>
 </section>
 
@@ -175,7 +193,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
 <h3>ยังเป็นเวอร์ชันเก่า</h3>
 <p>ปิดแอปให้สนิทแล้วเปิดใหม่ (อาจต้อง 2 ครั้ง) และดูเลขเวอร์ชันท้ายแท็บ Save</p>
 <h3>อยากเริ่มม้วนใหม่</h3>
-<p>กด <b class="ui">Rolls</b> ใน Shoot Mode เพื่อเปลี่ยนม้วน หรือ <b class="ui">Load new film</b> ตอนถ่ายหมดม้วน</p>
+<p>ใน Darkroom กด <b class="ui">Rewind now</b> เพื่อจบม้วนเดิม แล้วแตะป้ายฟิล์มด้านล่างใน Shoot Mode เพื่อใส่ม้วนใหม่</p>
 </section>
 
 <footer>Film Lab · คู่มือการใช้งาน</footer>

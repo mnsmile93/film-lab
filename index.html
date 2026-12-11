@@ -243,6 +243,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
+      <p class="small" id="ver">Film Lab version 25 (web)</p>
     </div>
   </div>
 </section>
@@ -1512,6 +1513,6 @@ new ResizeObserver(()=>fit()).observe(box);
 let lw=box.clientWidth;new ResizeObserver(()=>{if(Math.abs(box.clientWidth-lw)>120){lw=box.clientWidth;queue()}}).observe(box);
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}))</script>
 </body>
 </html>

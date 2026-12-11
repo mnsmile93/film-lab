@@ -99,6 +99,8 @@ button,select,input{font:inherit;color:inherit}
 .cedb input{flex:1;height:32px}
 .cedh{position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;background:rgba(0,0,0,.5);padding:2px 10px;border-radius:999px;white-space:nowrap}
 .btn.mini{min-height:34px;padding:0 12px;font-size:13px}
+.capb{display:flex;gap:6px;flex:none}
+.brandrow{display:flex;align-items:center;gap:8px;margin:0 0 6px}.brandrow label{font-size:14px;color:var(--mut)}.brandrow select{width:auto;min-height:36px;padding:0 8px;font-size:15px}
 .busyb::after{content:"Developing…";position:absolute;right:10px;bottom:8px;color:#fff;font-size:13px;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:6px;line-height:1.6}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:13px;margin:6px 2px 0;min-height:36px}
 .cap b{color:var(--ink);font-weight:600}
@@ -118,7 +120,7 @@ button,select,input{font:inherit;color:inherit}
    <div class="ced" id="ced" hidden><div class="cedp" id="cedp"><canvas id="cedc"></canvas><div class="cedr" id="cedr"><i></i><i></i></div></div>
     <div class="cedb"><span>Zoom</span><input type="range" id="cedz" min="100" max="400" value="100" aria-label="Zoom"><button class="btn mini" id="cedreset">Reset</button><button class="btn pri mini" id="ceddone">Done</button></div><div class="cedh">Drag to move · pinch or slide to zoom</div></div>
    <div class="live" id="live" hidden><canvas id="lv"></canvas><video id="vid" playsinline muted autoplay></video><span class="lname" id="lname2"></span><div class="lctl"><button id="lclose" aria-label="Close camera">✕</button><button class="shut" id="shutter" aria-label="Take photo"></button><button id="lflip" aria-label="Switch camera">⇄</button></div><div class="fx" id="fx"></div></div></div>
-  <div class="cap"><span id="info"><b>Sample scene</b></span><button class="btn mini" id="splitb" aria-pressed="false">Compare</button></div>
+  <div class="cap"><span id="info"><b>Sample scene</b></span><span class="capb"><button class="btn mini" id="splitb" aria-pressed="false">Compare</button><button class="btn mini pri" id="qsave">Save</button></span></div>
   <div class="sheet" id="sheet"></div>
 </section>
 
@@ -191,7 +193,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="row" style="margin:0 0 8px"><button class="btn pri" id="shoot2">Shoot Mode</button><button class="btn" id="darkb">Darkroom</button></div>
       <div class="camhead" id="camhead"></div>
       <div class="cats" id="ccats" role="toolbar" aria-label="Camera types"></div>
-      <div class="cats" id="cbrand" role="toolbar" aria-label="Brand" style="padding-top:0"></div>
+      <div class="brandrow"><label for="cbrand">Brand</label><select id="cbrand"></select></div>
       <div id="cams"></div>
     </div>
     <div class="pane" data-t="film" hidden>
@@ -379,6 +381,25 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:12}
 .dlg.on{display:flex}.dlg img{max-width:100%;max-height:78vh;border-radius:4px}.dlg p{color:#eee;margin:0;text-align:center}
+</style>
+<style>
+@media(max-width:899px){
+ .top{padding:6px 10px}.top h1{font-size:22px}.top .btn{min-height:40px}.top .btn.ic,.top .btn.pri,.top .btn.add{width:40px}
+ .box{height:clamp(170px,32dvh,400px)}
+ .cap{margin:4px 2px 0;min-height:34px}.cap .mini{min-height:32px;padding:0 10px}
+ .sheet{padding:2px 0 4px}.sheet img{height:34px}
+ .tabs{overflow:visible;padding:2px 2px 0;gap:0}.tabs button{flex:1 1 0;min-width:0;min-height:48px;padding:4px 0 2px;font-size:10px}.tabs svg{width:20px;height:20px}
+ .panes{padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+ .cats{flex-wrap:wrap;overflow:visible;gap:5px;padding:4px 0 8px}.chip{min-height:32px;padding:0 11px;font-size:13px}
+ .rolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));overflow:visible;scroll-snap-type:none;gap:6px}
+ .roll{width:auto;padding:4px 2px 6px}.rc{height:66px}.roll span{font-size:12px}
+ .opts{flex-wrap:wrap;overflow:visible;gap:6px}.opt{min-width:0;padding:5px 10px;min-height:38px;font-size:13px}
+ .cams{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}.cam{padding:6px 2px}.cam svg{height:54px}.cam b{font-size:12px}
+ .camhead{padding:8px 10px;margin:2px 0 8px}.camhead svg{width:70px;height:48px}
+ .ctl{grid-template-columns:6.4em minmax(0,1fr) 2.6em}.ctl label{font-size:14px}input[type=range]{height:34px}
+ .pane h3{font-size:17px;margin:10px 0 4px}
+ .sel{gap:8px}
+}
 </style>
 <div class="sm" id="sm" hidden>
  <div class="sm-top"><button id="smx" aria-label="Close">✕</button><div class="sm-title"><b id="smname">Camera</b><span id="smsub"></span></div><button id="smmute" aria-label="Sound">🔊</button><button id="smrolls">Rolls</button><button id="smbag">Bag</button></div>
@@ -770,14 +791,14 @@ function camCard(c){return `<button class="cam" data-id="${c.id}" aria-pressed="
 function camGrid(list,type){const types=type==='all'?Object.keys(CSEC):[type];let h='';for(const t of types){const l=list.filter(c=>camType(c)===t);if(!l.length)continue;h+=`<h3 class="camsec">${CSEC[t]} <small>${l.length}</small></h3><div class="cams">${l.map(camCard).join('')}</div>`}return h||'<p class="small">No cameras here.</p>'}
 function drawCams(){if(!CSEC[S.ccat]&&S.ccat!=='all')S.ccat='all';if(!CBRANDS.some(b=>b[0]===S.cbrand))S.cbrand='any';
  $('ccats').innerHTML=CCATS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(l)}</button>`).join('');
- $('cbrand').innerHTML=CBRANDS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(l)}</button>`).join('');
+ $('cbrand').innerHTML=CBRANDS.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
  const list=CAMS.filter(c=>{const g=c.g.split(' ');return S.cbrand==='any'||(S.cbrand==='other'?!BRANDK.some(b=>g.includes(b)):g.includes(S.cbrand))});$('cams').innerHTML=camGrid(list,S.ccat);camSync()}
-function camSync(){for(const b of $('ccats').children)b.setAttribute('aria-pressed',b.dataset.k===S.ccat);for(const b of $('cbrand').children)b.setAttribute('aria-pressed',b.dataset.k===(S.cbrand||'any'));for(const b of $('cams').querySelectorAll('.cam'))b.setAttribute('aria-pressed',b.dataset.id===S.cam);
+function camSync(){for(const b of $('ccats').children)b.setAttribute('aria-pressed',b.dataset.k===S.ccat);$('cbrand').value=S.cbrand||'any';for(const b of $('cams').querySelectorAll('.cam'))b.setAttribute('aria-pressed',b.dataset.id===S.cam);
  const c=CAMS.find(c=>c.id===S.cam),r=rollOf(S.roll);
  $('camhead').innerHTML=c?`${camSvg(c.t,c.c[0],c.c[1])}<div><b>${esc(c.name)}</b><span>${c.year} · ${esc(c.d)}</span></div>`:`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="14" y="8" width="52" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg><div><b>Custom look</b><span>${esc(r.name)} · pick a camera for a one-tap setup</span></div>`}
 function useCam(c){const r=rollOf(c.set.roll);S={...DEF,grain:r.grain,hal:r.hal,vig:r.vig??30,...c.set,cam:c.id,cat:S.cat,ccat:S.ccat,cbrand:S.cbrand,size:S.size,seed:S.seed,cap:S.cap,stxt:S.stxt,dxi:S.dxi};save();syncAll();queue()}
 $('cams').onclick=e=>{const b=e.target.closest('.cam');if(b)useCam(CAMS.find(c=>c.id===b.dataset.id))};
-$('ccats').onclick=e=>{const b=e.target.closest('.chip');if(b){S.ccat=b.dataset.k;save();drawCams()}};$('cbrand').onclick=e=>{const b=e.target.closest('.chip');if(b){S.cbrand=b.dataset.k;save();drawCams()}};
+$('ccats').onclick=e=>{const b=e.target.closest('.chip');if(b){S.ccat=b.dataset.k;save();drawCams()}};$('cbrand').onchange=e=>{S.cbrand=e.target.value;save();drawCams()};$('qsave').onclick=()=>$('save1').click();
 
 /* ---- film canister icons ---- */
 let canU=0;

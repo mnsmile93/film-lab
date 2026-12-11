@@ -154,7 +154,9 @@ button,select,input{font:inherit;color:inherit}
 @media(min-width:900px){.rolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));overflow:visible}}
 .roll{flex:none;width:92px;scroll-snap-align:start;border:2px solid var(--line);border-radius:10px;background:transparent;padding:4px 4px 6px;cursor:pointer;text-align:center;position:relative}
 .roll[aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff4f1,#2a1b17)}
-.roll canvas{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#2a2420}
+.rc{position:relative;height:84px;display:flex;justify-content:center}.rc svg{height:100%;width:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.rp{position:absolute;right:-2px;bottom:0;width:26px;height:26px;object-fit:cover;border-radius:8px;border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.35);background:#2a2420}
+.roll i{display:none}
 .roll i{display:block;height:4px;border-radius:2px;margin:4px 6px 3px}
 .roll span{display:block;font-size:12.5px;font-weight:600;line-height:1.2}
 .roll small{color:var(--mut);font-size:12px}
@@ -280,7 +282,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 .mini{min-width:44px;height:44px;border-radius:999px;border:1px solid rgba(0,0,0,.3);background:rgba(255,255,255,.16);color:var(--ink2);font:700 13px "Inter Tight",sans-serif;cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
 .mini[aria-pressed=true]{background:#ffd23a;color:#222}
 .memo{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:8px;background:rgba(0,0,0,.35);box-shadow:inset 0 1px 4px rgba(0,0,0,.6);color:#f3efe6;font:600 12px "Inter Tight",sans-serif;cursor:pointer;border:0;text-align:left}
-.memo i{width:16px;height:30px;border-radius:3px;flex:none;box-shadow:inset -3px 0 0 rgba(0,0,0,.2)}
+.memo i{width:26px;height:34px;border-radius:3px;flex:none;display:flex;align-items:center;justify-content:center}.memo i svg{height:34px;width:auto}
 .memo small{display:block;opacity:.7;font-size:11px}
 .sm-sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.4);display:flex;flex-direction:column;z-index:3}
 .sm-sheet[hidden]{display:none}
@@ -563,7 +565,7 @@ $('cats').innerHTML=CATS.map(([k,l])=>`<button class="chip" data-k="${k}">${esc(
 let q='';
 function drawRolls(){const qq=q.trim().toLowerCase();
  const list=ROLLS.filter(r=>qq?(r.name+' '+r.cat).toLowerCase().includes(qq):S.cat==='all'||r.cat.split(' ').includes(S.cat));
- $('rolls').innerHTML=list.length?list.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><canvas width="1" height="1"></canvas><i style="background:linear-gradient(90deg,${r.c[0]} 50%,${r.c[1]} 50%)"></i><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join(''):'<p class="small">No film matches that search.</p>';
+ $('rolls').innerHTML=list.length?list.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><div class="rc">${canSvg(r)}<canvas class="rp" width="1" height="1"></canvas></div><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join(''):'<p class="small">No film matches that search.</p>';
  $('rolls').scrollLeft=0;thumbKey='';makeThumbs()}
 $('q').oninput=e=>{q=e.target.value;drawRolls()};
 $('cats').onclick=e=>{const b=e.target.closest('.chip');if(b){S.cat=b.dataset.k;q='';$('q').value='';save();drawRolls();syncAll()}};
@@ -776,6 +778,27 @@ function camSync(){for(const b of $('ccats').children)b.setAttribute('aria-press
 function useCam(c){const r=rollOf(c.set.roll);S={...DEF,grain:r.grain,hal:r.hal,vig:r.vig??30,...c.set,cam:c.id,cat:S.cat,ccat:S.ccat,cbrand:S.cbrand,size:S.size,seed:S.seed,cap:S.cap,stxt:S.stxt,dxi:S.dxi};save();syncAll();queue()}
 $('cams').onclick=e=>{const b=e.target.closest('.cam');if(b)useCam(CAMS.find(c=>c.id===b.dataset.id))};
 $('ccats').onclick=e=>{const b=e.target.closest('.chip');if(b){S.ccat=b.dataset.k;save();drawCams()}};$('cbrand').onclick=e=>{const b=e.target.closest('.chip');if(b){S.cbrand=b.dataset.k;save();drawCams()}};
+
+/* ---- film canister icons ---- */
+let canU=0;
+function canSvg(r){const u='c'+(++canU),a=r.c[0],b=r.c[1],dig=r.cat.includes('digital'),ink=lum(a)>.55?'#1a1a1a':'#ffffff',ink2=lum(b)>.55?'#1a1a1a':'#ffffff';
+ const nm=r.name.replace(/\b(Kodak|Fujicolor|Fuji|Konica|Ilford|Lomo|LomoChrome|Harman|CineStill)\b\s*/i,'').split(' '),iso=String(r.iso),word=(nm.find(w=>!/^\d+[A-Z]?$/.test(w))||nm[0]).slice(0,11).toUpperCase();
+ const cyl=`<linearGradient id="y${u}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".16" stop-color="#fff" stop-opacity=".38"/><stop offset=".38" stop-color="#fff" stop-opacity=".05"/><stop offset=".75" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>`;
+ if(dig){return `<svg viewBox="0 0 80 100" aria-hidden="true"><defs>${cyl}<linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d68a"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs>
+  <ellipse cx="40" cy="94" rx="24" ry="3" fill="#000" opacity=".18"/><path d="M18 10h34l10 10v66a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="#2a2a2c"/><path d="M21 13h30l8 8v62a2 2 0 0 1-2 2H23a2 2 0 0 1-2-2z" fill="${a}"/>
+  <rect x="21" y="56" width="38" height="14" fill="${b}"/>${[0,1,2,3,4].map(i=>`<rect x="${26+i*6}" y="15" width="3.5" height="8" rx=".8" fill="url(#g${u})"/>`).join('')}
+  <text x="40" y="48" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="9" fill="${ink}">${esc(word)}</text><text x="40" y="66.5" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="7" fill="${ink2}">COLOR MODE</text></svg>`}
+ return `<svg viewBox="0 0 80 100" aria-hidden="true"><defs>${cyl}<linearGradient id="m${u}" x1="0" x2="1"><stop offset="0" stop-color="#6f737b"/><stop offset=".25" stop-color="#f1f2f4"/><stop offset=".55" stop-color="#b9bcc2"/><stop offset="1" stop-color="#5d6168"/></linearGradient></defs>
+ <ellipse cx="38" cy="95" rx="28" ry="3" fill="#000" opacity=".18"/>
+ <path d="M56 42h12a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H56z" fill="#3b2415"/><path d="M68 42q8 1 8 6v14q0 5-8 6z" fill="#3b2415"/>${[0,1,2].map(i=>`<rect x="${59+i*5}" y="44" width="2.6" height="3" rx=".6" fill="#e9d9c0" opacity=".85"/><rect x="${59+i*5}" y="63" width="2.6" height="3" rx=".6" fill="#e9d9c0" opacity=".85"/>`).join('')}
+ <rect x="31" y="3" width="12" height="8" rx="1.6" fill="#2a2a2c"/>${[0,1,2,3].map(i=>`<rect x="${32.5+i*2.6}" y="4" width="1" height="6" fill="#55565b"/>`).join('')}
+ <rect x="11" y="10" width="50" height="8" rx="2" fill="url(#m${u})"/><rect x="11" y="83" width="50" height="8" rx="2" fill="url(#m${u})"/>
+ <rect x="14" y="17" width="44" height="67" fill="${a}"/><rect x="14" y="58" width="44" height="13" fill="${b}"/><rect x="14" y="17" width="44" height="2" fill="#000" opacity=".15"/>
+ <rect x="56" y="20" width="3" height="61" fill="#151515"/>
+ <text x="35" y="35" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="7" letter-spacing=".4" fill="${ink}"${word.length>7?' textLength="38" lengthAdjust="spacingAndGlyphs"':''}>${esc(word)}</text>
+ <text x="35" y="53" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="800" font-size="${iso.length>3?15:18}" fill="${ink}">${iso}</text>
+ <text x="35" y="67.5" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="6.5" fill="${ink2}">${r.bw?'B&amp;W':'COLOR'} 135</text>
+ <rect x="14" y="17" width="44" height="67" fill="url(#y${u})"/><rect x="11" y="10" width="50" height="8" rx="2" fill="url(#y${u})" opacity=".6"/><rect x="11" y="83" width="50" height="8" rx="2" fill="url(#y${u})" opacity=".6"/></svg>`}
 
 /* ---- my looks ---- */
 let LOOKS=[];try{LOOKS=JSON.parse(localStorage.getItem('filmlab_looks')||'[]')}catch(e){}
@@ -1224,8 +1247,8 @@ function smSkin(){const c=curCam();if(!c)return;const t=tplOf(c),sm=$('sm'),[b,t
  const film=isFilm(c)&&!autoAdv(c);$('smwind').hidden=!film;$('smflip').hidden=!smLive;
  $('smcnt').className='cnt'+(isFilm(c)?'':' lcd');
  $('smflash').setAttribute('aria-pressed',S.flash>0);$('smflash').hidden=t==='pixel'||t==='video';
- const r=rollOf(S.roll);$('smmi').style.background=`linear-gradient(180deg,${r.c[0]} 0 55%,${r.c[1]} 55%)`;$('smmn').textContent=r.name;
- if(t==='instant'){const pl=(IXS.find(v=>v[0]===(S.ix||'white'))||IXS[0])[1],nm=S.roll==='acros'?'Monochrome':S.roll==='sepia'?'Sepia':pl;$('smmi').style.background=IXBG[S.ix||'white'];$('smmn').textContent=`${nm} pack`}
+ const r=rollOf(S.roll);$('smmi').style.background='none';$('smmi').innerHTML=canSvg(r);$('smmn').textContent=r.name;
+ if(t==='instant'){const pl=(IXS.find(v=>v[0]===(S.ix||'white'))||IXS[0])[1],nm=S.roll==='acros'?'Monochrome':S.roll==='sepia'?'Sepia':pl;$('smmi').innerHTML='';$('smmi').style.background=IXBG[S.ix||'white'];$('smmn').textContent=`${nm} pack`}
  $('smms').textContent=isFilm(c)?(t==='dispo'||t==='instant'?`${expOf(c)} exposures`:`${expOf(c)} EXP · ISO ${r.iso}`):'Colour mode · tap to change';
  smCount();clearInterval(smTimer);if(t==='video'){smSec=0;smTimer=setInterval(()=>{smSec++;const e=$('smtc');if(e)e.textContent=`0:${String(smSec/60|0).padStart(2,'0')}:${String(smSec%60).padStart(2,'0')}`},1000)}}
 function smCount(){const c=curCam();if(!c)return;const v=isFilm(c)?String(RL.left).padStart(2,'0'):String(RL.left);$('smcnt').textContent=v;for(const e of document.querySelectorAll('#smov .cntv'))e.textContent=v;
@@ -1261,7 +1284,7 @@ function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=f
   b.onclick=e=>{const q=e.target.closest('.fpack');if(!q)return;const k=packs[+q.dataset.i],ro=rollOf(k.roll);S.roll=ro.id;S.ix=k.v;S.grain=ro.grain;S.hal=ro.hal;S.frm=c.set.frm||S.frm;save();syncAll();
    if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid='';saveRL();smHint(`${k.l} pack loaded`);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()};return}
  b.innerHTML=(film&&t!=='dispo'&&t!=='instant'&&t!=='tlr'?`<div class="opts">${[12,24,36].map(n=>`<button class="opt" data-exp="${n}" aria-pressed="${RL.exp===n}">${n} exp</button>`).join('')}</div>`:'')+
-  `<div class="rolls" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${list.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><i style="background:linear-gradient(90deg,${r.c[0]} 50%,${r.c[1]} 50%);height:30px;margin:2px 10px 6px;border-radius:4px"></i><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join('')}</div>`;
+  `<div class="rolls" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${list.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><div class="rc">${canSvg(r)}</div><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join('')}</div>`;
  b.onclick=e=>{const x=e.target.closest('[data-exp]');if(x){RL.exp=+x.dataset.exp;for(const o of b.querySelectorAll('[data-exp]'))o.setAttribute('aria-pressed',o===x);return}
   const r=e.target.closest('.roll');if(!r)return;const ro=rollOf(r.dataset.id);S.roll=ro.id;S.grain=ro.grain;S.hal=ro.hal;save();syncAll();
   if(film){if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid=newRoll(c);saveRL();smHint(`${ro.name} loaded`)}else smHint(ro.name);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()}}

@@ -348,7 +348,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 .dlg.on{display:flex}.dlg img{max-width:100%;max-height:78vh;border-radius:4px}.dlg p{color:#eee;margin:0;text-align:center}
 </style>
 <div class="sm" id="sm" hidden>
- <div class="sm-top"><button id="smx" aria-label="Close">✕</button><div class="sm-title"><b id="smname">Camera</b><span id="smsub"></span></div><button id="smrolls">Rolls</button><button id="smbag">Bag</button></div>
+ <div class="sm-top"><button id="smx" aria-label="Close">✕</button><div class="sm-title"><b id="smname">Camera</b><span id="smsub"></span></div><button id="smmute" aria-label="Sound">🔊</button><button id="smrolls">Rolls</button><button id="smbag">Bag</button></div>
  <div class="sm-vf" id="smvf"><div class="smpic" id="smpic"><canvas id="smcv"></canvas><div class="ov" id="smov"></div><div class="vfmsg" id="smmsg" hidden></div><div class="fx" id="smfx"></div><div class="eject" id="smej"></div></div><div class="hint" id="smhint"></div>
   <div class="done" id="smdone" hidden><b style="font-size:20px" id="smdoneh">Roll finished</b><span id="smdonet"></span><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn pri" id="smdev">Develop now</button><button class="btn" id="smnew">Load new film</button><button class="btn" id="smview">See photos</button><button class="btn" id="smlater">Later</button></div></div>
   <video id="smvid" playsinline muted autoplay style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none"></video></div>
@@ -921,9 +921,7 @@ async function add(files){$('info').textContent='Loading…';let first=-1;
  if(first>=0)cur=first;sheet();info();syncAll();queue();if(first<0)$('info').textContent='Could not read those files'}
 $('file').onchange=e=>{add([...e.target.files]);e.target.value=''};
 /* ---- in-app camera ---- */
-function snd(){try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),r=a.sampleRate,b=a.createBuffer(1,r*.12,r),d=b.getChannelData(0);
- for(let i=0;i<d.length;i++){const t=i/r;d[i]=(Math.random()*2-1)*(Math.exp(-t/.008)+(t>.06?Math.exp(-(t-.06)/.01)*.7:0))*.6}
- const n=a.createBufferSource();n.buffer=b;n.connect(a.destination);n.start();setTimeout(()=>a.close(),400)}catch(e){}}
+
 const LIVE=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&window.self===window.top;
 let stream=null,facing='environment',lraf=0,lbusy=false,lt=0;
 const lookName=()=>S.cam?CAMS.find(c=>c.id===S.cam).name:rollOf(S.roll).name;
@@ -991,7 +989,7 @@ function smSkin(){const c=curCam();if(!c)return;const t=tplOf(c),sm=$('sm'),[b,t
  const sk=skinOf(t),ik=v=>v>.55?'#1c1714':'#f3efe6',vid=sk==='video';st.setProperty('--inkTop',vid?'#f3efe6':ik(lum(b)));st.setProperty('--inkCtl',vid?'#f3efe6':ik(sk==='film'?lum(tr):lum(DK(b,.15))));
  $('smname').textContent=c.name;$('smov').innerHTML=ovl(c,t);
  const sh=$('smshut');sh.className='shut'+({phone:' ok',pixel:' ab',video:' rec',instant:' red'}[t]||'');sh.textContent={phone:'OK',pixel:'A'}[t]||'';
- const film=isFilm(c)&&t!=='instant';$('smwind').hidden=!film;$('smflip').hidden=!smLive;
+ const film=isFilm(c)&&!autoAdv(c);$('smwind').hidden=!film;$('smflip').hidden=!smLive;
  $('smcnt').className='cnt'+(isFilm(c)?'':' lcd');
  $('smflash').setAttribute('aria-pressed',S.flash>0);$('smflash').hidden=t==='pixel'||t==='video';
  const r=rollOf(S.roll);$('smmi').style.background=`linear-gradient(180deg,${r.c[0]} 0 55%,${r.c[1]} 55%)`;$('smmn').textContent=r.name;
@@ -1016,6 +1014,7 @@ function smResetRoll(c){if(RL.rid)finishRoll(RL.rid);RL={cam:c.id,exp:RL.exp&&RL
 async function openSM(){$('sm').hidden=false;document.body.style.overflow='hidden';const c=curCam();
  if(!c){smSheet('bag');return}
  if(RL.cam!==c.id)smResetRoll(c);else if(isFilm(c)&&RL.left>0&&!(RL.rid&&rollMeta(RL.rid)&&rollMeta(RL.rid).status==='loading')){RL.rid=newRoll(c);saveRL()}
+ if(autoAdv(c)&&!RL.wound){RL.wound=true;saveRL()}
  smSkin();$('smdone').hidden=true;
  if(!(await smStart()))await smStatic();smSkin();if(RL.left<=0&&isFilm(c))smDone()}
 function closeSM(){smStop();clearInterval(smTimer);$('sm').hidden=true;$('smsheet').hidden=true;document.body.style.overflow='';info();queue()}
@@ -1029,26 +1028,80 @@ function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=f
   const r=e.target.closest('.roll');if(!r)return;const ro=rollOf(r.dataset.id);S.roll=ro.id;S.grain=ro.grain;S.hal=ro.hal;save();syncAll();
   if(film){if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid=newRoll(c);saveRL();smHint(`${ro.name} loaded`)}else smHint(ro.name);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()}}
 function smAfter(){const c=curCam(),t=tplOf(c);snd();const fx=$('smfx');fx.classList.add('on');setTimeout(()=>fx.classList.remove('on'),80);
- RL.left=Math.max(0,RL.left-1);if(isFilm(c)&&t!=='instant')RL.wound=false;saveRL();smCount();
+ RL.left=Math.max(0,RL.left-1);if(isFilm(c)&&!autoAdv(c))RL.wound=false;if(isFilm(c)&&t==='compact'&&autoAdv(c)&&RL.left>1)setTimeout(()=>playSnd('motor'),280);saveRL();smCount();
  const af=$('smaf');if(af){af.classList.add('g');setTimeout(()=>af.classList.remove('g'),700)}
  if(t==='instant'){const ej=$('smej');ej.classList.remove('on');void ej.offsetWidth;ej.classList.add('on');setTimeout(()=>ej.classList.remove('on'),1800)}
  if(RL.left<=0)setTimeout(smDone,900)}
 function smDone(){const c=curCam(),f=isFilm(c);$('smdoneh').textContent=f?'Roll finished':'Memory card full';$('smdonet').textContent=f?`${expOf(c)} exposures of ${rollOf(S.roll).name}. Develop it now, or later in the Darkroom.`:'Go to your photos to save them.';$('smdev').hidden=!f||!RL.rid;$('smnew').hidden=!f;$('smview').hidden=f;$('smdone').hidden=false}
 async function smShoot(){const c=curCam();if(!c){smSheet('bag');return}
  if(RL.left<=0){smDone();return}
- if(isFilm(c)&&!RL.wound&&tplOf(c)!=='instant'){smHint('Wind the film first');return}
+ if(isFilm(c)&&!RL.wound&&!autoAdv(c)){smHint('Wind the film first');return}
  if(smLive&&isFilm(c)){const v=$('smvid');if(!v.videoWidth)return;const g=smGrab(4096);await storeShot(await shrink(g));g.width=1;smAfter();return}
  if(smLive){const v=$('smvid');if(!v.videoWidth)return;const g=smGrab(4096),bmp=await createImageBitmap(g),th=mk(Math.round(bmp.width/bmp.height*96),96);th.getContext('2d').drawImage(bmp,0,0,th.width,th.height);g.width=1;
   photos.push({bmp,date:nowArr(),name:`${c.id.toUpperCase()}_${String(photos.length+1).padStart(3,'0')}.jpg`,rot:0,flip:false,thumb:th.toDataURL('image/jpeg',.7)});cur=photos.length-1;sheet();dxList();smAfter()}
  else{smPending=true;$('capin').click()}}
 $('smshut').onclick=smShoot;$('smvf').addEventListener('click',e=>{if(!smLive&&!$('smmsg').hidden&&!e.target.closest('.done'))smShoot()});$('smx').onclick=closeSM;$('smbag').onclick=()=>smSheet('bag');$('smmemo').onclick=()=>smSheet('film');$('smshx').onclick=()=>{$('smsheet').hidden=true};
-$('smwind').onclick=()=>{const w=$('smwind');if(RL.wound){smHint('Ready');return}w.classList.add('go');setTimeout(()=>w.classList.remove('go'),260);
- try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),r=a.sampleRate,bf=a.createBuffer(1,r*.25,r),d=bf.getChannelData(0);for(let i=0;i<d.length;i++){const tt=i/r;d[i]=(Math.random()*2-1)*.35*(Math.sin(tt*60)>.6?1:.15)*Math.exp(-tt*6)}const n=a.createBufferSource();n.buffer=bf;n.connect(a.destination);n.start();setTimeout(()=>a.close(),500)}catch(e){}
+$('smwind').onclick=()=>{const w=$('smwind');if(RL.wound){smHint('Ready');return}w.classList.add('go');setTimeout(()=>w.classList.remove('go'),260);playSnd('wind');
  RL.wound=true;saveRL();smCount()};
 $('smflash').onclick=()=>{S.flash=S.flash>0?0:60;save();syncAll();smSkin();if(!smLive)smStatic()};
 $('smflip').onclick=async()=>{smFacing=smFacing==='user'?'environment':'user';smStop();await smStart();smSkin()};
 $('smnew').onclick=()=>{if(RL.rid){finishRoll(RL.rid);RL.rid='';saveRL()}$('smdone').hidden=true;smSheet('film')};$('smlater').onclick=()=>{if(RL.rid&&RL.left<=0){finishRoll(RL.rid);RL.rid='';saveRL()}$('smdone').hidden=true};$('smview').onclick=closeSM;
 new ResizeObserver(()=>{const cv=$('smcv');if(!$('sm').hidden&&cv.width>1)smFit(cv.width,cv.height)}).observe($('smvf'));
+
+/* ---- camera sounds (synthesised per mechanism) ---- */
+let AC=null,NB=null,OUT=null,MUTE=false;try{MUTE=localStorage.getItem('filmlab_mute')==='1'}catch(e){}
+function ac(){if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;AC=new A();
+ OUT=AC.createGain();OUT.gain.value=.9;OUT.connect(AC.destination);
+ const cv=AC.createConvolver(),r=AC.sampleRate,ir=AC.createBuffer(2,r*.22,r);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
+ cv.buffer=ir;const wet=AC.createGain();wet.gain.value=.18;OUT.connect(cv);cv.connect(wet);wet.connect(AC.destination)}
+ if(AC.state==='suspended')AC.resume();return AC}
+const nbuf=a=>{if(!NB){NB=a.createBuffer(1,a.sampleRate*1.5,a.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NB};
+function nClick(a,t,f,q,dec,g){const s=a.createBufferSource();s.buffer=nbuf(a);const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;const e=a.createGain();
+ e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.0012);e.gain.exponentialRampToValueAtTime(.0006,t+dec);s.connect(bp);bp.connect(e);e.connect(OUT);s.start(t,Math.random()*1.2);s.stop(t+dec+.05)}
+function thump(a,t,f,dec,g){const o=a.createOscillator();o.type='sine';o.frequency.setValueAtTime(f*1.7,t);o.frequency.exponentialRampToValueAtTime(f,t+dec*.5);const e=a.createGain();
+ e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.0006,t+dec);o.connect(e);e.connect(OUT);o.start(t);o.stop(t+dec+.05)}
+function beep(a,t,f,dur,type,g){const o=a.createOscillator();o.type=type;o.frequency.value=f;const e=a.createGain();
+ e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.004);e.gain.setValueAtTime(g,t+dur-.012);e.gain.linearRampToValueAtTime(0,t+dur);o.connect(e);e.connect(OUT);o.start(t);o.stop(t+dur+.02)}
+function motor(a,t,dur,f,g){const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*.6,t);o.frequency.linearRampToValueAtTime(f,t+.1);o.frequency.setValueAtTime(f,t+dur-.12);o.frequency.linearRampToValueAtTime(f*.55,t+dur);
+ const lfo=a.createOscillator();lfo.frequency.value=27;const lg=a.createGain();lg.gain.value=f*.05;lfo.connect(lg);lg.connect(o.frequency);
+ const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=f*7;const e=a.createGain();e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.05);e.gain.setValueAtTime(g,t+dur-.08);e.gain.linearRampToValueAtTime(0,t+dur);
+ o.connect(lp);lp.connect(e);e.connect(OUT);o.start(t);lfo.start(t);o.stop(t+dur+.05);lfo.stop(t+dur+.05);
+ const s=a.createBufferSource();s.buffer=nbuf(a);const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*14;bp.Q.value=2.5;const e2=a.createGain();
+ e2.gain.setValueAtTime(0,t);e2.gain.linearRampToValueAtTime(g*.4,t+.05);e2.gain.setValueAtTime(g*.4,t+dur-.08);e2.gain.linearRampToValueAtTime(0,t+dur);s.connect(bp);bp.connect(e2);e2.connect(OUT);s.start(t);s.stop(t+dur+.05)}
+function ratchet(a,t,n,iv,f,g){for(let i=0;i<n;i++)nClick(a,t+i*iv*(1+Math.random()*.18),f*(.88+Math.random()*.24),9,.011,g*(.75+Math.random()*.5))}
+const camPitch=c=>{let h=0;for(const ch of (c?c.id:'x'))h=(h*31+ch.charCodeAt(0))>>>0;return .9+(h%200)/1000};
+function sndKind(c){if(!c)return 'leaf';const t=tplOf(c),f=isFilm(c);
+ if(t==='range')return c.t==='x100'?'leaf':'cloth';
+ if(t==='slr')return 'slr';
+ if(t==='evf')return c.t==='leicaq'?'leaf':c.t==='slr'?'slr':'fp';
+ if(t==='compact')return 'leaf';
+ if(t==='lcd')return 'digicam';
+ if(t==='phone')return c.t==='smart'?'iphone':c.t==='webcam'?'webcam':'phone';
+ if(t==='pixel')return 'chip';if(t==='video')return 'rec';
+ if(t==='dispo')return c.t==='holga'?'holga':'dispo';
+ if(t==='instant')return c.t==='instax'?'instax':'polaroid';return 'leaf'}
+const autoAdv=c=>{const t=tplOf(c);return t==='instant'||(t==='compact'&&c.t!=='half')};
+function playSnd(kind){if(MUTE)return;const a=ac();if(!a)return;const c=curCam(),p=camPitch(c),t=a.currentTime+.01;
+ if(kind==='shutter'){switch(sndKind(c)){
+  case 'leaf':nClick(a,t,4800*p,3,.012,.55);nClick(a,t+.007,2600*p,2,.022,.35);thump(a,t,420*p,.025,.08);break;
+  case 'cloth':nClick(a,t,1700*p,1.4,.032,.6);thump(a,t,170*p,.05,.22);nClick(a,t+.024,2900*p,2,.018,.3);nClick(a,t+.03,1300*p,1.2,.03,.25);break;
+  case 'slr':nClick(a,t,1150*p,1,.045,.85);thump(a,t,115*p,.09,.6);nClick(a,t+.012,3200*p,2,.015,.3);nClick(a,t+.065,1450*p,1,.04,.6);thump(a,t+.065,135*p,.07,.4);break;
+  case 'fp':nClick(a,t,2500*p,1.5,.02,.5);thump(a,t,210*p,.035,.2);nClick(a,t+.032,2200*p,1.5,.022,.45);break;
+  case 'digicam':beep(a,t,2750*p,.045,'square',.06);beep(a,t+.07,2750*p,.045,'square',.06);nClick(a,t+.17,3600*p,4,.016,.5);nClick(a,t+.215,3000*p,4,.022,.45);break;
+  case 'iphone':nClick(a,t,2600*p,1.5,.026,.7);thump(a,t,300*p,.03,.15);nClick(a,t+.075,2100*p,1.5,.036,.6);thump(a,t+.075,260*p,.035,.15);break;
+  case 'phone':nClick(a,t,2200*p,2,.03,.6);beep(a,t,5800*p,.02,'triangle',.04);nClick(a,t+.07,1700*p,2,.04,.5);break;
+  case 'webcam':beep(a,t,1200,.06,'sine',.1);nClick(a,t+.08,2000,2,.02,.3);break;
+  case 'chip':beep(a,t,880,.055,'square',.09);beep(a,t+.055,1320,.055,'square',.09);beep(a,t+.11,1760,.09,'square',.09);break;
+  case 'rec':beep(a,t,1000,.11,'sine',.14);beep(a,t+.14,1500,.08,'sine',.12);break;
+  case 'dispo':nClick(a,t,2400*p,1.2,.038,.75);thump(a,t,320*p,.045,.3);nClick(a,t+.01,5200*p,3,.01,.2);break;
+  case 'holga':nClick(a,t,1500*p,1,.045,.8);thump(a,t,230*p,.06,.4);break;
+  case 'polaroid':nClick(a,t,1800*p,1.4,.03,.6);thump(a,t,200*p,.04,.25);motor(a,t+.12,1.15,92*p,.16);nClick(a,t+1.28,1600,2,.02,.25);break;
+  case 'instax':nClick(a,t,2300*p,1.6,.025,.55);motor(a,t+.1,.85,135*p,.13);break}}
+ else if(kind==='wind'){const s=sndKind(c);
+  if(s==='dispo'||s==='holga'){ratchet(a,t,16,.026,3200*p,.22);nClick(a,t+.45,1400*p,1,.025,.35)}
+  else{ratchet(a,t,13,.021,4300*p,.26);nClick(a,t+.3,1250*p,1.2,.03,.4);thump(a,t+.3,260*p,.03,.12)}}
+ else if(kind==='motor'){motor(a,t,.5,118*p,.15);nClick(a,t+.5,2000*p,2,.015,.25)}}
+function snd(){playSnd('shutter')}
 
 /* ---- Rolls & Darkroom ---- */
 const RMK='filmlab_rolls';let RM=[];try{RM=JSON.parse(localStorage.getItem(RMK)||'[]')}catch(e){}
@@ -1109,6 +1162,7 @@ $('dkx').onclick=()=>{$('dark').hidden=true};
 $('darkb').onclick=openDark;$('smrolls').onclick=openDark;
 $('smdev').onclick=async()=>{const id=RL.rid;finishRoll(id);RL.rid='';saveRL();$('smdone').hidden=true;smCount();if(rollMeta(id))await developRoll(id)};
 updDark();
+const muteLbl=()=>{$('smmute').textContent=MUTE?'🔇':'🔊'};muteLbl();$('smmute').onclick=()=>{MUTE=!MUTE;try{localStorage.setItem('filmlab_mute',MUTE?'1':'0')}catch(e){}muteLbl();if(!MUTE)playSnd('shutter')};
 
 $('shoot').onclick=openSM;$('shoot2').onclick=openSM;
 /* ---- saving ---- */

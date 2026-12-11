@@ -1311,11 +1311,13 @@ async function smStatic(){const cc=curCam(),msg=$('smmsg');
   const id=x.getImageData(0,0,cv.width,cv.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*16;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(id,0,0);
   msg.innerHTML='Tap here or the shutter to open your camera<small>You aim with your phone camera. Each shot goes onto the roll and stays hidden until you develop it.</small>';msg.hidden=false;smFit(cv.width,cv.height);return}
  msg.hidden=true;const p=src(),b=base(p,1000,S);await filmify(b,p,Math.max(cur,0),S,true);const cv=$('smcv');cv.width=b.width;cv.height=b.height;cv.getContext('2d').drawImage(b,0,0);smFit(b.width,b.height)}
-function smGrab(maxL){const v=$('smvid'),k=Math.min(1,maxL/Math.max(v.videoWidth,v.videoHeight)),c=mk(Math.round(v.videoWidth*k),Math.round(v.videoHeight*k)),x=c.getContext('2d');if(smFacing==='user'){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(v,0,0,c.width,c.height);return c}
+function smGrab(maxL){const v=$('smvid'),vw=v.videoWidth,vh=v.videoHeight,port=innerHeight>innerWidth;let sx=0,sy=0,sw=vw,sh=vh;
+ if(port&&vw>vh){sw=Math.round(vh*9/16);sx=Math.round((vw-sw)/2)}else if(!port&&vh>vw){sh=Math.round(vw*9/16);sy=Math.round((vh-sh)/2)}
+ const k=Math.min(1,maxL/Math.max(sw,sh)),c=mk(Math.round(sw*k),Math.round(sh*k)),x=c.getContext('2d');if(smFacing==='user'){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);return c}
 function smLoop(){smRaf=requestAnimationFrame(smLoop);const now=performance.now(),v=$('smvid');if(smBusy||now-smT<75||!v.videoWidth)return;smT=now;smBusy=true;
  const c=smGrab(520),[cx,cy,cw,ch]=cropRect(c.width,c.height,S.crop);let w=c;if(S.crop!=='orig'){w=mk(Math.round(cw),Math.round(ch));w.getContext('2d').drawImage(c,cx,cy,cw,ch,0,0,w.width,w.height)}
  filmify(w,{date:nowArr()},0,S,true).then(()=>{const cv=$('smcv');if(cv.width!==w.width||cv.height!==w.height){cv.width=w.width;cv.height=w.height;smFit(w.width,w.height)}cv.getContext('2d').drawImage(w,0,0);smBusy=false}).catch(()=>{smBusy=false})}
-async function smStart(){if(!LIVE){smLive=false;return false}$('smmsg').hidden=true;try{const land=innerWidth>innerHeight;smStream=await navigator.mediaDevices.getUserMedia({video:land?{facingMode:smFacing,width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9}}:{facingMode:smFacing,width:{ideal:1920},height:{ideal:1440}},audio:false})}catch(e){smLive=false;return false}
+async function smStart(){if(!LIVE){smLive=false;return false}$('smmsg').hidden=true;try{const land=innerWidth>innerHeight;smStream=await navigator.mediaDevices.getUserMedia({video:land?{facingMode:smFacing,width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9}}:{facingMode:smFacing,width:{ideal:1080},height:{ideal:1920},aspectRatio:{ideal:9/16}},audio:false})}catch(e){smLive=false;return false}
  const v=$('smvid');v.srcObject=smStream;try{await v.play()}catch(e){}smLive=true;cancelAnimationFrame(smRaf);smLoop();return true}
 function smStop(){cancelAnimationFrame(smRaf);if(smStream)smStream.getTracks().forEach(t=>t.stop());smStream=null;smLive=false}
 function smResetRoll(c){if(RL.rid)finishRoll(RL.rid);RL={cam:c.id,exp:RL.exp&&RL.exp<100?RL.exp:24,left:0,wound:true,rid:''};RL.left=expOf(c);if(hideRoll(c))RL.rid=newRoll(c);saveRL()}
@@ -1362,7 +1364,7 @@ $('smflash').onclick=()=>{S.flash=S.flash>0?0:60;save();syncAll();smSkin();if(!s
 $('smflip').onclick=async()=>{smFacing=smFacing==='user'?'environment':'user';smStop();await smStart();smSkin()};
 $('smnew').onclick=()=>{if(RL.rid){finishRoll(RL.rid);RL.rid='';saveRL()}$('smdone').hidden=true;smSheet('film')};$('smlater').onclick=()=>{if(RL.rid&&RL.left<=0){finishRoll(RL.rid);RL.rid='';saveRL()}$('smdone').hidden=true};$('smview').onclick=closeSM;
 new ResizeObserver(()=>{const cv=$('smcv');if(!$('sm').hidden&&cv.width>1)smFit(cv.width,cv.height)}).observe($('smvf'));
-let smOri=innerWidth>innerHeight;addEventListener('resize',()=>{const o=innerWidth>innerHeight;if(o!==smOri){smOri=o;if(smLive&&!$('sm').hidden){smStop();smStart().then(()=>smSkin())}}});
+let smOri=innerWidth>innerHeight;const smReori=()=>{const o=innerWidth>innerHeight;if(o!==smOri){smOri=o;if(smLive&&!$('sm').hidden){smStop();smStart().then(()=>smSkin())}}};addEventListener('resize',smReori);screen.orientation&&screen.orientation.addEventListener&&screen.orientation.addEventListener('change',()=>setTimeout(smReori,250));
 
 /* ---- camera sounds (synthesised per mechanism) ---- */
 let AC=null,NB=null,OUT=null,MUTE=false;try{MUTE=localStorage.getItem('filmlab_mute')==='1'}catch(e){}

@@ -243,7 +243,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 26 (web)</p>
+      <p class="small" id="ver">Film Lab version 27 (web)</p>
     </div>
   </div>
 </section>
@@ -1330,18 +1330,20 @@ async function openSM(){$('sm').hidden=false;document.body.style.overflow='hidde
  smSkin();$('smdone').hidden=true;
  if(!(await smStart()))await smStatic();smSkin();if(RL.left<=0&&isFilm(c))smDone()}
 function closeSM(){smStop();clearInterval(smTimer);$('sm').hidden=true;$('smsheet').hidden=true;document.body.style.overflow='';info();queue()}
-function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=false;
+let smFc='all';
+function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=false;requestAnimationFrame(()=>{b.scrollTop=0;sh.scrollTop=0;for(const el of sh.querySelectorAll('*'))if(el.scrollTop)el.scrollTop=0});
  if(kind==='bag'){$('smsht').textContent='Camera bag';b.innerHTML=camGrid(CAMS,'all');
   b.onclick=async e=>{const t=e.target.closest('.cam');if(!t)return;const k=CAMS.find(x=>x.id===t.dataset.id);useCam(k);smResetRoll(k);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive){if(!(await smStart()))await smStatic()}smSkin()};return}
- const film=isFilm(c),t=tplOf(c),list=rollsFor(c);$('smsht').textContent=film?'Load film':'Colour mode';
+ const film=isFilm(c),t=tplOf(c),list=rollsFor(c),inC=(r,k)=>r.cat.split(' ').includes(k),fcats=CATS.filter(([k])=>k==='all'||list.some(r=>inC(r,k)));if(!fcats.some(([k])=>k===smFc))smFc='all';const shown=smFc==='all'?list:list.filter(r=>inC(r,smFc));$('smsht').textContent=film?'Load film':'Colour mode';
  if(t==='instant'){const base0=c.set.roll,packs=[...IXS.map(([v,l])=>({v,l,roll:base0})),{v:'black',l:'Monochrome',roll:'acros'},{v:'cream',l:'Sepia',roll:'sepia'}];
   $('smsht').textContent='Choose a film pack';const cur0=S.ix||'white';
   b.innerHTML=`<div class="fpacks">${packs.map((k,i)=>`<button class="fpack" data-i="${i}" aria-pressed="${k.v===cur0&&k.roll===S.roll}"><span class="pk" style="background:${IXBG[k.v]}"><span class="pw"></span></span><b>${esc(k.l)}</b><small>${expOf(c)} exp${k.roll!==base0?' · '+esc(rollOf(k.roll).name):''}</small></button>`).join('')}</div>`;
   b.onclick=e=>{const q=e.target.closest('.fpack');if(!q)return;const k=packs[+q.dataset.i],ro=rollOf(k.roll);S.roll=ro.id;S.ix=k.v;S.grain=ro.grain;S.hal=ro.hal;S.frm=c.set.frm||S.frm;save();syncAll();
    if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid='';saveRL();smHint(`${k.l} pack loaded`);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()};return}
  b.innerHTML=(film&&t!=='dispo'&&t!=='instant'&&t!=='tlr'?`<div class="opts">${[12,24,36].map(n=>`<button class="opt" data-exp="${n}" aria-pressed="${RL.exp===n}">${n} exp</button>`).join('')}</div>`:'')+
-  `<div class="rolls" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${list.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><div class="rc">${canSvg(r)}</div><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join('')}</div>`;
- b.onclick=e=>{const x=e.target.closest('[data-exp]');if(x){RL.exp=+x.dataset.exp;for(const o of b.querySelectorAll('[data-exp]'))o.setAttribute('aria-pressed',o===x);return}
+  (fcats.length>2?`<div class="cats smfc" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px">${fcats.map(([k,l])=>`<button class="chip" data-fc="${k}" aria-pressed="${k===smFc}">${esc(l)}</button>`).join('')}</div>`:'')+
+  `<div class="rolls" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${shown.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><div class="rc">${canSvg(r)}</div><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join('')}</div>`;
+ b.onclick=e=>{const fc=e.target.closest('[data-fc]');if(fc){smFc=fc.dataset.fc;smSheet('film');return}const x=e.target.closest('[data-exp]');if(x){RL.exp=+x.dataset.exp;for(const o of b.querySelectorAll('[data-exp]'))o.setAttribute('aria-pressed',o===x);return}
   const r=e.target.closest('.roll');if(!r)return;const ro=rollOf(r.dataset.id);S.roll=ro.id;S.grain=ro.grain;S.hal=ro.hal;save();syncAll();
   if(film){if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid=newRoll(c);saveRL();smHint(`${ro.name} loaded`)}else smHint(ro.name);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()}}
 function smAfter(){const c=curCam(),t=tplOf(c);snd();const fx=$('smfx');fx.classList.add('on');setTimeout(()=>fx.classList.remove('on'),80);

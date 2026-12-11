@@ -32,3 +32,5 @@ git push -u origin main
 ## Updating
 
 Replace `index.html`, then change `VERSION` in `sw.js` (e.g. `filmlab-v2`) so phones pick up the new version, and push again.
+
+Live app: https://mnsmile93.github.io/film-lab/

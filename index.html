@@ -296,6 +296,9 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 .sm[data-skin=pixel] .sm-vf{border-radius:8px 8px 30px 8px;background:#5b5d6b;padding:14px}
 .sm[data-skin=phone] .sm-vf{border-radius:16px}
 /* viewfinder overlays */
+.gg{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) 33.3% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) 66.6% 0/1px 100% no-repeat,linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.4)) 0 33.3%/100% 1px no-repeat,linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.4)) 0 66.6%/100% 1px no-repeat,radial-gradient(circle,transparent 55%,rgba(0,0,0,.55) 100%)}
+.ggr{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 9px,rgba(255,255,255,.05) 9px 10px)}
+.sm[data-tpl=tlr] #smcv{transform:scaleX(-1)}
 .bl{position:absolute;inset:8% 9%;border:1.5px solid rgba(255,236,190,.95);box-shadow:0 0 5px rgba(255,220,150,.7)}
 .bl.sq{inset:6% 6%}
 .rfp{position:absolute;left:50%;top:50%;width:15%;height:11%;transform:translate(-50%,-50%);background:rgba(255,210,120,.25);border:1px solid rgba(255,230,170,.55)}
@@ -683,13 +686,23 @@ const CAMS=[
  {id:'x700',name:'Minolta X-700',year:1981,t:'slr',c:['#1d1d1f','#3a3a3d'],g:'film minolta',d:'Program SLR, Portra 160',set:{roll:'portra160',grain:18,hal:8,vig:25,date:false}},
  {id:'bigmini',name:'Konica Big Mini',year:1989,t:'filmc',c:['#2a2a2c','#bfc2c7'],g:'film konica',d:'Japanese pocket compact',set:{roll:'centuria',grain:35,hal:10,vig:30,date:true,sfont:'seg'}},
  {id:'yashicat4',name:'Yashica T4',year:1990,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Sharp Zeiss-lens compact',set:{roll:'portra400',grain:25,hal:10,vig:25,flash:20,date:false}},
+ {id:'gsn',name:'Yashica Electro 35 GSN',year:1966,t:'range',c:['#d4d6d9','#1d1d1d'],g:'film yashica',d:'Poor man\'s Leica, warm and soft',set:{roll:'portra400',grain:30,hal:12,vig:30,fade:5,wb:10,date:false}},
+ {id:'lynx14',name:'Yashica Lynx 14',year:1965,t:'range',c:['#d4d6d9','#2a2a2a'],g:'film yashica',d:'f/1.4 rangefinder, Tri-X',set:{roll:'trix400',grain:60,vig:35,date:false}},
+ {id:'mat124g',name:'Yashica Mat-124G',year:1970,t:'tlr',c:['#1d1d1f','#bfc2c7'],g:'film yashica',d:'Twin-lens 120, square frames',set:{roll:'portra160',grain:15,hal:8,vig:25,crop:'1:1',frm:'m120',date:false}},
+ {id:'fx3',name:'Yashica FX-3 Super 2000',year:1986,t:'slr',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'All-mechanical SLR, HP5',set:{roll:'hp5',grain:55,vig:25,frm:'strip',date:false}},
+ {id:'yt2',name:'Yashica T2',year:1986,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Zeiss-lens compact, Superia',set:{roll:'superia400',grain:40,hal:10,flash:20,vig:25,date:false}},
+ {id:'yt3',name:'Yashica T3',year:1993,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Weatherproof Zeiss compact',set:{roll:'portra400',grain:25,hal:10,vig:25,date:false}},
+ {id:'yt5',name:'Yashica T5',year:1995,t:'filmc',c:['#2a2a2c','#56565c'],g:'film yashica',d:'Last of the T series, Gold 200',set:{roll:'gold200',grain:35,hal:12,vig:25,date:true,sfont:'seg'}},
+ {id:'mf1',name:'Yashica MF-1',year:1990,t:'filmc',c:['#2a2a2c','#bfc2c7'],g:'film yashica',d:'Cheap and cheerful, flash on',set:{roll:'colorplus200',grain:45,hal:12,flash:50,vig:45,date:true,sfont:'seg'}},
+ {id:'mf2',name:'Yashica MF-2',year:2020,t:'filmc',c:['#f4f1ea','#2a2a2c'],g:'film yashica',d:'Revival point and shoot',set:{roll:'gold200',grain:40,hal:12,flash:50,vig:45,date:false}},
+ {id:'samurai',name:'Yashica Samurai',year:1987,t:'half',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Half-frame held upright',set:{roll:'superia400',grain:40,hal:10,vig:25,frm:'half',date:true,sfont:'seg'}},
  {id:'holga',name:'Holga 120',year:1982,t:'holga',c:['#151515','#4a4a4a'],g:'film',d:'Plastic lens, heavy vignette',set:{roll:'lomo800',grain:55,hal:16,vig:85,bloom:30,crop:'1:1',frm:'m120',date:false}}
 ];
 const CCATS=[['all','All'],['film','Film'],['instant','Instant'],['digital','Digital'],['phone','Phone'],['game','Game'],['video','Video']];
-const CBRANDS=[['any','Any brand'],['canon','Canon'],['fuji','Fuji'],['kodak','Kodak'],['leica','Leica'],['lumix','Lumix'],['nikon','Nikon'],['olympus','Olympus'],['pentax','Pentax'],['ricoh','Ricoh'],['sony','Sony'],['other','Other']];
+const CBRANDS=[['any','Any brand'],['canon','Canon'],['fuji','Fuji'],['kodak','Kodak'],['leica','Leica'],['lumix','Lumix'],['nikon','Nikon'],['olympus','Olympus'],['pentax','Pentax'],['ricoh','Ricoh'],['sony','Sony'],['yashica','Yashica'],['other','Other']];
 {const BR={ixus70:'canon',cybershot:'sony',coolpix:'nikon',exilim:'casio',mjudig:'olympus',easyshare:'kodak',mavica:'sony',razr:'motorola',n95:'nokia',k800:'sony',iphone3g:'apple',contax:'contax',mju2:'olympus',k1000:'pentax',pen:'olympus',dispo:'generic',holga:'holga',sx70:'polaroid',party:'generic',pinkflip:'generic',webcam:'generic',gbcam:'generic',gbgray:'generic',dsi:'generic',mac1bit:'generic',vhs:'generic',hi8:'sony',minidv:'generic'};
  for(const c of CAMS){if(BR[c.id]&&!c.g.includes(BR[c.id]))c.g+=' '+BR[c.id]}}
-const BRANDK=['canon','fuji','kodak','leica','lumix','nikon','olympus','pentax','ricoh','sony'];
+const BRANDK=['canon','fuji','kodak','leica','lumix','nikon','olympus','pentax','ricoh','sony','yashica'];
 const CSEC={film:'Film cameras',instant:'Instant cameras',digital:'Digital cameras',phone:'Phones & webcams',game:'Game consoles & computers',video:'Video cameras'};
 /* ---- detailed camera art ---- */
 const hx=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
@@ -744,6 +757,7 @@ function camSvg(t,a,b){const u='a'+(++artU),M=`url(#m${u})`,T=`url(#t${u})`,P=`u
  case 'dispo':g=`<circle cx="98" cy="14" r="8" fill="#222"/>`+[...Array(10)].map((_,i)=>`<line x1="${91+i*1.5}" y1="7" x2="${91+i*1.5}" y2="9" stroke="#555" stroke-width=".5"/>`).join('')+R(6,16,108,52,4,M,DK(a,.45))+`<rect x="6" y="38" width="108" height="16" fill="${b}"/><rect x="6" y="38" width="108" height="2" fill="#fff" opacity=".6"/><rect x="6" y="52" width="108" height="2" fill="#000" opacity=".2"/>`+flash(14,22,22,10)+`<circle cx="74" cy="34" r="12" fill="#222"/>`+lens(74,34,7,false)+win(44,22,10,7)+R(88,17,8,3,1.5,'#111');break;
  case 'instant':g=plate(8,8,104,64,8)+R(8,8,104,16,6,'#1d1d1d')+['#e2412f','#f28c28','#f6c400','#2aa04a','#2f6fd6'].map((c,i)=>R(52+i*3.4,24,3.4,48,0,c)).join('')+`<circle cx="60" cy="46" r="18" fill="#1d1d1d"/>`+lens(60,46,12,false)+btn(26,40,4,'#e2412f')+R(20,64,80,3,1.5,'#555')+win(84,11,14,8);break;
  case 'instax':g=R(12,4,96,74,20,M,DK(a,.45))+`<rect x="16" y="7" width="88" height="3" rx="1.5" fill="#fff" opacity=".5"/>`+`<circle cx="60" cy="44" r="22" fill="${LT(a,.35)}" stroke="${DK(a,.3)}" stroke-width=".8"/>`+lens(60,44,13,false)+flash(22,14,18,10)+win(84,15,13,9)+btn(26,64,3,T);break;
+ case 'tlr':g=`<path d="M36 16L40 3H80L84 16Z" fill="${T}" stroke="${DK(b,.4)}" stroke-width=".6"/>`+plate(34,15,52,65,4)+leath(34,26,52,54,3)+R(40,45,40,6,1,M,DK(a,.4))+lens(60,33,8,false)+lens(60,63,10.5,false)+`<circle cx="92" cy="58" r="5.5" fill="${M}" stroke="${DK(a,.5)}" stroke-width=".6"/><path d="M92 58l9 -7" stroke="${DK(a,.3)}" stroke-width="2.2" stroke-linecap="round"/>`+knob(28,40,6,12);break;
  case 'holga':g=R(26,4,68,8,3,T)+R(10,10,100,62,14,M,DK(a,.45))+`<circle cx="60" cy="42" r="26" fill="${T}"/>`+lens(60,42,17,false)+win(18,17,14,9)+knob(96,15,10,5);break;
  default:g=plate(6,16,108,52,8)+lens(60,42,14,false);
  }
@@ -1180,9 +1194,9 @@ const saveRL=()=>{try{localStorage.setItem(SMK,JSON.stringify(RL))}catch(e){}};
 const curCam=()=>CAMS.find(c=>c.id===S.cam);
 const isFilm=c=>/film/.test(c.g)||c.id==='xhalf';
 const hideRoll=c=>isFilm(c)&&!['instant','instax'].includes(c.t);
-function tplOf(c){const d=!isFilm(c);switch(c.t){case 'range':case 'x100':return 'range';case 'leicaq':case 'slr':case 'mless':return d?'evf':'slr';case 'half':return 'compact';case 'filmc':case 'round':case 'compact':return d?'lcd':'compact';case 'slim':case 'floppy':return 'lcd';case 'flip':case 'candy':case 'smart':case 'webcam':return 'phone';case 'gb':case 'ds':case 'mac':return 'pixel';case 'vhs':case 'camcorder':return 'video';case 'dispo':case 'holga':return 'dispo';case 'instant':case 'instax':return 'instant'}return 'compact'}
-const skinOf=t=>({range:'film',slr:'film',compact:'film',evf:'film',instant:'film',dispo:'plastic',lcd:'plastic',phone:'plastic',pixel:'pixel',video:'video'}[t]);
-function expOf(c){const t=tplOf(c);if(!isFilm(c))return 999;if(t==='dispo')return 27;if(t==='instant')return c.t==='instax'?10:8;return RL.exp&&RL.exp<100?RL.exp:24}
+function tplOf(c){const d=!isFilm(c);switch(c.t){case 'tlr':return 'tlr';case 'range':case 'x100':return 'range';case 'leicaq':case 'slr':case 'mless':return d?'evf':'slr';case 'half':return 'compact';case 'filmc':case 'round':case 'compact':return d?'lcd':'compact';case 'slim':case 'floppy':return 'lcd';case 'flip':case 'candy':case 'smart':case 'webcam':return 'phone';case 'gb':case 'ds':case 'mac':return 'pixel';case 'vhs':case 'camcorder':return 'video';case 'dispo':case 'holga':return 'dispo';case 'instant':case 'instax':return 'instant'}return 'compact'}
+const skinOf=t=>({tlr:'film',range:'film',slr:'film',compact:'film',evf:'film',instant:'film',dispo:'plastic',lcd:'plastic',phone:'plastic',pixel:'pixel',video:'video'}[t]);
+function expOf(c){const t=tplOf(c);if(!isFilm(c))return 999;if(t==='tlr')return 12;if(t==='dispo')return 27;if(t==='instant')return c.t==='instax'?10:8;return RL.exp&&RL.exp<100?RL.exp:24}
 const lum=h=>{const[r,g,b]=hx(h);return(.299*r+.587*g+.114*b)/255};
 let smLive=false,smStream=null,smFacing='environment',smRaf=0,smBusy=false,smT=0,smPending=false,smTimer=0,smSec=0;
 function rollsFor(c){if(isFilm(c))return ROLLS.filter(r=>!r.cat.includes('digital'));const g=c.g;if(g.includes('fuji'))return ROLLS.filter(r=>r.cat.includes('fuji'));if(g.includes('leica'))return ROLLS.filter(r=>r.cat.includes('leica'));return ROLLS.filter(r=>r.cat.includes('digital')).concat(ROLLS.filter(r=>!r.cat.includes('digital')))}
@@ -1191,6 +1205,7 @@ function ovl(c,t){const r=rollOf(S.roll),left=RL.left,dt=nowArr(),date=`${dt[0]}
  const cv=`<span class="cntv">${left}</span>`;
  switch(t){
  case 'range':return `<div class="bl"></div><div class="rfp"></div><div class="led">${isFilm(c)?spd+' ▸':'A '+spd+' ▸'}</div>${isFilm(c)?'':`<div class="top3"><span>${esc(sim)}</span><span>${cv} <span class="bat"></span></span></div>`}`;
+ case 'tlr':return `<div class="gg"></div><div class="ggr"></div><div class="slrinfo" style="color:#fff2c8">mirror view · <span class="cntv">${left}</span> left</div>`;
  case 'slr':return `<div class="slrmask"></div><div class="micro"></div><div class="split"></div><div class="meter"><span>+</span><span>o</span><span>–</span></div><div class="needle"></div><div class="slrinfo">1000 500 <b style="color:#fff">${spd}</b> 60 30 15</div>`;
  case 'evf':return `<div class="top3"><span>F2.0</span><span>1/${spd}</span><span>ISO ${iso}</span><span class="bat"></span></div><div class="lvl"></div><div class="af g"></div><div class="bot3"><span class="box1">${esc(sim)}</span>${cv}<svg class="hist" viewBox="0 0 44 24"><path d="M0 24 L4 20 8 14 12 16 16 8 20 10 24 5 28 9 32 13 36 18 40 21 44 24Z" fill="rgba(255,255,255,.7)"/></svg></div>`;
  case 'compact':return `<div class="cn a"></div><div class="cn b"></div><div class="cn c"></div><div class="cn d"></div><div class="af"></div>`;
@@ -1211,7 +1226,7 @@ function smSkin(){const c=curCam();if(!c)return;const t=tplOf(c),sm=$('sm'),[b,t
  $('smflash').setAttribute('aria-pressed',S.flash>0);$('smflash').hidden=t==='pixel'||t==='video';
  const r=rollOf(S.roll);$('smmi').style.background=`linear-gradient(180deg,${r.c[0]} 0 55%,${r.c[1]} 55%)`;$('smmn').textContent=r.name;
  if(t==='instant'){const pl=(IXS.find(v=>v[0]===(S.ix||'white'))||IXS[0])[1],nm=S.roll==='acros'?'Monochrome':S.roll==='sepia'?'Sepia':pl;$('smmi').style.background=IXBG[S.ix||'white'];$('smmn').textContent=`${nm} pack`}
- $('smms').textContent=isFilm(c)?(t==='dispo'||t==='instant'?`${expOf(c)} exposures`:`${RL.exp} EXP · ISO ${r.iso}`):'Colour mode · tap to change';
+ $('smms').textContent=isFilm(c)?(t==='dispo'||t==='instant'?`${expOf(c)} exposures`:`${expOf(c)} EXP · ISO ${r.iso}`):'Colour mode · tap to change';
  smCount();clearInterval(smTimer);if(t==='video'){smSec=0;smTimer=setInterval(()=>{smSec++;const e=$('smtc');if(e)e.textContent=`0:${String(smSec/60|0).padStart(2,'0')}:${String(smSec%60).padStart(2,'0')}`},1000)}}
 function smCount(){const c=curCam();if(!c)return;const v=isFilm(c)?String(RL.left).padStart(2,'0'):String(RL.left);$('smcnt').textContent=v;for(const e of document.querySelectorAll('#smov .cntv'))e.textContent=v;
  $('smwind').classList.toggle('need',isFilm(c)&&!RL.wound&&RL.left>0);$('smsub').textContent=isFilm(c)?`${rollOf(S.roll).name} · ${RL.left} left`:`${rollOf(S.roll).name}`}
@@ -1245,7 +1260,7 @@ function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=f
   b.innerHTML=`<div class="fpacks">${packs.map((k,i)=>`<button class="fpack" data-i="${i}" aria-pressed="${k.v===cur0&&k.roll===S.roll}"><span class="pk" style="background:${IXBG[k.v]}"><span class="pw"></span></span><b>${esc(k.l)}</b><small>${expOf(c)} exp${k.roll!==base0?' · '+esc(rollOf(k.roll).name):''}</small></button>`).join('')}</div>`;
   b.onclick=e=>{const q=e.target.closest('.fpack');if(!q)return;const k=packs[+q.dataset.i],ro=rollOf(k.roll);S.roll=ro.id;S.ix=k.v;S.grain=ro.grain;S.hal=ro.hal;S.frm=c.set.frm||S.frm;save();syncAll();
    if(RL.rid)finishRoll(RL.rid);RL.left=expOf(c);RL.wound=true;RL.rid='';saveRL();smHint(`${k.l} pack loaded`);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive)smStatic()};return}
- b.innerHTML=(film&&t!=='dispo'&&t!=='instant'?`<div class="opts">${[12,24,36].map(n=>`<button class="opt" data-exp="${n}" aria-pressed="${RL.exp===n}">${n} exp</button>`).join('')}</div>`:'')+
+ b.innerHTML=(film&&t!=='dispo'&&t!=='instant'&&t!=='tlr'?`<div class="opts">${[12,24,36].map(n=>`<button class="opt" data-exp="${n}" aria-pressed="${RL.exp===n}">${n} exp</button>`).join('')}</div>`:'')+
   `<div class="rolls" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))">${list.map(r=>`<button class="roll" data-id="${r.id}" aria-pressed="${r.id===S.roll}"><i style="background:linear-gradient(90deg,${r.c[0]} 50%,${r.c[1]} 50%);height:30px;margin:2px 10px 6px;border-radius:4px"></i><span>${esc(r.name)}</span><small>ISO ${r.iso}</small></button>`).join('')}</div>`;
  b.onclick=e=>{const x=e.target.closest('[data-exp]');if(x){RL.exp=+x.dataset.exp;for(const o of b.querySelectorAll('[data-exp]'))o.setAttribute('aria-pressed',o===x);return}
   const r=e.target.closest('.roll');if(!r)return;const ro=rollOf(r.dataset.id);S.roll=ro.id;S.grain=ro.grain;S.hal=ro.hal;save();syncAll();
@@ -1296,6 +1311,7 @@ function motor(a,t,dur,f,g){const o=a.createOscillator();o.type='sawtooth';o.fre
 function ratchet(a,t,n,iv,f,g){for(let i=0;i<n;i++)nClick(a,t+i*iv*(1+Math.random()*.18),f*(.88+Math.random()*.24),9,.011,g*(.75+Math.random()*.5))}
 const camPitch=c=>{let h=0;for(const ch of (c?c.id:'x'))h=(h*31+ch.charCodeAt(0))>>>0;return .9+(h%200)/1000};
 function sndKind(c){if(!c)return 'leaf';const t=tplOf(c),f=isFilm(c);
+ if(t==='tlr')return 'leaf';
  if(t==='range')return c.t==='x100'?'leaf':'cloth';
  if(t==='slr')return 'slr';
  if(t==='evf')return c.t==='leicaq'?'leaf':c.t==='slr'?'slr':'fp';

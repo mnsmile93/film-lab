@@ -384,7 +384,11 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 </style>
 <style>
 @media(max-width:899px){
- .top{padding:6px 10px}.top h1{font-size:22px}.top .btn{min-height:40px}.top .btn.ic,.top .btn.pri,.top .btn.add{width:40px}
+ .app{display:block;height:auto;min-height:100dvh;padding-bottom:0}
+ .top{position:sticky;top:0;z-index:7;background:var(--bg);padding:6px 10px}.stage{position:sticky;top:var(--hh,52px);z-index:6;background:var(--bg);padding-bottom:4px}
+ .panel{display:block;min-height:calc(100dvh - var(--hh,52px) - var(--sh,300px));margin-top:0}.tabs{position:sticky;top:calc(var(--hh,52px) + var(--sh,300px));z-index:5;background:var(--card);border-radius:16px 16px 0 0}
+ .panes{overflow:visible;min-height:0}
+ .top h1{font-size:22px}.top .btn{min-height:40px}.top .btn.ic,.top .btn.pri,.top .btn.add{width:40px}
  .box{height:clamp(170px,32dvh,400px)}
  .cap{margin:4px 2px 0;min-height:34px}.cap .mini{min-height:32px;padding:0 10px}
  .sheet{padding:2px 0 4px}.sheet img{height:34px}

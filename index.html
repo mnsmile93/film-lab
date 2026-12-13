@@ -243,7 +243,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 28 (web)</p>
+      <p class="small" id="ver">Film Lab version 29 (web)</p>
     </div>
   </div>
 </section>
@@ -358,6 +358,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 .dkm{opacity:.7;font-size:14px;margin:4px 0}
 
 .dkg-h b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:24px;color:#fff0ea}.dkg-h span{font-size:13px;opacity:.8}.dkg-h em{display:block;color:#ffb347;font-size:13px;margin-top:4px}
+.cam.loaded{position:relative}.cam .ldd{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;font-weight:700;background:#d9381e;color:#fff;border-radius:99px;padding:1px 6px;line-height:1.5}
 .dkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px;align-items:start}
 .prt{background:#f6f2ea;padding:6px 6px 4px;border-radius:2px;box-shadow:0 6px 16px rgba(0,0,0,.6);animation:reveal 1.6s ease-out both;line-height:0}
 .prt canvas{width:100%;height:auto;display:block}.prt small{display:block;line-height:1.6;font:12px "Share Tech Mono",monospace;color:#7a6a5a;text-align:right}
@@ -1323,7 +1324,14 @@ function smLoop(){smRaf=requestAnimationFrame(smLoop);const now=performance.now(
 async function smStart(){if(!LIVE){smLive=false;return false}$('smmsg').hidden=true;try{const land=innerWidth>innerHeight;smStream=await navigator.mediaDevices.getUserMedia({video:land?{facingMode:smFacing,width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:16/9}}:{facingMode:smFacing,width:{ideal:1920},height:{ideal:1440}},audio:false})}catch(e){smLive=false;return false}
  const v=$('smvid');v.srcObject=smStream;try{await v.play()}catch(e){}smLive=true;cancelAnimationFrame(smRaf);smLoop();return true}
 function smStop(){cancelAnimationFrame(smRaf);if(smStream)smStream.getTracks().forEach(t=>t.stop());smStream=null;smLive=false}
-function smResetRoll(c){if(RL.rid)finishRoll(RL.rid);RL={cam:c.id,exp:RL.exp&&RL.exp<100?RL.exp:24,left:0,wound:true,rid:''};RL.left=expOf(c);if(hideRoll(c))RL.rid=newRoll(c);saveRL()}
+const RLK='filmlab_rlcams';let RLS={};try{RLS=JSON.parse(localStorage.getItem(RLK)||'{}')}catch(e){}
+const saveRLS=()=>{try{localStorage.setItem(RLK,JSON.stringify(RLS))}catch(e){}};
+const liveRoll=id=>{const m=id&&rollMeta(id);return m&&m.status==='loading'?m:null};
+function parkRoll(){if(!RL.cam)return;const m=liveRoll(RL.rid);if(RL.rid&&m&&!m.shots){finishRoll(RL.rid);RL.rid=''}if(RL.rid&&!m)RL.rid='';RLS[RL.cam]={...RL};saveRLS()}
+function smResetRoll(c){parkRoll();const p=RLS[c.id];
+ if(p&&p.left>0&&(hideRoll(c)?liveRoll(p.rid):!p.rid)){RL={...p,cam:c.id};const m=liveRoll(p.rid);if(m){const ro=rollOf(m.roll);S.roll=ro.id;S.grain=ro.grain;S.hal=ro.hal;save();syncAll()}saveRL();return}
+ smNewRoll(c)}
+function smNewRoll(c){if(RL.rid&&RL.cam!==c.id)RL.rid='';if(RL.rid)finishRoll(RL.rid);RL={cam:c.id,exp:RL.exp&&RL.exp<100?RL.exp:24,left:0,wound:true,rid:''};RL.left=expOf(c);if(hideRoll(c))RL.rid=newRoll(c);saveRL()}
 async function openSM(){$('sm').hidden=false;document.body.style.overflow='hidden';const c=curCam();
  if(!c){smSheet('bag');return}
  if(RL.cam!==c.id)smResetRoll(c);else if(hideRoll(c)&&RL.left>0&&!(RL.rid&&rollMeta(RL.rid)&&rollMeta(RL.rid).status==='loading')){RL.rid=newRoll(c);saveRL()}
@@ -1333,7 +1341,7 @@ async function openSM(){$('sm').hidden=false;document.body.style.overflow='hidde
 function closeSM(){smStop();clearInterval(smTimer);$('sm').hidden=true;$('smsheet').hidden=true;document.body.style.overflow='';info();queue()}
 let smFc='all';
 function smSheet(kind){const c=curCam(),sh=$('smsheet'),b=$('smshb');sh.hidden=false;requestAnimationFrame(()=>{b.scrollTop=0;sh.scrollTop=0;for(const el of sh.querySelectorAll('*'))if(el.scrollTop)el.scrollTop=0});
- if(kind==='bag'){$('smsht').textContent='Camera bag';b.innerHTML=camGrid(CAMS,'all');
+ if(kind==='bag'){$('smsht').textContent='Camera bag';b.innerHTML=camGrid(CAMS,'all');parkRoll();for(const el of b.querySelectorAll('.cam')){const p=RLS[el.dataset.id],m=p&&liveRoll(p.rid);if(m&&m.shots&&p.left>0){el.classList.add('loaded');el.insertAdjacentHTML('beforeend',`<i class="ldd">${m.shots}/${m.exp}</i>`)}}
   b.onclick=async e=>{const t=e.target.closest('.cam');if(!t)return;const k=CAMS.find(x=>x.id===t.dataset.id);useCam(k);smResetRoll(k);sh.hidden=true;$('smdone').hidden=true;smSkin();if(!smLive){if(!(await smStart()))await smStatic()}smSkin()};return}
  const film=isFilm(c),t=tplOf(c),list=rollsFor(c),inC=(r,k)=>r.cat.split(' ').includes(k),fcats=CATS.filter(([k])=>k==='all'||list.some(r=>inC(r,k)));if(!fcats.some(([k])=>k===smFc))smFc='all';const shown=smFc==='all'?list:list.filter(r=>inC(r,smFc));$('smsht').textContent=film?'Load film':'Colour mode';
  if(t==='instant'){const base0=c.set.roll,packs=[...IXS.map(([v,l])=>({v,l,roll:base0})),{v:'black',l:'Monochrome',roll:'acros'},{v:'cream',l:'Sepia',roll:'sepia'}];
@@ -1448,11 +1456,11 @@ const fdate=t=>{const d=new Date(t);return `${d.getDate()} ${MON[d.getMonth()][0
 function dkCard(m,kind){const c=CAMS.find(x=>x.id===m.cam)||CAMS[0],r=rollOf(m.roll),cur=m.id===RL.rid&&m.status==='loading';
  const btn=(a,l,p)=>`<button class="btn${p?' pri':''}" data-a="${a}" data-id="${m.id}">${l}</button>`;
  let acts='';
- if(kind==='cam')acts=(m.shots?btn('peek','Peek'):'')+(m.shots?btn('rewind',RL.left<=0?'Rewind & develop':'Rewind now',RL.left<=0):'');
+ if(kind==='cam'){const lf=cur?RL.left:((Object.values(RLS).find(x=>x.rid===m.id)||{}).left??1);acts=(lf>0?btn('cont',cur&&!$('sm').hidden?'Keep shooting':'Continue shooting',true):'')+(m.shots?btn('peek','Peek'):'')+(m.shots?btn('rewind',cur&&RL.left<=0?'Rewind & develop':'Rewind now',cur&&RL.left<=0):'')}
  else if(kind==='done')acts=btn('dev','Develop',true)+btn('peek','Peek')+btn('del','Delete');
  else acts=btn('view','View prints',true)+btn('open','Edit & save')+btn('del','Delete');
  return `<div class="dkc">${camSvg(c.t,c.c[0],c.c[1])}<div class="dki"><b>${esc(c.name)}</b><span>${esc(r.name)} · ${m.shots}${kind==='cam'?'/'+m.exp:''} exp · ${fdate(m.created)}</span><div class="row">${acts}</div></div></div>`}
-function renderDark(){const b=$('dkb'),cam=RM.filter(m=>m.status==='loading'&&m.id===RL.rid),done=RM.filter(m=>m.status==='done'),dev=RM.filter(m=>m.status==='dev');
+function renderDark(){const b=$('dkb'),cam=RM.filter(m=>m.status==='loading').sort((a,b)=>(b.id===RL.rid)-(a.id===RL.rid)),done=RM.filter(m=>m.status==='done'),dev=RM.filter(m=>m.status==='dev');
  b.innerHTML=`<h3>In the camera</h3>${cam.length?cam.map(m=>dkCard(m,'cam')).join(''):'<p class="dkm">No film loaded. Open Shoot Mode, pick a film camera and load a roll.</p>'}
  <h3>Waiting to develop</h3>${done.length?done.map(m=>dkCard(m,'done')).join(''):'<p class="dkm">Finished rolls land here.</p>'}
  <h3>Developed</h3>${dev.length?dev.map(m=>dkCard(m,'dev')).join(''):'<p class="dkm">Nothing developed yet.</p>'}`}
@@ -1479,6 +1487,8 @@ $('dkb').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;con
  if(a==='view'){gallery(id,'view');return}
  if(a==='open'){loadRoll(id);return}
  if(a==='del'){if(delArm!==id){delArm=id;t.textContent='Tap again to delete';setTimeout(()=>{if(delArm===id){delArm='';t.textContent='Delete'}},2500);return}delArm='';RM=RM.filter(r=>r.id!==id);saveRM();await idbDel(id);updDark();renderDark();return}
+ if(a==='rewind'&&id!==RL.rid){finishRoll(id);for(const k in RLS)if(RLS[k].rid===id)delete RLS[k];saveRLS();renderDark();return}
+ if(a==='cont'){const m=rollMeta(id),k=m&&CAMS.find(x=>x.id===m.cam);if(!k)return;$('dark').hidden=true;if(RL.cam!==k.id){useCam(k);smResetRoll(k)}if($('sm').hidden)openSM();else{smSkin();smCount();if(!smLive){if(!(await smStart()))await smStatic()}smSkin()}return}
  if(a==='rewind'){const dev=RL.left<=0;finishRoll(id);RL.rid='';RL.left=0;saveRL();if(!$('sm').hidden)smCount();if(dev){await developRoll(id)}else renderDark();return}
  if(a==='dev'){await developRoll(id)}};
 async function developRoll(id){const m=rollMeta(id);if(!m)return;$('dark').hidden=false;await developAnim();m.status='dev';m.devAt=Date.now();saveRM();updDark();await gallery(id,'view')}

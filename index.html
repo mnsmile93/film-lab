@@ -243,7 +243,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 31 (web)</p>
+      <p class="small" id="ver">Film Lab version 32 (web)</p>
     </div>
   </div>
 </section>
@@ -709,7 +709,7 @@ const CAMS=[
  {id:'retina',name:'Kodak Retina',year:1954,t:'range',c:['#d4d6d9','#1d1d1d'],g:'film kodak',d:'Folding rangefinder, Kodachrome',set:{roll:'kodachrome',grain:12,hal:4,vig:30,frm:'slide',date:false}},
  {id:'charmera',name:'Kodak Charmera',year:2025,t:'slim',c:['#f6c400','#d7261e'],g:'digicam kodak',d:'Keychain camera, tiny sensor',set:{roll:'ccdwarm',...DG,res:1440,jpg:40,sharp:20,cnoise:30,bloom:10,vig:30,...ST,sfmt:'yy'}},
  {id:'dc4800',name:'Kodak DC4800',year:2000,t:'compact',c:['#3a3a3d','#8a8f97'],g:'digicam kodak',d:'3 MP CCD, Kodak colour',set:{roll:'ccdwarm',...DG,res:2160,jpg:30,sharp:25,cnoise:25,vig:20,sat:115,date:false}},
- {id:'fz55',name:'Kodak FZ55',year:2022,t:'slim',c:['#c8202a','#1d1d1f'],g:'digicam kodak',d:'PixPro 16 MP CMOS, 5x zoom, bright colour',set:{roll:'ccdvivid',...DG,res:4608,jpg:12,sharp:35,cnoise:10,vig:12,sat:108,...ST,sfmt:'yy',spos:'br'}},
+ {id:'fz55',name:'Kodak FZ55',year:2022,t:'fz',c:['#c8202a','#1d1d1f'],g:'digicam kodak',d:'PixPro 16 MP CMOS, 5x zoom, bright colour',set:{roll:'ccdvivid',...DG,res:4608,jpg:12,sharp:35,cnoise:10,vig:12,sat:108,...ST,sfmt:'yy',spos:'br'}},
  {id:'om1',name:'Olympus OM-1',year:1972,t:'slr',c:['#d8d9dc','#1e1e1e'],g:'film olympus',d:'Compact SLR, Portra 400',set:{roll:'portra400',grain:25,hal:10,vig:25,frm:'strip',date:false}},
  {id:'trip35',name:'Olympus Trip 35',year:1967,t:'filmc',c:['#c9ccd1','#1e1e1e'],g:'film olympus',d:'Selenium-cell travel camera',set:{roll:'gold200',grain:35,hal:12,vig:35,date:false}},
  {id:'xa',name:'Olympus XA',year:1979,t:'round',c:['#2a2a2c','#4a4a4e'],g:'film olympus',d:'Pocket rangefinder, clamshell',set:{roll:'portra400',grain:30,hal:10,vig:30,date:false}},
@@ -800,6 +800,7 @@ function camSvg(t,a,b){const u='a'+(++artU),M=`url(#m${u})`,T=`url(#t${u})`,P=`u
  case 'filmc':g=btn(26,15,3,'#c9302c')+R(70,13,14,4,2,M)+plate(6,17,108,50,12)+win(14,24,13,9)+R(30,25,8,6,1,'#1d1d1d')+flash(88,24,18,8)+`<circle cx="62" cy="44" r="19" fill="${M}" stroke="${DK(a,.4)}" stroke-width=".6"/>`+lens(62,44,12,true)+`<rect x="14" y="56" width="26" height="2" rx="1" fill="${DK(a,.3)}"/>`;break;
  case 'round':g=btn(30,19,3,LT(b,.2))+`<rect x="6" y="20" width="108" height="46" rx="23" fill="${M}" stroke="${DK(a,.45)}" stroke-width=".6"/><path d="M20 22H100" stroke="#fff" stroke-width="1" opacity=".5"/>`+R(66,24,44,40,20,T,DK(b,.4))+lens(86,44,11,false)+flash(20,30,16,7)+win(40,31,10,7);break;
  case 'compact':g=btn(30,14,3,LT(a,.3))+R(68,12,16,5,2,M)+plate(6,16,108,52,10)+leath(6,16,26,52,10)+lens(70,44,16,false)+flash(90,22,18,8)+`<circle cx="44" cy="26" r="2" fill="#ff8a2a"/>`;break;
+ case 'fz':g=R(74,10,16,5,2.4,'#cfd2d6','#8a8f97')+R(94,11.5,8,3.5,1.6,'#2a2a2c')+plate(6,14,108,60,10)+`<rect x="6" y="14" width="108" height="60" rx="10" fill="none" stroke="#fff" stroke-width=".6" opacity=".35"/>`+`<circle cx="77" cy="45" r="22.5" fill="${DK(a,.35)}"/><circle cx="77" cy="45" r="21" fill="#c9ccd1" stroke="#7d828a" stroke-width=".6"/><circle cx="77" cy="45" r="19" fill="#e4e6e9"/>`+lens(77,45,13,false)+flash(14,21,17,6.5)+`<circle cx="37" cy="24.3" r="1.9" fill="#ff8a2a"/>`+R(14,31,19,7,1.6,'#f2b21b','#a87a10')+`<text x="14" y="67" font-size="5.2" font-family="Arial,sans-serif" font-weight="700" letter-spacing=".6" fill="${LT(a,.55)}">PIXPRO</text>`;break;
  case 'slim':g=R(20,20,12,4,2,M)+R(36,21,7,3,1.5,T)+plate(8,23,104,42,8)+`<rect x="8" y="23" width="104" height="42" rx="8" fill="none" stroke="#fff" stroke-width=".6" opacity=".4"/>`+lens(92,36,8,true)+flash(16,29,20,8)+`<circle cx="44" cy="33" r="2" fill="#ff8a2a" opacity=".9"/>`+R(16,56,34,2,1,DK(a,.3));break;
  case 'floppy':g=btn(26,10,3,'#555')+plate(4,12,112,60,6)+R(4,12,28,60,6,T)+lens(84,40,16,false)+flash(40,18,18,8)+R(10,60,16,3,1,'#111')+`<text x="40" y="64" font-size="6" font-family="sans-serif" font-weight="700" fill="${LT(a,.5)}">FD</text>`;break;
  case 'half':g=btn(42,6,3,LT(a,.2))+R(66,4,14,4,2,M)+plate(30,7,60,72,10)+leath(30,40,60,39,0)+`<rect x="30" y="70" width="60" height="9" rx="9" fill="${M}"/>`+win(36,14,14,9)+frost(54,15,8,7)+R(70,14,14,9,1.5,'#f3f1ea')+lens(60,50,12,true);break;
@@ -1273,7 +1274,7 @@ const saveRL=()=>{try{localStorage.setItem(SMK,JSON.stringify(RL))}catch(e){}};
 const curCam=()=>CAMS.find(c=>c.id===S.cam);
 const isFilm=c=>/film/.test(c.g)||c.id==='xhalf';
 const hideRoll=c=>isFilm(c)&&!['instant','instax'].includes(c.t);
-function tplOf(c){const d=!isFilm(c);switch(c.t){case 'tlr':return 'tlr';case 'range':case 'x100':return 'range';case 'leicaq':case 'slr':case 'mless':return d?'evf':'slr';case 'half':return 'compact';case 'filmc':case 'round':case 'compact':return d?'lcd':'compact';case 'slim':case 'floppy':return 'lcd';case 'flip':case 'candy':case 'smart':case 'webcam':return 'phone';case 'gb':case 'ds':case 'mac':return 'pixel';case 'vhs':case 'camcorder':return 'video';case 'dispo':case 'holga':return 'dispo';case 'instant':case 'instax':return 'instant'}return 'compact'}
+function tplOf(c){const d=!isFilm(c);switch(c.t){case 'tlr':return 'tlr';case 'range':case 'x100':return 'range';case 'leicaq':case 'slr':case 'mless':return d?'evf':'slr';case 'half':return 'compact';case 'filmc':case 'round':case 'compact':return d?'lcd':'compact';case 'slim':case 'fz':case 'floppy':return 'lcd';case 'flip':case 'candy':case 'smart':case 'webcam':return 'phone';case 'gb':case 'ds':case 'mac':return 'pixel';case 'vhs':case 'camcorder':return 'video';case 'dispo':case 'holga':return 'dispo';case 'instant':case 'instax':return 'instant'}return 'compact'}
 const skinOf=t=>({tlr:'film',range:'film',slr:'film',compact:'film',evf:'film',instant:'film',dispo:'plastic',lcd:'plastic',phone:'plastic',pixel:'pixel',video:'video'}[t]);
 function expOf(c){const t=tplOf(c);if(!isFilm(c))return 999;if(t==='tlr')return 12;if(t==='dispo')return 27;if(t==='instant')return c.t==='instax'?10:8;return RL.exp&&RL.exp<100?RL.exp:24}
 const lum=h=>{const[r,g,b]=hx(h);return(.299*r+.587*g+.114*b)/255};

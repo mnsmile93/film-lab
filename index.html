@@ -222,6 +222,9 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="opts" id="frm" style="flex-wrap:wrap"></div>
       <div id="ixw" hidden><h3>Instant film style</h3><div class="opts" id="ix" style="flex-wrap:wrap"></div></div>
       <div id="slidew" hidden><h3>Slide style</h3><div class="opts" id="slide" style="flex-wrap:wrap"></div></div>
+      <h3>Camera info</h3>
+      <div class="sel"><label>Show camera &amp; film<select id="cinfo"></select></label></div>
+      <p class="small">Adds the camera name, film and settings, like a phone camera watermark.</p>
       <h3>Caption</h3>
       <input type="text" id="cap" maxlength="40" placeholder="Handwritten note or subtitle">
       <p class="small">Shows on Instant, Instax, Postcard and Cinema frames. Half-frame pairs each photo with the next one.</p>
@@ -243,7 +246,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 33 (web)</p>
+      <p class="small" id="ver">Film Lab version 34 (web)</p>
     </div>
   </div>
 </section>
@@ -561,7 +564,7 @@ const RES=[['0','Full'],['3264','8 MP'],['2560','5 MP'],['2048','3 MP'],['1280',
 const PALS={none:null,gb:['#0f380f','#306230','#8bac0f','#9bbc0f'],gray:['#1a1a1a','#5c5c5c','#a8a8a8','#f0f0f0'],'1bit':['#151515','#f4f1e8']};
 const OSDS=[['none','None'],['play','VHS PLAY'],['rec','Camcorder REC']];
 const LKS=[['warm','Warm'],['red','Red'],['gold','Golden'],['pink','Pink'],['rainbow','Rainbow'],['burn','Edge burn']];
-const DEF={cat:'all',roll:'portra400',str:100,ev:0,wb:0,tint:0,sat:100,con:0,hil:0,shd:0,fade:0,grain:25,gsz:15,hal:10,bloom:0,vig:30,ca:0,age:0,dust:0,leak:0,lks:'warm',date:true,sfont:'seg',scol:'#ff8a2a',sfmt:'yy',spos:'br',ssz:100,stxt:'',crop:'orig',frm:'none',cap:'',dxi:-1,dxa:50,size:'full',seed:1234,slide:'classic',ix:'',cbrand:'any',res:0,pix:'smooth',jpg:0,sharp:0,cnoise:0,flash:0,scan:0,bleed:0,track:0,pal:'none',osd:'none',cam:'',ccat:'all'};
+const DEF={cat:'all',roll:'portra400',str:100,ev:0,wb:0,tint:0,sat:100,con:0,hil:0,shd:0,fade:0,grain:25,gsz:15,hal:10,bloom:0,vig:30,ca:0,age:0,dust:0,leak:0,lks:'warm',date:true,sfont:'seg',scol:'#ff8a2a',sfmt:'yy',spos:'br',ssz:100,stxt:'',crop:'orig',frm:'none',cap:'',dxi:-1,dxa:50,size:'full',seed:1234,slide:'classic',ix:'',cbrand:'any',res:0,pix:'smooth',jpg:0,sharp:0,cnoise:0,flash:0,scan:0,bleed:0,track:0,pal:'none',osd:'none',cam:'',ccat:'all',cinfo:'off'};
 let S={...DEF};
 try{Object.assign(S,JSON.parse(localStorage.getItem('filmlab')||'{}'))}catch(e){}
 if(typeof S.leak==='boolean')S.leak=S.leak?60:0;S.dxi=-1;
@@ -600,7 +603,8 @@ sel('sfmt',FMTS);sel('spos',POS);
 optb('sfont',FONTS,'sfont',v=>v==='seg'?'':`font-family:'${v}',monospace`);optb('frm',FRAMES,'frm');optb('crop',CROPS,'crop');optb('lks',LKS,'lks');optb('ix',IXS,'ix',v=>`background:${IXBG[v]};color:${IXDARK.includes(v)?'#fff':'#222'};text-shadow:${IXDARK.includes(v)?'none':'0 0 3px #fff'}`);optb('slide',SLIDES.map(v=>[v[0],v[1]]),'slide',v=>{const z=SLIDES.find(q=>q[0]===v);return `background:${z[2]};color:${z[3]}`});
 $('scol').innerHTML=COLS.map(([v,l])=>`<button data-v="${v}" aria-label="${l}" style="background:${v}"></button>`).join('');
 sel('res',RES);sel('pal',[['none','None'],['gb','Green 4-tone'],['gray','Grey 4-tone'],['1bit','1-bit']]);sel('osd',OSDS);
-const SELS=['sfmt','spos','size','res','pix','pal','osd'];
+sel('cinfo',[['off','Off'],['bar','White bar'],['barD','Black bar'],['over','On the photo']]);
+const SELS=['sfmt','spos','size','res','pix','pal','osd','cinfo'];
 function syncAll(){for(const [k,,,,,f] of CT){$('c_'+k).value=S[k];$('o_'+k).textContent=f(+S[k])}
  for(const k of SELS)$(k).value=String(S[k]);$('date').checked=S.date;$('stxt').value=S.stxt;$('cap').value=S.cap;$('stxtw').hidden=S.sfmt!=='custom';
  $('slidew').hidden=S.frm!=='slide';$('ixw').hidden=!['polaroid','instax','instaxw'].includes(S.frm);for(const [id,key] of [['sfont','sfont'],['frm','frm'],['crop','crop'],['lks','lks'],['slide','slide'],['ix','ix']])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===S[key]);
@@ -1120,7 +1124,23 @@ function drawInstant(c,p,idx,s,kind){const W=c.width,H=c.height,M=Math.min(W,H);
  o.save();o.shadowColor='rgba(0,0,0,.3)';o.shadowBlur=Math.max(cw,ch)*.025;o.shadowOffsetY=Math.max(cw,ch)*.01;o.beginPath();o.roundRect?o.roundRect(pad,pad,cw,ch,rad):o.rect(pad,pad,cw,ch);o.fillStyle='#000';o.fill();o.restore();
  o.save();o.beginPath();o.roundRect?o.roundRect(pad,pad,cw,ch,rad):o.rect(pad,pad,cw,ch);o.clip();o.drawImage(card,pad,pad);o.restore();card.width=1;return O}
 
-async function framed(c,p,idx,s,long){const W=c.width,H=c.height,f=s.frm,n=idx>=0?idx+1:12,rn=rollOf(s.roll).name.toUpperCase();if(f==='none')return c;let o,x;
+const LENS={smart:'24mm f/1.8',flip:'5mm f/2.8',candy:'4mm f/2.8',webcam:'3mm f/2.0',slim:'35mm f/2.8',fz:'28mm f/3.0',compact:'35mm f/2.8',filmc:'35mm f/3.5',round:'35mm f/2.8',floppy:'40mm f/2.8',dispo:'30mm f/10',holga:'60mm f/8',slr:'50mm f/1.8',mless:'35mm f/1.8',range:'35mm f/2',x100:'23mm f/2',leicaq:'28mm f/1.7',tlr:'80mm f/3.5',half:'28mm f/3.5',instant:'116mm f/14.6',instax:'60mm f/12.7',vhs:'4.5mm f/1.6',camcorder:'4.5mm f/1.6'};
+function infoText(c,s,p){const cam=CAMS.find(k=>k.id===s.cam),r=rollOf(s.roll),t=cam?cam.t:'';
+ let m=.5;try{const q=mk(16,16),x=q.getContext('2d');x.drawImage(c,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let a=0;for(let i=0;i<d.length;i+=4)a+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;m=a/256/255}catch(e){}
+ const iso=typeof r.iso==='number'&&r.iso>0?r.iso:100,sp=[15,30,60,125,250,500,1000,2000][Math.max(0,Math.min(7,Math.round(m*7+Math.log2(iso/400)*.5)))];
+ const lens=['gb','ds','mac'].includes(t)?'':(LENS[t]||'35mm f/2.8'),dt=p&&p.date||nowArr();
+ return{name:cam?cam.name:'Film Lab',film:r.name+(r.iso&&!String(r.name).includes(String(r.iso))?' · ISO '+r.iso:''),spec:[lens,'1/'+sp+'s','ISO'+iso].filter(Boolean).join('  '),date:`${dt[0]}.${dt[1]}.${dt[2]}  ${dt[3]||'12'}:${dt[4]||'00'}`,dot:cam?cam.c[0]:'#d9381e'}}
+function addInfo(o,c,s,p){const I=infoText(c,s,p),W=o.width,H=o.height,FN='"Helvetica Neue",Helvetica,Arial,sans-serif',sc=W>H?Math.min(W,H*1.4):W*1.2,mode=s.cinfo;
+ if(mode==='over'){const out=mk(W,H),x=out.getContext('2d');x.drawImage(o,0,0);const f=sc*.034;x.textAlign='center';x.textBaseline='alphabetic';x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=f*.5;
+  const y=H-f*2.2;x.fillStyle=I.dot;x.beginPath();x.arc(W/2,y-f*3.1,f*.95,0,7);x.fill();x.shadowBlur=f*.5;
+  x.fillStyle='#fff';x.font=`700 ${f*1.15}px ${FN}`;x.fillText(I.name,W/2,y-f*1.05,W*.9);x.globalAlpha=.85;x.font=`500 ${f*.75}px ${FN}`;x.fillText(I.spec+'   '+I.film,W/2,y+f*.45,W*.92);return out}
+ const dark=mode==='barD',bh=Math.round(sc*.1),out=mk(W,H+bh),x=out.getContext('2d');x.fillStyle=dark?'#111':'#fff';x.fillRect(0,0,W,H+bh);x.drawImage(o,0,0);
+ const pad=bh*.32,f=bh*.25,cy=H+bh/2,ink=dark?'#f2f2f2':'#1a1a1a',sub=dark?'#9a9a9a':'#8a8a8a';x.textBaseline='middle';
+ x.textAlign='left';x.fillStyle=ink;x.font=`700 ${f}px ${FN}`;x.fillText(I.name,pad,cy-f*.62,W*.45);x.fillStyle=sub;x.font=`500 ${f*.68}px ${FN}`;x.fillText(I.film,pad,cy+f*.72,W*.45);
+ x.textAlign='right';x.fillStyle=ink;x.font=`600 ${f*.78}px ${FN}`;const sw=Math.min(x.measureText(I.spec).width,W*.42);x.fillText(I.spec,W-pad,cy-f*.62,W*.42);x.fillStyle=sub;x.font=`500 ${f*.62}px ${FN}`;x.fillText(I.date,W-pad,cy+f*.72,W*.42);
+ const lx=W-pad-sw-f*.7;x.fillStyle=dark?'#444':'#d0d0d0';x.fillRect(lx,cy-f*1.15,Math.max(1,bh*.012),f*2.3);x.fillStyle=I.dot;x.beginPath();x.arc(lx-f*.95,cy,f*.62,0,7);x.fill();return out}
+async function framed(c,p,idx,s,long){const o=await framed0(c,p,idx,s,long);return s.cinfo&&s.cinfo!=='off'?addInfo(o,c,s,p):o}
+async function framed0(c,p,idx,s,long){const W=c.width,H=c.height,f=s.frm,n=idx>=0?idx+1:12,rn=rollOf(s.roll).name.toUpperCase();if(f==='none')return c;let o,x;
  const box=(w,h,bg)=>{o=mk(w,h);x=o.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h)};
  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);x.fill()};
  const caption=(cx,cy,size)=>{if(!s.cap)return;x.save();x.fillStyle='#2b2b3a';x.font=`600 ${size}px ${HAND}`;x.textAlign='center';x.textBaseline='middle';x.fillText(s.cap,cx,cy,o.width*.9);x.restore()};
@@ -1500,7 +1520,7 @@ async function gallery(id,mode){const m=rollMeta(id);if(!m)return;const b=$('dkb
  b.innerHTML=`<div class="dkg-h"><b>${esc(rollOf(m.roll).name)}</b><span>${esc(c?c.name:'')} · ${shots.length} prints</span>${mode==='peek'?'<em>Sneak peek, this roll is not developed yet</em>':''}</div><div class="dkg" id="dkg"></div>
  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" data-a="open" data-id="${id}">Edit &amp; save in Film Lab</button>${mode==='peek'&&m.status==='done'?`<button class="btn" data-a="dev" data-id="${id}">Develop now</button>`:''}<button class="btn" data-a="back">Back</button></div>`;
  if(!shots.length){$('dkg').innerHTML='<p class="dkm">These shots are no longer on this device.</p>';return}
- const g=$('dkg');for(let i=0;i<shots.length;i++){const sh=shots[i];let bm;try{bm=await createImageBitmap(sh.blob)}catch(e){continue}const p={bmp:bm,date:sh.date,rot:0,flip:false};let cv=base(p,560,s);await filmify(cv,p,i,s);if(s.frm&&s.frm!=='none'&&s.frm!=='half')cv=await framed(cv,p,i,s,560);
+ const g=$('dkg');for(let i=0;i<shots.length;i++){const sh=shots[i];let bm;try{bm=await createImageBitmap(sh.blob)}catch(e){continue}const p={bmp:bm,date:sh.date,rot:0,flip:false};let cv=base(p,560,s);await filmify(cv,p,i,s);if((s.frm&&s.frm!=='none'&&s.frm!=='half')||(s.cinfo&&s.cinfo!=='off'))cv=await framed(cv,p,i,s.frm==='half'?{...s,frm:'none'}:s,560);
   const w=document.createElement('div');w.className='prt'+(cv.width>cv.height*1.05?' land':'');w.style.animationDelay=(i%12*.12)+'s';cv.className='';w.append(cv);const n=document.createElement('small');n.textContent=String(i+1);w.append(n);g.append(w);bm.close&&bm.close()}}
 async function loadRoll(id){const m=rollMeta(id);if(!m)return;$('dkb').innerHTML='<p class="dkm">Loading prints…</p>';const shots=await idbRoll(id);let first=-1;
  for(const sh of shots){try{const bmp=await createImageBitmap(sh.blob),t=mk(Math.round(bmp.width/bmp.height*96),96);t.getContext('2d').drawImage(bmp,0,0,t.width,t.height);

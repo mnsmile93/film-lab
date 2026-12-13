@@ -243,7 +243,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 27 (web)</p>
+      <p class="small" id="ver">Film Lab version 28 (web)</p>
     </div>
   </div>
 </section>
@@ -356,8 +356,9 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 .dki{flex:1;min-width:0}.dki b{display:block;font-size:16px;color:#fff0ea}.dki span{font-size:13px;opacity:.8}
 .dki .row{margin:6px 0 0}.dk .btn{background:#2f0f0b;border-color:#5a2018;color:#ffd2c8;min-height:40px;padding:0 14px;font-size:14px}.dk .btn.pri{background:#d93a26;border-color:#d93a26;color:#fff}
 .dkm{opacity:.7;font-size:14px;margin:4px 0}
+
 .dkg-h b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:24px;color:#fff0ea}.dkg-h span{font-size:13px;opacity:.8}.dkg-h em{display:block;color:#ffb347;font-size:13px;margin-top:4px}
-.dkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.dkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px;align-items:start}
 .prt{background:#f6f2ea;padding:6px 6px 4px;border-radius:2px;box-shadow:0 6px 16px rgba(0,0,0,.6);animation:reveal 1.6s ease-out both;line-height:0}
 .prt canvas{width:100%;height:auto;display:block}.prt small{display:block;line-height:1.6;font:12px "Share Tech Mono",monospace;color:#7a6a5a;text-align:right}
 @keyframes reveal{0%{opacity:0;filter:brightness(0) sepia(1)}40%{opacity:1;filter:brightness(.4) sepia(1) hue-rotate(-20deg)}100%{filter:none}}
@@ -1465,7 +1466,7 @@ async function gallery(id,mode){const m=rollMeta(id);if(!m)return;const b=$('dkb
  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" data-a="open" data-id="${id}">Edit &amp; save in Film Lab</button>${mode==='peek'&&m.status==='done'?`<button class="btn" data-a="dev" data-id="${id}">Develop now</button>`:''}<button class="btn" data-a="back">Back</button></div>`;
  if(!shots.length){$('dkg').innerHTML='<p class="dkm">These shots are no longer on this device.</p>';return}
  const g=$('dkg');for(let i=0;i<shots.length;i++){const sh=shots[i];let bm;try{bm=await createImageBitmap(sh.blob)}catch(e){continue}const p={bmp:bm,date:sh.date,rot:0,flip:false};let cv=base(p,560,s);await filmify(cv,p,i,s);if(s.frm&&s.frm!=='none'&&s.frm!=='half')cv=await framed(cv,p,i,s,560);
-  const w=document.createElement('div');w.className='prt';w.style.animationDelay=(i%12*.12)+'s';cv.className='';w.append(cv);const n=document.createElement('small');n.textContent=String(i+1);w.append(n);g.append(w);bm.close&&bm.close()}}
+  const w=document.createElement('div');w.className='prt'+(cv.width>cv.height*1.05?' land':'');w.style.animationDelay=(i%12*.12)+'s';cv.className='';w.append(cv);const n=document.createElement('small');n.textContent=String(i+1);w.append(n);g.append(w);bm.close&&bm.close()}}
 async function loadRoll(id){const m=rollMeta(id);if(!m)return;$('dkb').innerHTML='<p class="dkm">Loading prints…</p>';const shots=await idbRoll(id);let first=-1;
  for(const sh of shots){try{const bmp=await createImageBitmap(sh.blob),t=mk(Math.round(bmp.width/bmp.height*96),96);t.getContext('2d').drawImage(bmp,0,0,t.width,t.height);
   photos.push({bmp,date:sh.date,name:`${m.cam}_${m.roll}_${String(sh.i+1).padStart(2,'0')}.jpg`,rot:0,flip:false,thumb:t.toDataURL('image/jpeg',.7)});if(first<0)first=photos.length-1}catch(e){}}

@@ -243,7 +243,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 29 (web)</p>
+      <p class="small" id="ver">Film Lab version 30 (web)</p>
     </div>
   </div>
 </section>
@@ -1457,7 +1457,7 @@ function dkCard(m,kind){const c=CAMS.find(x=>x.id===m.cam)||CAMS[0],r=rollOf(m.r
  const btn=(a,l,p)=>`<button class="btn${p?' pri':''}" data-a="${a}" data-id="${m.id}">${l}</button>`;
  let acts='';
  if(kind==='cam'){const lf=cur?RL.left:((Object.values(RLS).find(x=>x.rid===m.id)||{}).left??1);acts=(lf>0?btn('cont',cur&&!$('sm').hidden?'Keep shooting':'Continue shooting',true):'')+(m.shots?btn('peek','Peek'):'')+(m.shots?btn('rewind',cur&&RL.left<=0?'Rewind & develop':'Rewind now',cur&&RL.left<=0):'')}
- else if(kind==='done')acts=btn('dev','Develop',true)+btn('peek','Peek')+btn('del','Delete');
+ else if(kind==='done')acts=btn('dev','Develop',true)+(m.shots<m.exp&&CAMS.some(x=>x.id===m.cam)?btn('reload','Keep shooting'):'')+btn('peek','Peek')+btn('del','Delete');
  else acts=btn('view','View prints',true)+btn('open','Edit & save')+btn('del','Delete');
  return `<div class="dkc">${camSvg(c.t,c.c[0],c.c[1])}<div class="dki"><b>${esc(c.name)}</b><span>${esc(r.name)} · ${m.shots}${kind==='cam'?'/'+m.exp:''} exp · ${fdate(m.created)}</span><div class="row">${acts}</div></div></div>`}
 function renderDark(){const b=$('dkb'),cam=RM.filter(m=>m.status==='loading').sort((a,b)=>(b.id===RL.rid)-(a.id===RL.rid)),done=RM.filter(m=>m.status==='done'),dev=RM.filter(m=>m.status==='dev');
@@ -1488,7 +1488,11 @@ $('dkb').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;con
  if(a==='open'){loadRoll(id);return}
  if(a==='del'){if(delArm!==id){delArm=id;t.textContent='Tap again to delete';setTimeout(()=>{if(delArm===id){delArm='';t.textContent='Delete'}},2500);return}delArm='';RM=RM.filter(r=>r.id!==id);saveRM();await idbDel(id);updDark();renderDark();return}
  if(a==='rewind'&&id!==RL.rid){finishRoll(id);for(const k in RLS)if(RLS[k].rid===id)delete RLS[k];saveRLS();renderDark();return}
- if(a==='cont'){const m=rollMeta(id),k=m&&CAMS.find(x=>x.id===m.cam);if(!k)return;$('dark').hidden=true;if(RL.cam!==k.id){useCam(k);smResetRoll(k)}if($('sm').hidden)openSM();else{smSkin();smCount();if(!smLive){if(!(await smStart()))await smStatic()}smSkin()}return}
+ if(a==='reload'){const m=rollMeta(id);if(!m)return;const k=CAMS.find(x=>x.id===m.cam);if(!k)return;
+  const other=[RL.cam===k.id?RL.rid:'',(RLS[k.id]||{}).rid].find(r=>r&&r!==id&&liveRoll(r));if(other)finishRoll(other);
+  m.status='loading';delete m.done;saveRM();const st={cam:k.id,exp:m.exp,left:Math.max(1,m.exp-m.shots),wound:true,rid:id};RLS[k.id]={...st};saveRLS();if(RL.cam===k.id){RL={...st};saveRL();const ro=rollOf(m.roll);S.roll=ro.id;S.grain=ro.grain;S.hal=ro.hal;save();syncAll()}
+  updDark();t.dataset.a='cont';}
+ if(t.dataset.a==='cont'){const m=rollMeta(id),k=m&&CAMS.find(x=>x.id===m.cam);if(!k)return;$('dark').hidden=true;if(RL.cam!==k.id){useCam(k);smResetRoll(k)}if($('sm').hidden)openSM();else{smSkin();smCount();if(!smLive){if(!(await smStart()))await smStatic()}smSkin()}return}
  if(a==='rewind'){const dev=RL.left<=0;finishRoll(id);RL.rid='';RL.left=0;saveRL();if(!$('sm').hidden)smCount();if(dev){await developRoll(id)}else renderDark();return}
  if(a==='dev'){await developRoll(id)}};
 async function developRoll(id){const m=rollMeta(id);if(!m)return;$('dark').hidden=false;await developAnim();m.status='dev';m.devAt=Date.now();saveRM();updDark();await gallery(id,'view')}

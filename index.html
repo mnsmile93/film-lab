@@ -246,7 +246,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 34 (web)</p>
+      <p class="small" id="ver">Film Lab version 35 (web)</p>
     </div>
   </div>
 </section>
@@ -537,6 +537,16 @@ const ROLLS=[
  R('ccdwarm','digital','CCD Warm',100,['#c9ccd1','#ff8a2a'],{sat:1.22,con:.5,fade:0,sh:[0,0,.02],hi:[.03,.01,-.03],temp:.25,grain:0,hal:0}),
  R('ccdcool','digital','CCD Cool',100,['#c9ccd1','#3a7bd5'],{sat:1.18,con:.5,fade:0,sh:[-.01,0,.04],hi:[0,.01,.02],temp:-.3,grain:0,hal:0}),
  R('ccdvivid','digital','CCD Vivid',100,['#c9ccd1','#e5007e'],{sat:1.4,con:.6,fade:0,temp:.05,grain:0,hal:0}),
+ R('ccdcanon','digital','Canon CCD',100,['#c9ccd1','#d0021b'],{sat:1.16,con:.42,fade:0,sh:[.01,0,0],hi:[.035,.012,-.01],temp:.18,grain:0,hal:0}),
+ R('ccdnikon','digital','Nikon CCD',100,['#c9ccd1','#f5c400'],{sat:1.12,con:.55,fade:0,sh:[0,.012,-.01],hi:[.01,.025,-.025],temp:.08,grain:0,hal:0}),
+ R('ccdsony','digital','Sony CCD',100,['#c9ccd1','#1d1d1f'],{sat:1.25,con:.58,fade:0,sh:[-.015,0,.03],hi:[-.01,.01,.03],temp:-.22,grain:0,hal:0}),
+ R('ccdolympus','digital','Olympus CCD',100,['#c9ccd1','#1f4e9e'],{sat:1.2,con:.4,fade:.01,sh:[0,0,.025],hi:[.01,.005,.0],temp:-.05,grain:0,hal:0}),
+ R('ccdkodak','digital','Kodak CCD',100,['#c9ccd1','#f2b21b'],{sat:1.3,con:.5,fade:0,sh:[.015,.005,-.015],hi:[.04,.025,-.04],temp:.3,grain:0,hal:0}),
+ R('ccdcasio','digital','Casio CCD',100,['#c9ccd1','#00a0e9'],{sat:1.45,con:.62,fade:0,sh:[-.01,.01,.02],hi:[0,.01,.01],temp:-.12,grain:0,hal:0}),
+ R('ccdfuji','digital','FinePix CCD',100,['#c9ccd1','#1f8a4c'],{sat:1.22,con:.48,fade:0,sh:[-.01,.012,.012],hi:[.025,0,.01],temp:.02,grain:0,hal:0}),
+ R('leicaccd','digital','Leica CCD',160,['#c9ccd1','#d9381e'],{sat:1.1,con:.62,fade:0,sh:[.012,-.005,-.01],hi:[.02,.01,-.02],temp:.1,grain:4,hal:0,vig:25}),
+ R('dslr2005','digital','Early DSLR',200,['#c9ccd1','#555'],{sat:.95,con:.35,fade:.015,sh:[0,0,.01],hi:[.01,.01,0],temp:.04,grain:2,hal:0}),
+ R('cmosmodern','digital','Modern CMOS',100,['#c9ccd1','#888'],{sat:1.08,con:.38,fade:0,sh:[0,0,0],hi:[.005,.005,0],temp:0,grain:0,hal:0}),
  R('mavica','digital','Floppy 0.3MP',100,['#3a3a3d','#ff8a2a'],{sat:1.1,con:.45,fade:.02,temp:.15,grain:0,hal:0}),
  R('phone2006','digital','Phone 2006',100,['#b9bcc2','#7dff6a'],{sat:.85,con:.2,fade:.06,sh:[.02,-.01,.03],hi:[.02,.03,-.04],temp:.1,grain:0,hal:0}),
  R('earlyiphone','digital','Early smartphone',100,['#111','#888'],{sat:1.05,con:.3,sh:[0,.01,.02],hi:[.04,.03,-.02],temp:.2,grain:0,hal:0}),
@@ -643,13 +653,13 @@ $('rand').onclick=()=>{const r=ROLLS[Math.random()*ROLLS.length|0];S.seed=Math.r
 const ST={sfont:'Share Tech Mono',scol:'#ff8a2a',date:true};
 const DG={grain:0,hal:0,bloom:0};
 const CAMS=[
- {id:'ixus70',name:'Canon IXUS 70',year:2007,t:'slim',c:['#c9ccd1','#8f959e'],g:'digicam',d:'7 MP CCD, warm skin, crisp edges',set:{roll:'ccdwarm',...DG,res:3072,jpg:25,sharp:40,cnoise:15,vig:10,...ST,sfmt:'yy',spos:'br'}},
- {id:'cybershot',name:'Sony Cyber-shot T',year:2006,t:'slim',c:['#e8a0b4','#b8687f'],g:'digicam',d:'Cool blues, strong sharpening',set:{roll:'ccdcool',...DG,res:2816,jpg:30,sharp:45,cnoise:20,bloom:10,vig:10,...ST,sfmt:'ymd'}},
- {id:'finepix',name:'FinePix F31fd',year:2006,t:'compact',c:['#2b2b2e','#56565c'],g:'digicam fuji',d:'Clean CCD, punchy colour',set:{roll:'ccdvivid',...DG,res:2848,jpg:20,sharp:30,cnoise:10,vig:10,date:false}},
- {id:'coolpix',name:'Nikon Coolpix S',year:2008,t:'slim',c:['#c8102e','#7c0a1c'],g:'digicam',d:'8 MP, yellow date stamp',set:{roll:'ccdwarm',...DG,res:3264,jpg:25,sharp:35,cnoise:18,vig:20,...ST,scol:'#ffd23a',sfmt:'dmy'}},
- {id:'exilim',name:'Casio Exilim',year:2005,t:'slim',c:['#2f6fd6','#1a438f'],g:'digicam',d:'Card-thin, cool and sharp',set:{roll:'ccdcool',...DG,res:2560,jpg:30,sharp:50,cnoise:20,vig:15,date:false}},
- {id:'mjudig',name:'Olympus µ Digital',year:2006,t:'round',c:['#f1efe9','#bdb7ab'],g:'digicam',d:'Weatherproof, vivid',set:{roll:'ccdvivid',...DG,res:2816,jpg:25,sharp:35,cnoise:15,vig:10,...ST,sfmt:'yy'}},
- {id:'easyshare',name:'Kodak EasyShare',year:2005,t:'compact',c:['#9a9ca1','#5f6166'],g:'digicam',d:'Warm, soft, a bit noisy',set:{roll:'ccdwarm',...DG,res:2304,jpg:35,sharp:25,cnoise:25,vig:25,sat:110,date:false}},
+ {id:'ixus70',name:'Canon IXUS 70',year:2007,t:'slim',c:['#c9ccd1','#8f959e'],g:'digicam',d:'7 MP CCD, warm skin, crisp edges',set:{roll:'ccdcanon',...DG,res:3072,jpg:25,sharp:40,cnoise:15,vig:10,...ST,sfmt:'yy',spos:'br'}},
+ {id:'cybershot',name:'Sony Cyber-shot T',year:2006,t:'slim',c:['#e8a0b4','#b8687f'],g:'digicam',d:'Cool blues, strong sharpening',set:{roll:'ccdsony',...DG,res:2816,jpg:30,sharp:45,cnoise:20,bloom:10,vig:10,...ST,sfmt:'ymd'}},
+ {id:'finepix',name:'FinePix F31fd',year:2006,t:'compact',c:['#2b2b2e','#56565c'],g:'digicam fuji',d:'Clean CCD, punchy colour',set:{roll:'ccdfuji',...DG,res:2848,jpg:20,sharp:30,cnoise:10,vig:10,date:false}},
+ {id:'coolpix',name:'Nikon Coolpix S',year:2008,t:'slim',c:['#c8102e','#7c0a1c'],g:'digicam',d:'8 MP, yellow date stamp',set:{roll:'ccdnikon',...DG,res:3264,jpg:25,sharp:35,cnoise:18,vig:20,...ST,scol:'#ffd23a',sfmt:'dmy'}},
+ {id:'exilim',name:'Casio Exilim',year:2005,t:'slim',c:['#2f6fd6','#1a438f'],g:'digicam',d:'Card-thin, cool and sharp',set:{roll:'ccdcasio',...DG,res:2560,jpg:30,sharp:50,cnoise:20,vig:15,date:false}},
+ {id:'mjudig',name:'Olympus µ Digital',year:2006,t:'round',c:['#f1efe9','#bdb7ab'],g:'digicam',d:'Weatherproof, vivid',set:{roll:'ccdolympus',...DG,res:2816,jpg:25,sharp:35,cnoise:15,vig:10,...ST,sfmt:'yy'}},
+ {id:'easyshare',name:'Kodak EasyShare',year:2005,t:'compact',c:['#9a9ca1','#5f6166'],g:'digicam',d:'Warm, soft, a bit noisy',set:{roll:'ccdkodak',...DG,res:2304,jpg:35,sharp:25,cnoise:25,vig:25,sat:110,date:false}},
  {id:'mavica',name:'Sony Mavica',year:1998,t:'floppy',c:['#3a3a3d','#1d1d1f'],g:'digicam',d:'0.3 MP on a floppy disk',set:{roll:'mavica',...DG,res:640,jpg:60,sharp:20,cnoise:25,vig:30,crop:'4:3',date:false}},
  {id:'party',name:'Party Digicam',year:2004,t:'compact',c:['#f2b21b','#b07c00'],g:'digicam',d:'Direct flash, night out',set:{roll:'ccdvivid',...DG,res:2048,jpg:30,sharp:40,cnoise:20,flash:70,vig:35,...ST,sfmt:'dt'}},
  {id:'razr',name:'Motorola RAZR V3',year:2004,t:'flip',c:['#b9bcc2','#6f737b'],g:'phone',d:'VGA flip-phone camera',set:{roll:'phone2006',...DG,res:640,jpg:55,sharp:10,cnoise:40,bloom:10,vig:15,crop:'4:3',date:false}},
@@ -677,7 +687,7 @@ const CAMS=[
  {id:'xs20',name:'Fujifilm X-S20',year:2023,t:'mless',c:['#1f1f21','#3a3a3d'],g:'fuji digital',d:'Astia soft portraits',set:{roll:'astia',grain:10,hal:6,vig:10,date:false}},
  {id:'gfx',name:'Fujifilm GFX100S',year:2021,t:'slr',c:['#2a2a2c','#121214'],g:'fuji digital',d:'Medium format, Reala tones',set:{roll:'reala100',grain:8,hal:4,vig:10,crop:'4:3',date:false}},
  {id:'xf10',name:'Fujifilm XF10',year:2018,t:'slim',c:['#c8b48e','#1d1d1f'],g:'fuji digital',d:'Pocket APS-C, Velvia pop',set:{roll:'velvia50',grain:12,vig:15,date:false}},
- {id:'finepixz',name:'FinePix Z',year:2008,t:'slim',c:['#f29ab8','#b8687f'],g:'fuji digicam',d:'Slide-cover CCD, candy colour',set:{roll:'ccdvivid',...DG,res:2848,jpg:30,sharp:40,cnoise:20,vig:10,...ST,sfmt:'yy'}},
+ {id:'finepixz',name:'FinePix Z',year:2008,t:'slim',c:['#f29ab8','#b8687f'],g:'fuji digicam',d:'Slide-cover CCD, candy colour',set:{roll:'ccdfuji',...DG,res:2848,jpg:30,sharp:40,cnoise:20,vig:10,...ST,sfmt:'yy'}},
  {id:'klasse',name:'Fuji Klasse W',year:2006,t:'filmc',c:['#2a2a2c','#8d9298'],g:'fuji film',d:'Premium film compact, Superia',set:{roll:'superia400',grain:40,hal:10,vig:20,date:true,sfont:'seg'}},
  {id:'natura',name:'Natura Classica',year:2009,t:'filmc',c:['#1d1d1f','#c3a56b'],g:'fuji film',d:'Low-light compact, Natura 1600',set:{roll:'natura1600',grain:62,hal:16,vig:25,flash:15,date:true,sfont:'seg'}},
  {id:'tx1',name:'Fuji TX-1',year:1998,t:'range',c:['#1d1d1f','#3a3a3d'],g:'fuji film',d:'Panoramic 65:24, Velvia',set:{roll:'velvia50',grain:10,hal:4,vig:25,crop:'xpan',frm:'strip',date:false}},
@@ -687,81 +697,81 @@ const CAMS=[
  {id:'quicksnap',name:'Fuji QuickSnap',year:1987,t:'dispo',c:['#2aa04a','#f2f2f2'],g:'fuji film',d:'Classic Japanese disposable',set:{roll:'superia400',grain:55,hal:12,flash:60,vig:55,date:true,sfont:'seg'}},
  {id:'instaxw',name:'Instax Wide',year:1999,t:'instant',c:['#2a2a2c','#9aa0a6'],g:'fuji film',d:'Wide instant print',set:{roll:'instax',grain:12,hal:8,vig:25,flash:25,frm:'instaxw',crop:'16:9',date:false}},
  {id:'instaxevo',name:'Instax mini Evo',year:2021,t:'instax',c:['#3a3a3d','#c3a56b'],g:'fuji film',d:'Hybrid instant, vintage lens',set:{roll:'instax',grain:15,hal:10,vig:45,leak:20,frm:'instax',crop:'4:5',date:false}},
- {id:'m11',name:'Leica M11',year:2022,t:'range',c:['#1d1d1f','#2c2c2e'],g:'leica digital',d:'Deep blacks, warm tones',set:{roll:'leicaclassic',grain:10,hal:5,vig:35,date:false}},
+ {id:'m11',name:'Leica M11',year:2022,t:'range',c:['#c6c8cb','#1d1d1f'],g:'leica digital',d:'Deep blacks, warm tones',set:{roll:'leicaclassic',grain:10,hal:5,vig:35,date:false}},
  {id:'m10mono',name:'Leica M10 Monochrom',year:2020,t:'range',c:['#1d1d1f','#121214'],g:'leica digital',d:'Black & white only',set:{roll:'leicamono',grain:15,vig:40,date:false}},
- {id:'m9',name:'Leica M9',year:2009,t:'range',c:['#cfd2d6','#1d1d1d'],g:'leica digital',d:'Famous CCD colour',set:{roll:'leicavivid',grain:0,hal:4,res:3500,cnoise:12,sharp:15,vig:35,date:false}},
- {id:'m8',name:'Leica M8',year:2006,t:'range',c:['#1d1d1f','#2c2c2e'],g:'leica digital',d:'CCD with a magenta tint',set:{roll:'leicavivid',grain:0,hal:4,res:3000,cnoise:15,sharp:20,tint:20,wb:-10,vig:35,date:false}},
+ {id:'m9',name:'Leica M9',year:2009,t:'range',c:['#3a3d42','#1d1d1d'],g:'leica digital',d:'Famous CCD colour',set:{roll:'leicaccd',grain:0,hal:4,res:3500,cnoise:12,sharp:15,vig:35,date:false}},
+ {id:'m8',name:'Leica M8',year:2006,t:'range',c:['#1d1d1f','#2c2c2e'],g:'leica digital',d:'CCD with a magenta tint',set:{roll:'leicaccd',grain:0,hal:4,res:3000,cnoise:15,sharp:20,tint:20,wb:-10,vig:35,date:false}},
  {id:'q3',name:'Leica Q3',year:2023,t:'leicaq',c:['#1d1d1f','#3a3a3d'],g:'leica digital',d:'28mm fixed lens, rich colour',set:{roll:'leicaclassic',grain:10,hal:5,vig:30,date:false}},
  {id:'q2mono',name:'Leica Q2 Monochrom',year:2020,t:'leicaq',c:['#1d1d1f','#121214'],g:'leica digital',d:'Fixed-lens black & white',set:{roll:'leicamono',grain:20,vig:35,date:false}},
  {id:'sl2',name:'Leica SL2',year:2019,t:'mless',c:['#1d1d1f','#3a3a3d'],g:'leica digital',d:'Leica Chrome, muted',set:{roll:'leicachrome',grain:12,hal:4,vig:25,date:false}},
  {id:'dlux',name:'Leica D-Lux 7',year:2018,t:'leicaq',c:['#2a2a2c','#bfc2c7'],g:'leica digital',d:'Compact, vivid',set:{roll:'leicavivid',grain:8,hal:4,vig:25,sharp:10,date:false}},
- {id:'digilux2',name:'Leica Digilux 2',year:2004,t:'x100',c:['#bfc2c7','#1d1d1f'],g:'leica digicam',d:'Early CCD, soft and warm',set:{roll:'ccdwarm',...DG,res:2560,jpg:20,sharp:20,cnoise:15,vig:25,sat:90,date:false}},
+ {id:'digilux2',name:'Leica Digilux 2',year:2004,t:'x100',c:['#2a2a2c','#bfc2c7'],g:'leica digicam',d:'Early CCD, soft and warm',set:{roll:'leicaccd',...DG,res:2560,jpg:20,sharp:20,cnoise:15,vig:25,sat:90,date:false}},
  {id:'x1',name:'Leica X1',year:2009,t:'compact',c:['#bfc2c7','#1d1d1f'],g:'leica digicam',d:'APS-C compact, classic look',set:{roll:'leicaclassic',grain:6,hal:4,res:4272,jpg:15,sharp:15,cnoise:10,vig:30,date:false}},
  {id:'m3',name:'Leica M3',year:1954,t:'range',c:['#d4d6d9','#1d1d1d'],g:'leica film',d:'1950s, HP5 on a 35mm strip',set:{roll:'hp5',grain:55,vig:35,frm:'strip',date:false}},
- {id:'r6',name:'Leica R6',year:1988,t:'slr',c:['#1d1d1f','#121214'],g:'leica film',d:'SLR with Kodachrome',set:{roll:'kodachrome',grain:12,hal:4,vig:30,frm:'slide',date:false}},
+ {id:'r6',name:'Leica R6',year:1988,t:'slr',c:['#1d1d1f','#3a3326'],g:'leica film',d:'SLR with Kodachrome',set:{roll:'kodachrome',grain:12,hal:4,vig:30,frm:'slide',date:false}},
  {id:'minilux',name:'Leica Minilux',year:1995,t:'filmc',c:['#c3a56b','#7d6538'],g:'leica film',d:'Titanium compact, Portra',set:{roll:'portra400',grain:25,hal:10,vig:25,date:true,sfont:'seg'}},
  {id:'leicacm',name:'Leica CM',year:2003,t:'filmc',c:['#cfd2d6','#3a3a3d'],g:'leica film',d:'Last Leica film compact, Ektar',set:{roll:'ektar100',grain:12,hal:6,vig:25,date:false}},
  {id:'sofort',name:'Leica Sofort',year:2016,t:'instax',c:['#f2f0ea','#e58a2f'],g:'leica film',d:'Instant camera',set:{roll:'instax',grain:12,hal:8,vig:30,flash:30,frm:'instax',crop:'4:5',date:false}},
  {id:'contax',name:'Contax T2',year:1990,t:'filmc',c:['#c3a56b','#8f7440'],g:'film',d:'Premium compact, Portra 400',set:{roll:'portra400',grain:25,hal:10,vig:20,date:false}},
  {id:'mju2',name:'Olympus mju II',year:1997,t:'round',c:['#3a3a3e','#8d9298'],g:'film',d:'Flash on, date stamp',set:{roll:'superia400',grain:40,hal:10,flash:40,vig:35,date:true,sfont:'seg'}},
  {id:'leicam6',name:'Leica M6',year:1984,t:'range',c:['#cfd2d6','#1d1d1d'],g:'film leica',d:'Tri-X on a negative scan',set:{roll:'trix400',grain:65,hal:0,vig:30,frm:'negative',date:false}},
- {id:'k1000',name:'Pentax K1000',year:1976,t:'slr',c:['#d8d9dc','#1e1e1e'],g:'film',d:'Student SLR, Gold 200',set:{roll:'gold200',grain:35,hal:12,vig:25,frm:'strip',date:false}},
- {id:'pen',name:'Olympus Pen',year:1959,t:'range',c:['#e6e2d8','#2a2a2a'],g:'film',d:'Half-frame pairs',set:{roll:'portra400',grain:30,hal:10,vig:25,frm:'half',date:false}},
+ {id:'k1000',name:'Pentax K1000',year:1976,t:'slr',c:['#d8d9dc','#3b2a1e'],g:'film',d:'Student SLR, Gold 200',set:{roll:'gold200',grain:35,hal:12,vig:25,frm:'strip',date:false}},
+ {id:'pen',name:'Olympus Pen',year:1959,t:'range',c:['#e6e2d8','#2a2a2a'],g:'film',d:'Half-frame pairs',set:{roll:'ultramax400',grain:30,hal:10,vig:25,frm:'half',date:false}},
  {id:'dispo',name:'Disposable',year:1995,t:'dispo',c:['#f6c400','#1f8a4c'],g:'film',d:'27 exposures, flash',set:{roll:'disposable',grain:60,hal:14,flash:60,vig:55,date:true,sfont:'seg'}},
  {id:'sx70',name:'Polaroid SX-70',year:1972,t:'instant',c:['#ece9e2','#3a3a3a'],g:'film',d:'Square instant print',set:{roll:'polaroidsx70',grain:18,hal:12,vig:40,frm:'polaroid',crop:'1:1',date:false}},
  {id:'instaxc',name:'Instax Mini',year:2018,t:'instax',c:['#a9d6e5','#6fa9bd'],g:'film fuji',d:'Credit-card instant',set:{roll:'instax',grain:12,hal:8,vig:30,flash:30,frm:'instax',crop:'4:5',date:false}},
  {id:'ektarh35',name:'Kodak Ektar H35',year:2022,t:'half',c:['#e9c64a','#2a2a2a'],g:'film kodak',d:'Half-frame, double the shots',set:{roll:'ultramax400',grain:40,hal:12,flash:30,vig:30,frm:'half',date:false}},
- {id:'snapic',name:'Kodak Snapic A1',year:2024,t:'filmc',c:['#f2b21b','#2a2a2a'],g:'film kodak',d:'Point and shoot, Gold 200',set:{roll:'gold200',grain:35,hal:12,flash:40,vig:30,date:true,sfont:'seg'}},
+ {id:'snapic',name:'Kodak Snapic A1',year:2024,t:'filmc',c:['#f2b21b','#2a2a2a'],g:'film kodak',d:'Point and shoot, ColorPlus 200',set:{roll:'colorplus200',grain:35,hal:12,flash:40,vig:30,date:true,sfont:'seg'}},
  {id:'funsaver',name:'Kodak FunSaver',year:1988,t:'dispo',c:['#f6c400','#d7261e'],g:'film kodak',d:'Yellow disposable, Ultramax',set:{roll:'ultramax400',grain:55,hal:12,flash:60,vig:55,date:true,sfont:'seg'}},
  {id:'instamatic',name:'Kodak Instamatic',year:1963,t:'compact',c:['#2a2a2c','#c9ccd1'],g:'film kodak',d:'Square 126 cartridge',set:{roll:'ektachrome',grain:25,hal:8,fade:20,vig:40,crop:'1:1',frm:'white',date:false}},
- {id:'retina',name:'Kodak Retina',year:1954,t:'range',c:['#d4d6d9','#1d1d1d'],g:'film kodak',d:'Folding rangefinder, Kodachrome',set:{roll:'kodachrome',grain:12,hal:4,vig:30,frm:'slide',date:false}},
+ {id:'retina',name:'Kodak Retina',year:1954,t:'range',c:['#cfcfcf','#2d2a26'],g:'film kodak',d:'Folding rangefinder, Kodachrome',set:{roll:'kodachrome',grain:12,hal:4,vig:30,frm:'slide',date:false}},
  {id:'charmera',name:'Kodak Charmera',year:2025,t:'slim',c:['#f6c400','#d7261e'],g:'digicam kodak',d:'Keychain camera, tiny sensor',set:{roll:'ccdwarm',...DG,res:1440,jpg:40,sharp:20,cnoise:30,bloom:10,vig:30,...ST,sfmt:'yy'}},
- {id:'dc4800',name:'Kodak DC4800',year:2000,t:'compact',c:['#3a3a3d','#8a8f97'],g:'digicam kodak',d:'3 MP CCD, Kodak colour',set:{roll:'ccdwarm',...DG,res:2160,jpg:30,sharp:25,cnoise:25,vig:20,sat:115,date:false}},
+ {id:'dc4800',name:'Kodak DC4800',year:2000,t:'compact',c:['#3a3a3d','#d4a017'],g:'digicam kodak',d:'3 MP CCD, Kodak colour',set:{roll:'ccdkodak',...DG,res:2160,jpg:30,sharp:25,cnoise:25,vig:20,sat:115,date:false}},
  {id:'fz55',name:'Kodak FZ55',year:2022,t:'fz',c:['#c8202a','#1d1d1f'],g:'digicam kodak',d:'PixPro 16 MP CMOS, 5x zoom, bright colour',set:{roll:'ccdvivid',...DG,res:4608,jpg:12,sharp:35,cnoise:10,vig:12,sat:108,...ST,sfmt:'yy',spos:'br'}},
- {id:'om1',name:'Olympus OM-1',year:1972,t:'slr',c:['#d8d9dc','#1e1e1e'],g:'film olympus',d:'Compact SLR, Portra 400',set:{roll:'portra400',grain:25,hal:10,vig:25,frm:'strip',date:false}},
+ {id:'om1',name:'Olympus OM-1',year:1972,t:'slr',c:['#e3e4e6','#232323'],g:'film olympus',d:'Compact SLR, Ektar 100',set:{roll:'ektar100',grain:25,hal:10,vig:25,frm:'strip',date:false}},
  {id:'trip35',name:'Olympus Trip 35',year:1967,t:'filmc',c:['#c9ccd1','#1e1e1e'],g:'film olympus',d:'Selenium-cell travel camera',set:{roll:'gold200',grain:35,hal:12,vig:35,date:false}},
- {id:'xa',name:'Olympus XA',year:1979,t:'round',c:['#2a2a2c','#4a4a4e'],g:'film olympus',d:'Pocket rangefinder, clamshell',set:{roll:'portra400',grain:30,hal:10,vig:30,date:false}},
+ {id:'xa',name:'Olympus XA',year:1979,t:'round',c:['#2a2a2c','#4a4a4e'],g:'film olympus',d:'Pocket rangefinder, clamshell',set:{roll:'superia200',grain:30,hal:10,vig:30,date:false}},
  {id:'ep7',name:'Olympus PEN E-P7',year:2021,t:'mless',c:['#e9e6df','#5a4a3a'],g:'digital olympus',d:'Retro digital, soft colour',set:{roll:'astia',grain:10,hal:6,vig:20,date:false}},
  {id:'em10',name:'Olympus OM-D E-M10',year:2014,t:'mless',c:['#c9ccd1','#1e1e1e'],g:'digital olympus',d:'Micro Four Thirds, vivid',set:{roll:'provia100',grain:6,hal:4,vig:10,date:false}},
- {id:'c2020',name:'Olympus C-2020',year:1999,t:'compact',c:['#3a3a3d','#8a8f97'],g:'digicam olympus',d:'2 MP CCD, very Y2K',set:{roll:'ccdwarm',...DG,res:1600,jpg:35,sharp:25,cnoise:25,vig:20,...ST,sfmt:'mdy'}},
+ {id:'c2020',name:'Olympus C-2020',year:1999,t:'compact',c:['#5a5d63','#8a8f97'],g:'digicam olympus',d:'2 MP CCD, very Y2K',set:{roll:'ccdolympus',...DG,res:1600,jpg:35,sharp:25,cnoise:25,vig:20,...ST,sfmt:'mdy'}},
  {id:'lx3',name:'Lumix LX3',year:2008,t:'compact',c:['#1d1d1f','#3a3a3d'],g:'digicam lumix',d:'Bright-lens CCD compact',set:{roll:'ccdcool',...DG,res:3648,jpg:20,sharp:30,cnoise:15,vig:15,date:false}},
- {id:'fz5',name:'Lumix FZ5',year:2005,t:'compact',c:['#2a2a2c','#6b6f77'],g:'digicam lumix',d:'12x zoom bridge, CCD',set:{roll:'ccdvivid',...DG,res:2560,jpg:30,sharp:35,cnoise:20,vig:15,date:false}},
- {id:'gf1',name:'Lumix GF1',year:2009,t:'mless',c:['#c9ccd1','#1d1d1f'],g:'digital lumix',d:'Early mirrorless, muted colour',set:{roll:'classicchrome',grain:12,hal:4,res:4000,cnoise:10,vig:15,date:false}},
- {id:'lx100',name:'Lumix LX100 II',year:2018,t:'leicaq',c:['#1d1d1f','#3a3a3d'],g:'digital lumix',d:'Leica-style lens, rich tones',set:{roll:'leicavivid',grain:8,hal:4,vig:25,date:false}},
+ {id:'fz5',name:'Lumix FZ5',year:2005,t:'compact',c:['#2a2a2c','#6b6f77'],g:'digicam lumix',d:'12x zoom bridge, CCD',set:{roll:'ccdwarm',...DG,res:2560,jpg:30,sharp:35,cnoise:20,vig:15,date:false}},
+ {id:'gf1',name:'Lumix GF1',year:2009,t:'mless',c:['#b32025','#1d1d1f'],g:'digital lumix',d:'Early mirrorless, muted colour',set:{roll:'classicchrome',grain:12,hal:4,res:4000,cnoise:10,vig:15,date:false}},
+ {id:'lx100',name:'Lumix LX100 II',year:2018,t:'leicaq',c:['#26272a','#8a8f97'],g:'digital lumix',d:'Leica-style lens, rich tones',set:{roll:'leicavivid',grain:8,hal:4,vig:25,date:false}},
  {id:'s5',name:'Lumix S5',year:2020,t:'mless',c:['#1d1d1f','#2c2c2e'],g:'digital lumix',d:'Cinema-like look',set:{roll:'eterna',grain:15,hal:8,vig:15,crop:'16:9',date:false}},
- {id:'fm2',name:'Nikon FM2',year:1982,t:'slr',c:['#d8d9dc','#1e1e1e'],g:'film nikon',d:'All-mechanical SLR, Portra 160',set:{roll:'portra160',grain:18,hal:8,vig:25,frm:'strip',date:false}},
- {id:'f3',name:'Nikon F3',year:1980,t:'slr',c:['#1d1d1f','#121214'],g:'film nikon',d:'Pro SLR, Tri-X',set:{roll:'trix400',grain:65,vig:30,frm:'negative',date:false}},
- {id:'35ti',name:'Nikon 35Ti',year:1993,t:'filmc',c:['#c3a56b','#7d6538'],g:'film nikon',d:'Titanium compact with dials',set:{roll:'portra400',grain:25,hal:10,vig:25,date:true,sfont:'seg'}},
- {id:'l35af',name:'Nikon L35AF',year:1983,t:'filmc',c:['#2a2a2c','#56565c'],g:'film nikon',d:'Pikaichi point and shoot',set:{roll:'superia400',grain:40,hal:10,flash:30,vig:30,date:false}},
- {id:'cp4500',name:'Nikon Coolpix 4500',year:2002,t:'compact',c:['#3a3a3d','#8a8f97'],g:'digicam nikon',d:'Swivel 4 MP CCD',set:{roll:'ccdcool',...DG,res:2272,jpg:30,sharp:30,cnoise:22,vig:15,...ST,sfmt:'dmy'}},
- {id:'d70',name:'Nikon D70',year:2004,t:'slr',c:['#1d1d1f','#2c2c2e'],g:'digital nikon',d:'CCD DSLR, warm skin',set:{roll:'ccdwarm',...DG,res:3008,jpg:15,sharp:20,cnoise:15,vig:15,date:false}},
+ {id:'fm2',name:'Nikon FM2',year:1982,t:'slr',c:['#cfd1d4','#2b2b33'],g:'film nikon',d:'All-mechanical SLR, Portra 160',set:{roll:'portra160',grain:18,hal:8,vig:25,frm:'strip',date:false}},
+ {id:'f3',name:'Nikon F3',year:1980,t:'slr',c:['#1d1d1f','#121214'],g:'film nikon',d:'Pro SLR, T-Max 100',set:{roll:'tmax100',grain:65,vig:30,frm:'negative',date:false}},
+ {id:'35ti',name:'Nikon 35Ti',year:1993,t:'filmc',c:['#a8a59c','#5a5650'],g:'film nikon',d:'Titanium compact with dials',set:{roll:'portra160',grain:25,hal:10,vig:25,date:true,sfont:'seg'}},
+ {id:'l35af',name:'Nikon L35AF',year:1983,t:'filmc',c:['#2a2a2c','#56565c'],g:'film nikon',d:'Pikaichi point and shoot',set:{roll:'fujicolor100',grain:40,hal:10,flash:30,vig:30,date:false}},
+ {id:'cp4500',name:'Nikon Coolpix 4500',year:2002,t:'compact',c:['#2f3033','#a0a4aa'],g:'digicam nikon',d:'Swivel 4 MP CCD',set:{roll:'ccdnikon',...DG,res:2272,jpg:30,sharp:30,cnoise:22,vig:15,...ST,sfmt:'dmy'}},
+ {id:'d70',name:'Nikon D70',year:2004,t:'slr',c:['#1d1d1f','#b81f24'],g:'digital nikon',d:'CCD DSLR, warm skin',set:{roll:'dslr2005',...DG,res:3008,jpg:15,sharp:20,cnoise:15,vig:15,date:false}},
  {id:'zf',name:'Nikon Zf',year:2023,t:'slr',c:['#c9ccd1','#1e1e1e'],g:'digital nikon',d:'Retro mirrorless, film-ish',set:{roll:'nostalgicneg',grain:12,hal:6,vig:20,date:false}},
- {id:'ae1',name:'Canon AE-1',year:1976,t:'slr',c:['#d8d9dc','#1e1e1e'],g:'film canon',d:'Best-selling SLR, Gold 200',set:{roll:'gold200',grain:35,hal:12,vig:25,frm:'strip',date:false}},
- {id:'autoboy',name:'Canon Autoboy',year:1979,t:'filmc',c:['#2a2a2c','#d7261e'],g:'film canon',d:'Auto-focus compact, flash',set:{roll:'superia400',grain:40,hal:10,flash:40,vig:30,date:true,sfont:'seg'}},
- {id:'canonet',name:'Canonet QL17',year:1972,t:'range',c:['#d4d6d9','#1d1d1d'],g:'film canon',d:'Rangefinder, HP5',set:{roll:'hp5',grain:55,vig:30,date:false}},
- {id:'g9',name:'Canon PowerShot G9',year:2007,t:'compact',c:['#1d1d1f','#8a8f97'],g:'digicam canon',d:'12 MP CCD enthusiast compact',set:{roll:'ccdwarm',...DG,res:4000,jpg:20,sharp:30,cnoise:15,vig:15,date:false}},
- {id:'sx740',name:'Canon SX740 HS',year:2018,t:'slim',c:['#1d1d1f','#bfc2c7'],g:'digicam canon',d:'40x travel zoom',set:{roll:'ccdwarm',...DG,sharp:15,jpg:10,cnoise:8,vig:10,date:false}},
- {id:'eos5d',name:'Canon EOS 5D',year:2005,t:'slr',c:['#1d1d1f','#2c2c2e'],g:'digital canon',d:'First full-frame for everyone',set:{roll:'ccdwarm',...DG,res:4368,jpg:10,sharp:15,cnoise:8,vig:15,date:false}},
- {id:'rx100',name:'Sony RX100',year:2012,t:'slim',c:['#1d1d1f','#3a3a3d'],g:'digicam sony',d:'1-inch pocket compact',set:{roll:'ccdcool',...DG,res:5472,jpg:10,sharp:20,cnoise:8,vig:10,date:false}},
- {id:'a7c',name:'Sony a7C',year:2020,t:'mless',c:['#c9ccd1','#1d1d1f'],g:'digital sony',d:'Full-frame, clean and cool',set:{roll:'provia100',grain:5,hal:4,vig:10,wb:-8,date:false}},
+ {id:'ae1',name:'Canon AE-1',year:1976,t:'slr',c:['#cdced0','#141414'],g:'film canon',d:'Best-selling SLR, Gold 200',set:{roll:'gold200',grain:35,hal:12,vig:25,frm:'strip',date:false}},
+ {id:'autoboy',name:'Canon Autoboy',year:1979,t:'filmc',c:['#2a2a2c','#d7261e'],g:'film canon',d:'Auto-focus compact, flash',set:{roll:'superia200',grain:40,hal:10,flash:40,vig:30,date:true,sfont:'seg'}},
+ {id:'canonet',name:'Canonet QL17',year:1972,t:'range',c:['#d4d6d9','#3a3a3a'],g:'film canon',d:'Rangefinder, HP5',set:{roll:'hp5',grain:55,vig:30,date:false}},
+ {id:'g9',name:'Canon PowerShot G9',year:2007,t:'compact',c:['#1d1d1f','#8a8f97'],g:'digicam canon',d:'12 MP CCD enthusiast compact',set:{roll:'ccdcanon',...DG,res:4000,jpg:20,sharp:30,cnoise:15,vig:15,date:false}},
+ {id:'sx740',name:'Canon SX740 HS',year:2018,t:'slim',c:['#1d1d1f','#bfc2c7'],g:'digicam canon',d:'40x travel zoom',set:{roll:'cmosmodern',...DG,sharp:15,jpg:10,cnoise:8,vig:10,date:false}},
+ {id:'eos5d',name:'Canon EOS 5D',year:2005,t:'slr',c:['#1d1d1f','#2c2c2e'],g:'digital canon',d:'First full-frame for everyone',set:{roll:'dslr2005',...DG,res:4368,jpg:10,sharp:15,cnoise:8,vig:15,date:false}},
+ {id:'rx100',name:'Sony RX100',year:2012,t:'slim',c:['#1d1d1f','#3a3a3d'],g:'digicam sony',d:'1-inch pocket compact',set:{roll:'cmosmodern',...DG,res:5472,jpg:10,sharp:20,cnoise:8,vig:10,date:false}},
+ {id:'a7c',name:'Sony a7C',year:2020,t:'mless',c:['#2a2a2c','#3a3a3d'],g:'digital sony',d:'Full-frame, clean and cool',set:{roll:'provia100',grain:5,hal:4,vig:10,wb:-8,date:false}},
  {id:'gr3',name:'Ricoh GR III',year:2019,t:'slim',c:['#1d1d1f','#2c2c2e'],g:'digital ricoh',d:'Street snapper, Positive Film',set:{roll:'ektachrome',grain:12,hal:4,vig:25,sat:115,date:false}},
- {id:'grbw',name:'Ricoh GR (Hi-Contrast)',year:2013,t:'slim',c:['#1d1d1f','#2c2c2e'],g:'digital ricoh',d:'Gritty black & white',set:{roll:'trix400',grain:75,vig:45,con:30,date:false}},
- {id:'gr1',name:'Ricoh GR1',year:1996,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film ricoh',d:'Film GR, Tri-X',set:{roll:'trix400',grain:65,vig:30,date:true,sfont:'seg'}},
- {id:'pentax17',name:'Pentax 17',year:2024,t:'half',c:['#2a2a2c','#bfc2c7'],g:'film pentax',d:'New half-frame film camera',set:{roll:'portra400',grain:30,hal:10,vig:25,frm:'half',date:false}},
- {id:'espio',name:'Pentax Espio',year:1993,t:'filmc',c:['#c9ccd1','#3a3a3d'],g:'film pentax',d:'Zoom compact, Superia',set:{roll:'superia400',grain:40,hal:10,flash:30,vig:30,date:true,sfont:'seg'}},
+ {id:'grbw',name:'Ricoh GR (Hi-Contrast)',year:2013,t:'slim',c:['#1d1d1f','#d1d1d1'],g:'digital ricoh',d:'Gritty black & white',set:{roll:'trix400',grain:75,vig:45,con:30,date:false}},
+ {id:'gr1',name:'Ricoh GR1',year:1996,t:'filmc',c:['#1a1a1a','#3a3a3d'],g:'film ricoh',d:'Film GR, Tri-X',set:{roll:'trix400',grain:65,vig:30,date:true,sfont:'seg'}},
+ {id:'pentax17',name:'Pentax 17',year:2024,t:'half',c:['#2a2a2c','#bfc2c7'],g:'film pentax',d:'New half-frame film camera',set:{roll:'gold200',grain:30,hal:10,vig:25,frm:'half',date:false}},
+ {id:'espio',name:'Pentax Espio',year:1993,t:'filmc',c:['#c9ccd1','#3a3a3d'],g:'film pentax',d:'Zoom compact, Superia',set:{roll:'venus800',grain:40,hal:10,flash:30,vig:30,date:true,sfont:'seg'}},
  {id:'x700',name:'Minolta X-700',year:1981,t:'slr',c:['#1d1d1f','#3a3a3d'],g:'film minolta',d:'Program SLR, Portra 160',set:{roll:'portra160',grain:18,hal:8,vig:25,date:false}},
  {id:'bigmini',name:'Konica Big Mini',year:1989,t:'filmc',c:['#2a2a2c','#bfc2c7'],g:'film konica',d:'Japanese pocket compact',set:{roll:'centuria',grain:35,hal:10,vig:30,date:true,sfont:'seg'}},
- {id:'yashicat4',name:'Yashica T4',year:1990,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Sharp Zeiss-lens compact',set:{roll:'portra400',grain:25,hal:10,vig:25,flash:20,date:false}},
- {id:'gsn',name:'Yashica Electro 35 GSN',year:1966,t:'range',c:['#d4d6d9','#1d1d1d'],g:'film yashica',d:'Poor man\'s Leica, warm and soft',set:{roll:'portra400',grain:30,hal:12,vig:30,fade:5,wb:10,date:false}},
- {id:'lynx14',name:'Yashica Lynx 14',year:1965,t:'range',c:['#d4d6d9','#2a2a2a'],g:'film yashica',d:'f/1.4 rangefinder, Tri-X',set:{roll:'trix400',grain:60,vig:35,date:false}},
+ {id:'yashicat4',name:'Yashica T4',year:1990,t:'filmc',c:['#1d1d1f','#5a5a60'],g:'film yashica',d:'Sharp Zeiss-lens compact',set:{roll:'portra400',grain:25,hal:10,vig:25,flash:20,date:false}},
+ {id:'gsn',name:'Yashica Electro 35 GSN',year:1966,t:'range',c:['#1d1d1f','#d4d6d9'],g:'film yashica',d:'Poor man\'s Leica, warm and soft',set:{roll:'colorplus200',grain:30,hal:12,vig:30,fade:5,wb:10,date:false}},
+ {id:'lynx14',name:'Yashica Lynx 14',year:1965,t:'range',c:['#d4d6d9','#2a2a2a'],g:'film yashica',d:'f/1.4 rangefinder, Kentmere 400',set:{roll:'kentmere',grain:60,vig:35,date:false}},
  {id:'mat124g',name:'Yashica Mat-124G',year:1970,t:'tlr',c:['#1d1d1f','#bfc2c7'],g:'film yashica',d:'Twin-lens 120, square frames',set:{roll:'portra160',grain:15,hal:8,vig:25,crop:'1:1',frm:'m120',date:false}},
- {id:'fx3',name:'Yashica FX-3 Super 2000',year:1986,t:'slr',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'All-mechanical SLR, HP5',set:{roll:'hp5',grain:55,vig:25,frm:'strip',date:false}},
- {id:'yt2',name:'Yashica T2',year:1986,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Zeiss-lens compact, Superia',set:{roll:'superia400',grain:40,hal:10,flash:20,vig:25,date:false}},
- {id:'yt3',name:'Yashica T3',year:1993,t:'filmc',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Weatherproof Zeiss compact',set:{roll:'portra400',grain:25,hal:10,vig:25,date:false}},
- {id:'yt5',name:'Yashica T5',year:1995,t:'filmc',c:['#2a2a2c','#56565c'],g:'film yashica',d:'Last of the T series, Gold 200',set:{roll:'gold200',grain:35,hal:12,vig:25,date:true,sfont:'seg'}},
- {id:'mf1',name:'Yashica MF-1',year:1990,t:'filmc',c:['#2a2a2c','#bfc2c7'],g:'film yashica',d:'Cheap and cheerful, flash on',set:{roll:'colorplus200',grain:45,hal:12,flash:50,vig:45,date:true,sfont:'seg'}},
- {id:'mf2',name:'Yashica MF-2',year:2020,t:'filmc',c:['#f4f1ea','#2a2a2c'],g:'film yashica',d:'Revival point and shoot',set:{roll:'gold200',grain:40,hal:12,flash:50,vig:45,date:false}},
- {id:'samurai',name:'Yashica Samurai',year:1987,t:'half',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Half-frame held upright',set:{roll:'superia400',grain:40,hal:10,vig:25,frm:'half',date:true,sfont:'seg'}},
+ {id:'fx3',name:'Yashica FX-3 Super 2000',year:1986,t:'slr',c:['#232326','#c9ccd1'],g:'film yashica',d:'All-mechanical SLR, HP5',set:{roll:'hp5',grain:55,vig:25,frm:'strip',date:false}},
+ {id:'yt2',name:'Yashica T2',year:1986,t:'filmc',c:['#2a2a2e','#c0c0c0'],g:'film yashica',d:'Zeiss-lens compact, Superia',set:{roll:'industrial100',grain:40,hal:10,flash:20,vig:25,date:false}},
+ {id:'yt3',name:'Yashica T3',year:1993,t:'filmc',c:['#3a3b3f','#1d1d1f'],g:'film yashica',d:'Weatherproof Zeiss compact',set:{roll:'proimage100',grain:25,hal:10,vig:25,date:false}},
+ {id:'yt5',name:'Yashica T5',year:1995,t:'filmc',c:['#1d1d1f','#c9a227'],g:'film yashica',d:'Last of the T series, Portra 800',set:{roll:'portra800',grain:35,hal:12,vig:25,date:true,sfont:'seg'}},
+ {id:'mf1',name:'Yashica MF-1',year:1990,t:'filmc',c:['#e8e4da','#c62828'],g:'film yashica',d:'Cheap and cheerful, flash on',set:{roll:'colorplus200',grain:45,hal:12,flash:50,vig:45,date:true,sfont:'seg'}},
+ {id:'mf2',name:'Yashica MF-2',year:2020,t:'filmc',c:['#f4f1ea','#2a2a2c'],g:'film yashica',d:'Revival point and shoot',set:{roll:'agfavista',grain:40,hal:12,flash:50,vig:45,date:false}},
+ {id:'samurai',name:'Yashica Samurai',year:1987,t:'half',c:['#1d1d1f','#3a3a3d'],g:'film yashica',d:'Half-frame held upright',set:{roll:'reala100',grain:40,hal:10,vig:25,frm:'half',date:true,sfont:'seg'}},
  {id:'holga',name:'Holga 120',year:1982,t:'holga',c:['#151515','#4a4a4a'],g:'film',d:'Plastic lens, heavy vignette',set:{roll:'lomo800',grain:55,hal:16,vig:85,bloom:30,crop:'1:1',frm:'m120',date:false}}
 ];
 const CCATS=[['all','All'],['film','Film'],['instant','Instant'],['digital','Digital'],['phone','Phone'],['game','Game'],['video','Video']];
@@ -876,6 +886,22 @@ $('lsave').onclick=()=>{const n=$('lname').value.trim()||rollOf(S.roll).name+' l
 
 /* ---- develop ---- */
 const CASTS=[[.04,-.02,.03],[-.02,.03,0],[.04,.02,-.04],[-.03,.01,.04]];
+const SIGB={canon:{temp:.1,hi:[.015,.004,-.006],sat:1.04},nikon:{temp:.04,hi:[.004,.016,-.012],con:.05},sony:{temp:-.1,sh:[-.008,0,.014],sat:1.04,con:.04},
+ fuji:{sh:[-.006,.008,.01],hi:[.012,-.002,.004],sat:1.05},olympus:{sat:1.08,sh:[0,0,.012],hi:[.004,.004,0]},kodak:{temp:.12,hi:[.016,.012,-.02],sat:1.08},
+ leica:{con:.12,sat:.92,sh:[.008,0,-.008],hi:[.006,.004,-.004]},lumix:{con:-.03,temp:-.04,sat:.98},ricoh:{con:.13,sat:.9},pentax:{temp:.06,sat:1.06,hi:[.01,0,-.01]},
+ yashica:{fade:.03,con:-.07,temp:.1,hi:[.01,.006,-.01]},contax:{con:.14,sat:1.08,temp:-.02,sh:[0,0,.01]},minolta:{temp:.05,hi:[.01,.004,-.006]},konica:{sh:[-.006,.01,0],temp:-.03},
+ casio:{sat:1.1,temp:-.06},polaroid:{fade:.02,temp:.04},holga:{fade:.03,con:.06},apple:{temp:.05,sat:1.02},motorola:{sat:.94,fade:.02},nokia:{sat:.97,temp:.03}};
+const SIGM={contax:{con:.06,sat:1.03},xa:{temp:.06,fade:.015},mju2:{con:.05,sh:[0,0,.012]},yashicat4:{con:.05},gr1:{con:.06},minilux:{temp:.05},trip35:{temp:.06,fade:.02},
+ k1000:{temp:.04},ae1:{hi:[.012,0,-.008]},fm2:{con:.05},om1:{sat:1.05},x700:{temp:.06},leicam6:{con:.05},m3:{con:-.04,fade:.02},retina:{temp:.05,fade:.02},
+ quicksnap:{sat:1.08,con:.05},klasse:{con:.04,sat:1.04},pentax17:{temp:.06,fade:.01},gsn:{fade:.025,temp:.08},mat124g:{con:-.03,fade:.01}};
+const camBrand=c=>{const w=c.name.split(' ')[0].toLowerCase();return({fujifilm:'fuji',finepix:'fuji',fujica:'fuji',instax:'fuji',natura:'fuji',canonet:'canon',iphone:'apple'})[w]||w};
+function camSig(c){const b=SIGB[camBrand(c)]||{},m=SIGM[c.id]||{};let h=2166136261;for(const ch of c.id+c.name)h=Math.imul(h^ch.charCodeAt(0),16777619);
+ const rn=()=>{h=Math.imul(h^(h>>>15),2246822507);h^=h>>>13;return((h>>>0)%1e4)/1e4*2-1};
+ const j={temp:rn()*.15,con:rn()*.09,sat:1+rn()*.1,fade:Math.max(0,rn())*.02,ev:rn()*.35,sh:[rn()*.018,rn()*.018,rn()*.018],hi:[rn()*.022,rn()*.022,rn()*.022]};
+ const add=(k,d=0)=>(b[k]??d)+(m[k]??d)+j[k],v3=k=>[0,1,2].map(i=>((b[k]||[])[i]||0)+((m[k]||[])[i]||0)+j[k][i]);
+ return{temp:add('temp'),con:add('con'),fade:add('fade'),ev:add('ev'),sat:(b.sat??1)*(m.sat??1)*j.sat,sh:v3('sh'),hi:v3('hi')}}
+function camRoll(s){const r=rollOf(s.roll),c=s.cam&&CAMS.find(k=>k.id===s.cam);if(!c||s.sig===false)return r;const g=camSig(c);
+ return{...r,sat:r.sat*g.sat,con:r.con+g.con,fade:Math.max(0,r.fade+g.fade),ev:(r.ev||0)+g.ev,temp:r.bw?r.temp:r.temp+g.temp,sh:r.bw?r.sh:r.sh.map((v,i)=>v+g.sh[i]),hi:r.bw?r.hi:r.hi.map((v,i)=>v+g.hi[i])}}
 function luts(r,s){
  const age=s.age/100,cast=CASTS[(s.seed>>>3)%4];
  const k=Math.max(-.6,Math.min(.98,(r.con+s.con/100)*1.3*(1-age*.5))),ev=2**((s.ev/2+(r.ev||0))/10),fd=r.fade+s.fade/100*.15+age*.08,temp=r.temp+s.wb/50*.6,out=[];
@@ -910,7 +936,7 @@ async function filmify(cv,p,idx,s,lite){
 }
 function core(cv,p,idx,s){
  const W=cv.width,H=cv.height,x=ctx(cv),rand=rng(s.seed+idx*7919);
- const r=rollOf(s.roll),st=s.str/100,[LR,LG,LB]=luts(r,s),id=x.getImageData(0,0,W,H),d=id.data,bw=r.bw,m=r.mx,sat=r.sat*s.sat/100*(1-s.age/100*.3);
+ const r=camRoll(s),st=s.str/100,[LR,LG,LB]=luts(r,s),id=x.getImageData(0,0,W,H),d=id.data,bw=r.bw,m=r.mx,sat=r.sat*s.sat/100*(1-s.age/100*.3);
  if(s.ca>0&&!bw){const src=d.slice(),cx=W/2,cy=H/2,amt=s.ca/100*Math.max(W,H)*.004/Math.max(cx,cy);
   for(let y=0;y<H;y++){const dy=(y-cy)*amt;for(let X=0;X<W;X++){const dx=(X-cx)*amt,i=(y*W+X)*4;
    let rx=X+dx|0,ry=y+dy|0;if(rx>=0&&rx<W&&ry>=0&&ry<H)d[i]=src[(ry*W+rx)*4];

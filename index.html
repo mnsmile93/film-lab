@@ -246,7 +246,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 37 (web)</p>
+      <p class="small" id="ver">Film Lab version 38 (web)</p>
     </div>
   </div>
 </section>
@@ -368,6 +368,25 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 .dki{flex:1;min-width:0}.dki b{display:block;font-size:16px;color:#fff0ea}.dki span{font-size:13px;opacity:.8}
 .dki .row{margin:6px 0 0}.dk .btn{background:#2f0f0b;border-color:#5a2018;color:#ffd2c8;min-height:40px;padding:0 14px;font-size:14px}.dk .btn.pri{background:#d93a26;border-color:#d93a26;color:#fff}
 .dkm{opacity:.7;font-size:14px;margin:4px 0}
+.fs-stage{position:relative;height:214px;margin:6px -16px 4px;overflow:hidden}
+.fs-sc{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.fs-sc::-webkit-scrollbar{display:none}
+.fs-tr{position:relative;height:100%;display:inline-block;padding:0 40px 0 84px}
+.fs-light{position:absolute;left:84px;right:0;top:16px;height:182px;background:linear-gradient(#fffdf6,#f1ebdd);border-radius:6px;box-shadow:0 0 40px rgba(255,240,210,.3);opacity:0;transition:opacity .4s}
+.fs-stage.lit .fs-light{opacity:1}
+.fs-tr canvas{position:relative;top:19px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.fs-can{position:absolute;left:0;top:30px;width:92px;height:150px;z-index:3;pointer-events:none;display:grid;place-items:center}
+.fs-can svg{width:88px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.fs-st{position:absolute;left:96px;top:0;font-size:12px;color:#ffb48f;z-index:4}
+.fs-seg{display:inline-flex;background:#2a1411;border:1px solid #4a231c;border-radius:99px;padding:3px;margin:8px 0 2px}
+.fs-seg button{border:0;background:none;color:#c9a898;font:600 13px system-ui;padding:7px 12px;border-radius:99px}
+.fs-seg button[aria-pressed=true]{background:#d93a26;color:#fff}
+.fs-sleeve{background:linear-gradient(rgba(255,255,255,.9),rgba(238,238,233,.85));border-radius:8px;padding:10px 8px;margin-top:10px}
+.fs-sleeve canvas{width:100%;height:auto;display:block;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.12)}.fs-sleeve canvas:last-child{border:0}
+.fs-h3{font:700 16px "Big Shoulders Display",Impact,sans-serif;color:#ffb18f;margin:16px 0 4px;letter-spacing:.4px}
+.dkpr{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:80;padding:18px}.dkpr[hidden]{display:none}
+.dkpr .pr{background:#f6f1e7;padding:10px 10px 34px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:rotate(-1.2deg);max-width:94vw}
+.dkpr canvas{display:block;max-width:100%;max-height:72vh}.dkpr p{margin:8px 2px 0;color:#5a4a3a;font:14px "Segoe Print","Bradley Hand",cursive}
+
 
 .dkg-h b{display:block;font-family:"Big Shoulders Display",Impact,sans-serif;font-size:24px;color:#fff0ea}.dkg-h span{font-size:13px;opacity:.8}.dkg-h em{display:block;color:#ffb347;font-size:13px;margin-top:4px}
 .cam.loaded{position:relative}.cam .ldd{position:absolute;top:4px;right:4px;font-style:normal;font-size:10px;font-weight:700;background:#d9381e;color:#fff;border-radius:99px;padding:1px 6px;line-height:1.5}
@@ -457,7 +476,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
  <div class="sm-sheet" id="smsheet" hidden><header><b id="smsht"></b><button class="mini" id="smshx" style="color:var(--ink)">Done</button></header><div class="body" id="smshb"></div></div>
 </div>
 <div class="dk" id="dark" hidden><div class="dk-top"><b>Darkroom</b><button id="dkx" aria-label="Close">✕</button></div><div class="dk-body" id="dkb"></div>
- <div class="dk-dev" id="dkdev" hidden><div class="tray"><div class="paper" id="dkpaper"></div></div><b id="dkstep">Developer</b><div class="bar"><i id="dkbar"></i></div></div></div>
+ <div class="dkpr" id="dkpr" hidden onclick="this.hidden=true"><div class="pr"><canvas id="dkprc"></canvas><p id="dkprt"></p></div></div><div class="dk-dev" id="dkdev" hidden><div class="tray"><div class="paper" id="dkpaper"></div></div><b id="dkstep">Developer</b><div class="bar"><i id="dkbar"></i></div></div></div>
 <div class="dlg" id="dlg"><img id="dimg" alt="Developed photo"><p id="dtxt"></p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn pri" id="dshare">Save to Photos / Share</button><button class="btn" id="ddl">Download</button><button class="btn" id="dclose">Close</button></div><p style="font-size:13px;opacity:.75">On iPhone: tap Save to Photos, then choose Save Image.</p></div>
 
 <script>
@@ -1565,7 +1584,7 @@ function dkCard(m,kind){const c=CAMS.find(x=>x.id===m.cam)||CAMS[0],r=rollOf(m.r
  let acts='';
  if(kind==='cam'){const lf=cur?RL.left:((Object.values(RLS).find(x=>x.rid===m.id)||{}).left??1);acts=(lf>0?btn('cont',cur&&!$('sm').hidden?'Keep shooting':'Continue shooting',true):'')+(m.shots?btn('peek','Peek'):'')+(m.shots?btn('rewind',cur&&RL.left<=0?'Rewind & develop':'Rewind now',cur&&RL.left<=0):'')}
  else if(kind==='done')acts=btn('dev','Develop',true)+(m.shots<m.exp&&CAMS.some(x=>x.id===m.cam)?btn('reload','Keep shooting'):'')+btn('peek','Peek')+btn('del','Delete');
- else acts=btn('view','View prints',true)+btn('open','Edit & save')+btn('del','Delete');
+ else acts=btn('view','Negatives',true)+btn('prints','Prints')+btn('open','Edit & save')+btn('del','Delete');
  return `<div class="dkc">${camSvg(c.t,c.c[0],c.c[1])}<div class="dki"><b>${esc(c.name)}</b><span>${esc(r.name)} · ${m.shots}${kind==='cam'?'/'+m.exp:''} exp · ${fdate(m.created)}</span><div class="row">${acts}</div></div></div>`}
 function renderDark(){const b=$('dkb'),cam=RM.filter(m=>m.status==='loading').sort((a,b)=>(b.id===RL.rid)-(a.id===RL.rid)),done=RM.filter(m=>m.status==='done'),dev=RM.filter(m=>m.status==='dev');
  b.innerHTML=`<h3>In the camera</h3>${cam.length?cam.map(m=>dkCard(m,'cam')).join(''):'<p class="dkm">No film loaded. Open Shoot Mode, pick a film camera and load a roll.</p>'}
@@ -1591,7 +1610,8 @@ let delArm='';
 $('dkb').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=t.dataset.id;
  if(a==='back'){renderDark();return}
  if(a==='peek'){gallery(id,'peek');return}
- if(a==='view'){gallery(id,'view');return}
+ if(a==='view'){stripView(id,false);return}
+ if(a==='prints'){gallery(id,'view');return}
  if(a==='open'){loadRoll(id);return}
  if(a==='del'){if(delArm!==id){delArm=id;t.textContent='Tap again to delete';setTimeout(()=>{if(delArm===id){delArm='';t.textContent='Delete'}},2500);return}delArm='';RM=RM.filter(r=>r.id!==id);saveRM();await idbDel(id);updDark();renderDark();return}
  if(a==='rewind'&&id!==RL.rid){finishRoll(id);for(const k in RLS)if(RLS[k].rid===id)delete RLS[k];saveRLS();renderDark();return}
@@ -1602,7 +1622,59 @@ $('dkb').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;con
  if(t.dataset.a==='cont'){const m=rollMeta(id),k=m&&CAMS.find(x=>x.id===m.cam);if(!k)return;$('dark').hidden=true;if(RL.cam!==k.id){useCam(k);smResetRoll(k)}if($('sm').hidden)openSM();else{smSkin();smCount();if(!smLive){if(!(await smStart()))await smStatic()}smSkin()}return}
  if(a==='rewind'){const dev=RL.left<=0;finishRoll(id);RL.rid='';RL.left=0;saveRL();if(!$('sm').hidden)smCount();if(dev){await developRoll(id)}else renderDark();return}
  if(a==='dev'){await developRoll(id)}};
-async function developRoll(id){const m=rollMeta(id);if(!m)return;$('dark').hidden=false;await developAnim();m.status='dev';m.devAt=Date.now();saveRM();updDark();await gallery(id,'view')}
+
+const MEDIUM=['gw690','ga645','mat124g','holga'];
+let FS=null;
+function fsKind(r){return r.bw||/bw/.test(r.cat)?'bw':/velvia|provia|ektachrome|kodachrome|astia|e100|slide/i.test(r.id+' '+r.name)?'sl':'cn'}
+async function stripView(id,anim){const m=rollMeta(id);if(!m)return;const b=$('dkb');b.innerHTML='<p class="dkm">Hanging the film to dry…</p>';
+ const shots=await idbRoll(id),s={...DEF,...m.set,frm:'none',cinfo:'off'},r=rollOf(m.roll),c=CAMS.find(x=>x.id===m.cam);
+ const fr=[];for(let i=0;i<shots.length;i++){try{const bm=await createImageBitmap(shots[i].blob),p={bmp:bm,date:shots[i].date,rot:0,flip:false};const cv=base(p,420,s);await filmify(cv,p,i,s);fr.push(cv);bm.close&&bm.close()}catch(e){}}
+ FS={id,m,r,c,fr,kind:fsKind(r),view:FS&&FS.id===id?FS.view:'neg',med:MEDIUM.includes(m.cam),half:c&&c.t==='half'};
+ b.innerHTML=`<div class="dkg-h"><b>${esc(r.name)}</b><span>${esc(c?c.name:'')} · ${fr.length} frames · developed</span></div>
+ <div class="fs-seg" id="fsv"><button data-v="neg">${FS.kind==='sl'?'Slide':'Negative'}</button><button data-v="lb">Light table</button><button data-v="scan">Scanned</button></div>
+ <div class="fs-stage" id="fsst"><div class="fs-st" id="fsmsg">${anim?'Unrolling…':'Swipe the strip · tap a frame'}</div><div class="fs-can">${canSvg(r)}</div><div class="fs-sc" id="fssc"><div class="fs-tr"><div class="fs-light"></div><canvas id="fsc"></canvas></div></div></div>
+ <div class="fs-h3">${FS.med?'120 film sleeve':'Negative sleeve'}</div><div class="fs-sleeve" id="fssl"></div>
+ <div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn pri" data-a="prints" data-id="${id}">See prints</button><button class="btn" data-a="open" data-id="${id}">Edit &amp; save in Film Lab</button><button class="btn" data-a="back">Back</button></div>`;
+ if(!fr.length){$('fssl').innerHTML='<p class="dkm" style="color:#333">These shots are no longer on this device.</p>';return}
+ fsRender();if(anim)fsAnim()}
+function fsGeo(){const IH=FS.med?132:112,FH=FS.med?176:166;const ws=FS.fr.map(cv=>{let ar=cv.width/cv.height;if(FS.med)return IH*Math.min(1.5,Math.max(1,ar>=1?ar:1/ar));if(FS.half)return IH*.75;return IH*1.5});return{IH,FH,ws,GAP:FS.med?22:12}}
+function fsFrame(cv,w,h,mode){const o=mk(Math.round(w),Math.round(h)),x=o.getContext('2d'),port=cv.height>cv.width&&w>h;
+ if(port){x.save();x.translate(o.width/2,o.height/2);x.rotate(-Math.PI/2);cover(x,cv,o.height,o.width,-o.height/2,-o.width/2);x.restore()}else cover(x,cv,o.width,o.height,0,0);
+ if(mode==='neg'&&FS.kind!=='sl'){const d=x.getImageData(0,0,o.width,o.height),p=d.data;for(let i=0;i<p.length;i+=4){let r=255-p[i],g=255-p[i+1],b=255-p[i+2];
+  if(FS.kind==='cn'){p[i]=r*.86+38;p[i+1]=g*.54+22;p[i+2]=b*.32+12}else{const l=(r*.3+g*.59+b*.11)*.84+28;p[i]=l;p[i+1]=l;p[i+2]=l+3}}x.putImageData(d,0,0)}
+ return o}
+function cover(x,src,w,h,dx,dy){const ar=w/h,sa=src.width/src.height;let sw=src.width,sh=src.height,sx=0,sy=0;if(sa>ar){sw=sh*ar;sx=(src.width-sw)/2}else{sh=sw/ar;sy=(src.height-sh)/2}x.drawImage(src,sx,sy,sw,sh,dx,dy,w,h)}
+function fsDraw(cv,from,to,mode,lead){const{IH,FH,ws,GAP}=fsGeo(),L=lead?96:14,K=FS.kind,r=FS.r;let W=L+14;for(let i=from;i<to;i++)W+=ws[i]+GAP;
+ cv.width=W*2;cv.height=FH*2;cv.style.width=W+'px';cv.style.height=FH+'px';const x=cv.getContext('2d');x.scale(2,2);
+ const base=mode==='scan'?'#0e0c0b':K==='sl'?'#151210':K==='bw'?'#cfcfca':'#e08648',top=(FH-IH)/2;
+ x.save();x.beginPath();if(lead){x.moveTo(0,FH*.4);x.quadraticCurveTo(26,FH*.06,80,FH*.04)}else x.moveTo(0,FH*.04);x.lineTo(W,FH*.04);x.lineTo(W,FH*.96);x.lineTo(0,FH*.96);x.closePath();
+ x.globalAlpha=mode==='lb'?.9:1;x.fillStyle=base;x.fill();x.clip();x.globalAlpha=1;
+ if(mode!=='scan'&&K==='cn'){const g=x.createLinearGradient(0,0,0,FH);g.addColorStop(0,'rgba(255,210,160,.2)');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(120,40,0,.18)');x.fillStyle=g;x.fillRect(0,0,W,FH)}
+ const edge=mode==='scan'?'rgba(255,170,90,.9)':K==='cn'?'rgba(90,30,8,.85)':K==='bw'?'rgba(40,40,40,.8)':'rgba(255,170,60,.85)';
+ const nm=r.name.replace(/^(Kodak|Fujifilm|Fuji|Ilford|Agfa|Lomography|Cinestill|CineStill)\s+/i,'').toUpperCase();
+ let fx=L;for(let i=from;i<to;i++){const w=ws[i];if(mode==='scan'){x.fillStyle='#000';x.fillRect(fx-2,top-2,w+4,IH+4)}
+  const f=fsFrame(FS.fr[i],w*2,IH*2,mode==='scan'||K==='sl'?'pos':'neg');x.save();x.beginPath();x.roundRect(fx,top,w,IH,FS.med?2:3);x.clip();x.drawImage(f,fx,top,w,IH);x.restore();
+  x.fillStyle=edge;x.font='700 7.5px ui-monospace,Menlo,monospace';
+  if(FS.med){x.fillText(String(i+1),fx+w/2-3,FH-8)}else{x.fillText(String(i+1),fx+5,top+IH+8);x.fillText('▸'+(i+1)+'A',fx+w*.6,top+IH+8);if(i%2===0)x.fillText(nm.includes(String(r.iso))?nm:nm+'  '+(r.iso||''),fx+w*.1,top-2.5);for(let k=0;k<10;k++)if((i*7+k*3)%4<2)x.fillRect(fx+w*.72+k*3,top-7,2,5)}
+  if(FS.med&&i===from)x.fillText(nm+'  120',fx+4,FH-8);
+  fx+=w+GAP}
+ if(!FS.med){x.globalCompositeOperation='destination-out';const step=(IH*1.5+GAP)/8;for(let hx=(lead?100:6);hx<W-8;hx+=step)for(const hy of[FH*.04+5,FH*.96-14]){x.beginPath();x.roundRect(hx,hy,12,9,2);x.fill()}}
+ x.restore()}
+function fsRender(){const v=FS.view;for(const b of $('fsv').children)b.setAttribute('aria-pressed',b.dataset.v===v);$('fsst').classList.toggle('lit',v==='lb');
+ fsDraw($('fsc'),0,FS.fr.length,v,true);const sl=$('fssl');sl.innerHTML='';const per=FS.med?3:(FS.half?8:4);
+ for(let i=0;i<FS.fr.length;i+=per){const c=document.createElement('canvas');c.dataset.from=i;fsDraw(c,i,Math.min(i+per,FS.fr.length),v==='scan'?'scan':'neg',false);const g=fsGeo();let full=28;for(let k=0;k<per;k++)full+=(g.ws[i+k]||g.ws[i])+g.GAP;c.style.width=Math.min(100,c.width/2/full*100)+'%';c.style.height='auto';sl.appendChild(c)}}
+function fsAnim(){const c=$('fsc');c.style.transition='none';c.style.transform='translateX(-105%)';c.style.filter='brightness(.12) drop-shadow(0 6px 10px rgba(0,0,0,.6))';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='transform 2.4s cubic-bezier(.2,.7,.2,1),filter 2.6s ease-in .5s';c.style.transform='none';c.style.filter='drop-shadow(0 6px 10px rgba(0,0,0,.6))'}));
+ if(!MUTE){const a=ac();if(a){for(let k=0;k<14;k++)beep(a,a.currentTime+.05+k*.16,180+Math.random()*60,.04,'sawtooth',.025)}}
+ setTimeout(()=>{const t=$('fsmsg');if(t)t.textContent='Swipe the strip · tap a frame';const sc=$('fssc');sc&&sc.scrollTo({left:60,behavior:'smooth'})},2700)}
+function fsHit(cv,from,e,lead){const{ws,GAP}=fsGeo(),r=cv.getBoundingClientRect(),k=r.width/(cv.width/2);let px=(e.clientX-r.left)/k-(lead?96:14);for(let i=from;i<FS.fr.length;i++){if(px<0)return-1;if(px<ws[i])return i;px-=ws[i]+GAP}return-1}
+async function fsPrint(i){const{m}=FS,shots=await idbRoll(FS.id),sh=shots[i];if(!sh)return;const s={...DEF,...m.set};const bm=await createImageBitmap(sh.blob),p={bmp:bm,date:sh.date,rot:0,flip:false};let cv=base(p,1000,s);await filmify(cv,p,i,s);
+ if((s.frm&&s.frm!=='none'&&s.frm!=='half')||(s.cinfo&&s.cinfo!=='off'))cv=await framed(cv,p,i,s.frm==='half'?{...s,frm:'none'}:s,1000);
+ const pc=$('dkprc');pc.width=cv.width;pc.height=cv.height;pc.getContext('2d').drawImage(cv,0,0);$('dkprt').textContent=FS.r.name+' · frame '+(i+1);$('dkpr').hidden=false}
+$('dkb').addEventListener('click',e=>{if(!FS||!$('fsc'))return;const v=e.target.closest('#fsv [data-v]');if(v){FS.view=v.dataset.v;fsRender();return}
+ if(e.target.id==='fsc'){const i=fsHit(e.target,0,e,true);if(i>=0)fsPrint(i);return}
+ const sc=e.target.closest('#fssl canvas');if(sc){const i=fsHit(sc,+sc.dataset.from,e,false);if(i>=0)fsPrint(i)}});
+async function developRoll(id){const m=rollMeta(id);if(!m)return;$('dark').hidden=false;await developAnim();m.status='dev';m.devAt=Date.now();saveRM();updDark();await stripView(id,true)}
 $('dkx').onclick=()=>{$('dark').hidden=true};
 $('darkb').onclick=openDark;$('smrolls').onclick=openDark;
 $('smdev').onclick=async()=>{const id=RL.rid;finishRoll(id);RL.rid='';saveRL();$('smdone').hidden=true;smCount();if(rollMeta(id))await developRoll(id)};

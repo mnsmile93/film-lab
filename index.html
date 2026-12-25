@@ -247,7 +247,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
       <div class="sel"><label>Size<select id="size"><option value="full">Full size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1080">1080 px (social)</option></select></label></div>
       <div class="row"><button class="btn pri" id="save1">Save this photo</button><button class="btn" id="saveAll">Save all</button><button class="btn" id="sheetb">Contact sheet</button></div>
       <p class="small">Looks are inspired by each film or camera’s character, not official profiles. Photos never leave your device.</p>
-      <p class="small" id="ver">Film Lab version 41</p>
+      <p class="small" id="ver">Film Lab version 42</p>
     </div>
   </div>
 </section>
@@ -472,7 +472,7 @@ select,input[type=text],input[type=search]{min-height:44px;width:100%;border-rad
 </style>
 <div class="sm" id="sm" hidden>
  <div class="sm-top"><button id="smx" aria-label="Close">✕</button><div class="sm-title"><b id="smname">Camera</b><span id="smsub"></span></div><button id="smmute" aria-label="Sound">🔊</button><button id="smrolls">Rolls</button><button id="smbag">Bag</button></div>
- <div class="sm-vf" id="smvf"><div class="smpic" id="smpic"><canvas id="smcv"></canvas><div class="ov" id="smov"></div><div class="vfmsg" id="smmsg" hidden></div><div class="fx" id="smfx"></div><div class="smzoom" id="smzoom" hidden></div><div class="smaf" id="smaf"></div><div class="smcd" id="smcd" hidden></div><div class="smbf" id="smbf"></div><div class="smmfw" id="smmfw" hidden><span>far</span><div class="mfb"><input type="range" id="smmf" aria-label="Manual focus distance"></div><span>near</span></div><div class="eject" id="smej"></div></div><div class="hint" id="smhint"></div>
+ <div class="sm-vf" id="smvf"><div class="smpic" id="smpic"><canvas id="smcv"></canvas><div class="ov" id="smov"></div><div class="vfmsg" id="smmsg" hidden></div><div class="fx" id="smfx"></div><div class="smzoom" id="smzoom" hidden></div><div class="smaf" id="smaf"></div><div class="smcd" id="smcd" hidden></div><div class="smbf" id="smbf"></div><div class="smmfw" id="smmfw" hidden><span>far</span><b id="smmfv" style="font-size:9px;opacity:.8"></b><div class="mfb"><input type="range" id="smmf" aria-label="Manual focus distance"></div><span>near</span></div><div class="eject" id="smej"></div></div><div class="hint" id="smhint"></div>
   <div class="done" id="smdone" hidden><b style="font-size:20px" id="smdoneh">Roll finished</b><span id="smdonet"></span><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn pri" id="smdev">Develop now</button><button class="btn" id="smnew">Load new film</button><button class="btn" id="smview">See photos</button><button class="btn" id="smlater">Later</button></div></div>
   <video id="smvid" playsinline muted autoplay style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none"></video></div>
  <div class="sm-ctl"><div class="l"><div class="cnt" id="smcnt">24</div></div><button class="shut" id="smshut" aria-label="Shutter"></button><div class="r"><button class="lever" id="smwind" aria-label="Wind film"><svg viewBox="0 0 64 44"><circle cx="12" cy="22" r="9" fill="url(#lvm)" stroke="#333"/><path d="M12 18 L58 14 Q62 14 62 18 L62 24 Q62 27 58 27 L12 26z" fill="url(#lvm)" stroke="#333" stroke-width="1"/><rect x="50" y="15" width="10" height="11" rx="3" fill="#222"/></svg></button></div></div>
@@ -1530,7 +1530,7 @@ async function smStatic(){const cc=curCam(),msg=$('smmsg');
   const id=x.getImageData(0,0,cv.width,cv.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*16;d[i]+=n;d[i+1]+=n;d[i+2]+=n}x.putImageData(id,0,0);
   msg.innerHTML='Tap here or the shutter to open your camera<small>You aim with your phone camera. Each shot goes onto the roll and stays hidden until you develop it.</small>';msg.hidden=false;smFit(cv.width,cv.height);return}
  msg.hidden=true;const p=src(),b=base(p,1000,S);await filmify(b,p,Math.max(cur,0),S,true);const cv=$('smcv');cv.width=b.width;cv.height=b.height;cv.getContext('2d').drawImage(b,0,0);smFit(b.width,b.height)}
-let smAfT=0;
+let smAfT=0,smAfR=0;
 const smCaps=()=>{const tr=smStream&&smStream.getVideoTracks()[0];try{return tr&&tr.getCapabilities?tr.getCapabilities():{}}catch(_){return{}}};
 async function smApply(c){const tr=smStream&&smStream.getVideoTracks()[0];if(!tr)return false;try{await tr.applyConstraints({advanced:[c]});return true}catch(_){return false}}
 async function smFocus(e){const pic=$('smpic'),r=pic.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
@@ -1540,21 +1540,20 @@ async function smFocus(e){const pic=$('smpic'),r=pic.getBoundingClientRect();if(
  x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));
  const poi='pointsOfInterest'in cap||!!(navigator.mediaDevices.getSupportedConstraints&&navigator.mediaDevices.getSupportedConstraints().pointsOfInterest);
  let how='';smMF(false);
+ clearTimeout(smAfR);
  if(fm.length){
-  // kick the lens: leave AF, then ask again so the phone really refocuses
-  if(fm.includes('manual')&&cap.focusDistance){const st=smStream.getVideoTracks()[0].getSettings?smStream.getVideoTracks()[0].getSettings():{};await smApply({focusMode:'manual',focusDistance:st.focusDistance??cap.focusDistance.max})}
-  else if(fm.includes('continuous'))await smApply({focusMode:'continuous'});
-  const mode=fm.includes('single-shot')?'single-shot':fm.includes('continuous')?'continuous':fm[0];
+  const mode=fm.includes('continuous')?'continuous':fm.includes('single-shot')?'single-shot':fm[0];
   const c={focusMode:mode};if(poi)c.pointsOfInterest=[{x,y}];if(em.includes('continuous'))c.exposureMode='continuous';
   let ok=await smApply(c);if(!ok&&poi){delete c.pointsOfInterest;ok=await smApply(c)}
-  how=ok?(poi&&c.pointsOfInterest?'AF at point':'AF (phone picks the spot)'):'AF not allowed';
+  if(mode==='single-shot'&&fm.includes('continuous'))smAfR=setTimeout(()=>smApply({focusMode:'continuous'}),4000);
+  how=ok?(c.pointsOfInterest?'AF at point':'AF (phone picks the spot)'):'AF not allowed';
  }else how='Auto-focus only on this phone';
  smAfT=setTimeout(()=>{box.classList.add('ok');if(!MUTE){const a=ac();if(a){const t=a.currentTime+.01;beep(a,t,2900,.06,'square',.05);beep(a,t+.09,2900,.06,'square',.05)}}
   smAfT=setTimeout(()=>box.classList.add('fade'),50)},650);
  smHint(how+(cap.focusDistance?' · MF available':''))}
-function smMF(show){const w=$('smmfw');if(!w)return;if(show===false){w.hidden=true;return}const cap=smCaps();if(!cap.focusDistance){smHint('Manual focus not available on this phone');return}
+function smMF(show){const w=$('smmfw');if(!w)return;if(show===false){w.hidden=true;return}if(!w.hidden){w.hidden=true;const fm=smCaps().focusMode||[];if(fm.includes('continuous'))smApply({focusMode:'continuous'});smHint('Auto-focus');return}const cap=smCaps();if(!cap.focusDistance){smHint('Manual focus not available on this phone');return}
  const sl=$('smmf');sl.min=cap.focusDistance.min;sl.max=cap.focusDistance.max;sl.step=cap.focusDistance.step||((cap.focusDistance.max-cap.focusDistance.min)/100);
- const st=smStream.getVideoTracks()[0].getSettings?smStream.getVideoTracks()[0].getSettings():{};sl.value=st.focusDistance??cap.focusDistance.max;w.hidden=!w.hidden}
+ const st=smStream.getVideoTracks()[0].getSettings?smStream.getVideoTracks()[0].getSettings():{};sl.value=st.focusDistance??cap.focusDistance.max;$('smmfv').textContent=(+sl.value).toFixed(2);w.hidden=false;smHint('Manual focus · tap MF again for auto')}
 async function smZoomInit(){const tr=smStream&&smStream.getVideoTracks()[0];let cap={};try{cap=tr.getCapabilities?tr.getCapabilities():{}}catch(e){}
  smHW=cap.zoom&&cap.zoom.max>cap.zoom.min?{min:cap.zoom.min,max:Math.min(cap.zoom.max,10),step:cap.zoom.step||.1}:null;
  if(smFacing==='environment'&&!smBacks.length){try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');smBacks=ds.filter(d=>/back|rear|environment/i.test(d.label)).map(d=>d.deviceId);if(smBacks.length<2)smBacks=[]}catch(e){}}
@@ -1572,7 +1571,7 @@ function smZoomUI(){const zb=$('smzoom');if(!smLive){zb.hidden=true;return}const
 $('smzoom').addEventListener('click',async e=>{e.stopPropagation();const z=e.target.closest('[data-z]');if(z){smSetZoom(+z.dataset.z);return}
  if(e.target.closest('[data-mf]')){smMF();return}
  if(e.target.closest('[data-lens]')){const i=smBacks.indexOf(smDev);smDev=smBacks[(i+1)%smBacks.length];smZ=1;smStop();await smStart();smSkin();smHint('Lens '+(smBacks.indexOf(smDev)+1))}});
-$('smmf').addEventListener('input',e=>{e.stopPropagation();smApply({focusMode:'manual',focusDistance:+e.target.value})});
+$('smmf').addEventListener('input',e=>{e.stopPropagation();$('smmfv').textContent=(+e.target.value).toFixed(2);smApply({focusMode:'manual',focusDistance:+e.target.value})});
 $('smmfw').addEventListener('click',e=>e.stopPropagation());
 (()=>{let d0=0,z0=1;const vf=$('smvf'),dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
  vf.addEventListener('touchstart',e=>{if(e.touches.length===2&&smLive){d0=dist(e.touches);z0=smZ}},{passive:true});
